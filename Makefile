@@ -1,5 +1,6 @@
 # Shared dbt package: explicit setup and read-only quality gates.
 DEFAULT_TARGET ?= check
+RELEASE_VERSION ?=
 CHECK_TARGETS ?= lock-check lint typecheck self-check test
 FORMAT_TARGETS ?= format-python
 FORMAT_CHECK_TARGETS ?= format-python-check
@@ -29,3 +30,12 @@ demo: ## Build both synthetic fixture days
 .PHONY: guardrails
 guardrails: ## Run repository policy
 	$(SELF_CHECK_COMMAND)
+
+.PHONY: release-changelog
+release-changelog: ## Verify a dated release entry (RELEASE_VERSION=vMAJOR.MINOR.PATCH)
+	@test -n "$(strip $(RELEASE_VERSION))" || \
+		(echo "RELEASE_VERSION is required" >&2; exit 2)
+	$(PROJECT_TOOLS_COMMAND) check-release-changelog "$(RELEASE_VERSION)"
+
+.PHONY: check-release
+check-release: check docs-markdown release-changelog ## Validate source and release records
