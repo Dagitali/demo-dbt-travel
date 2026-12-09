@@ -1,0 +1,32 @@
+# .editorconfig
+# demo-travel-dbt
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Shared editor whitespace and indentation defaults.
+#
+# Responsibilities
+# - Normalize UTF-8 text and LF newlines.
+# - Keep Make recipes tab-indented and Python formatter-compatible.
+#
+# Maintainer Notes
+# - Project formatters and checks remain authoritative.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[{Makefile,*.mk}]
+indent_style = tab
+
+[*.{json,toml,yaml,yml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
