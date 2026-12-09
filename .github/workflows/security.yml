@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# security.yml
+# demo-travel-dbt/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Explicit advisory auditing of locked runtime dependencies.
+#
+# Responsibilities
+# - Explicit advisory auditing of locked runtime dependencies.
+#
+# Maintainer Notes
+# - Keep action pins immutable and permissions scoped to individual jobs.
+
+name: Security checks
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit locked runtime dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
+      - name: Export runtime requirements and install isolated auditor
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/runtime-requirements.txt"
+          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/audit-tools" uv sync --locked --only-group audit --no-default-groups --python 3.13
+      - name: Audit dependencies without automatic fixes
+        run: >-
+          "$RUNNER_TEMP/audit-tools/bin/python" -m pip_audit --requirement "$RUNNER_TEMP/runtime-requirements.txt"
+          --no-deps --disable-pip --strict --format json --output audit.json
+      - name: Upload findings even on failure
+        if: ${{ always() && hashFiles('audit.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: runtime-dependency-audit
+          path: audit.json
+          if-no-files-found: error
+          retention-days: 14
