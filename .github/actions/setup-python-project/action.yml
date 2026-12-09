@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-action.json
+#
+# action.yml
+# demo-travel-dbt/.github/actions/setup-python-project
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Reusable locked uv and Python source-checkout setup.
+#
+# Responsibilities
+# - Reusable locked uv and Python source-checkout setup.
+#
+# Maintainer Notes
+# - Callers check out source before invoking this composite action.
+
+name: Set up Python project
+description: Set up uv and the locked source-checkout environment
+inputs:
+  python-version:
+    description: Supported Python version
+    required: false
+    default: '3.13'
+runs:
+  using: composite
+  steps:
+    - name: Set up uv and Python
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      with:
+        version: '0.13.13'
+        python-version: ${{ inputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+    - name: Install locked tools
+      shell: bash
+      run: make install
+    - name: Report environment
+      shell: bash
+      run: |
+        uv --version
+        .venv/bin/python --version
+        make show-venv
