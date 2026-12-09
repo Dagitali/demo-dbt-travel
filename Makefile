@@ -7,6 +7,7 @@ LINT_TARGETS ?= lint-python
 FIX_TARGETS ?= fix-python
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
 DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" uv sync --locked
+PYTHON ?= "$(if $(strip $(VIRTUAL_ENV)),$(ACTIVE_ENV_PYTHON),$(VENV_PYTHON))"
 PY ?= uv run --no-project --python 3.13 python
 MINIMUM_PYTHON_VERSION ?= 3.13
 MAXIMUM_PYTHON_VERSION ?= 3.14

@@ -14,4 +14,5 @@ jobs:
         with:
           version: '0.13.13'
           python-version: '3.13'
-      - run: make install check demo
+      - run: make install
+      - run: make check demo
