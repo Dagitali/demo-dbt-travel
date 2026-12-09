@@ -1,3 +1,16 @@
+# .gitignore
+# demo-travel-dbt
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Ignore local environments, caches and generated demo artifacts.
+#
+# Responsibilities
+# - Ignore local environments, caches and generated demo artifacts.
+#
+# Maintainer Notes
+# - Keep fixtures and source contracts tracked.
+
 .venv/
 __pycache__/
 .pytest_cache/
@@ -8,3 +21,17 @@ target/
 logs/
 dbt_packages/
 *.egg-info/
+
+# Operating-system, editor, coverage and explicit export output.
+.DS_Store
+._*
+Thumbs.db
+*~
+*.swp
+.env
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+dist/
+audit.json
