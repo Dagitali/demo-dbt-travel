@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# cd.yml
+# demo-travel-dbt/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Validated tagged-source delivery with opt-in GitHub publication.
+#
+# Responsibilities
+# - Validated tagged-source delivery with opt-in GitHub publication.
+#
+# Maintainer Notes
+# - Keep action pins immutable and permissions scoped to individual jobs.
+
+name: Continuous Delivery (CD)
+run-name: 'CD: validate ${{ inputs.release_tag || github.ref_name }}'
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing annotated vMAJOR.MINOR.PATCH tag
+        required: true
+        type: string
+      publish:
+        description: Publish validated source bundle as a new GitHub Release
+        type: boolean
+        default: false
+permissions: {}
+env:
+  RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.release_tag || github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Validate and export release source
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      tag_object: ${{ steps.tag.outputs.tag_object }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and select annotated release tag
+        id: tag
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Release tag must use vMAJOR.MINOR.PATCH' >&2
+            exit 1
+          fi
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          tagged_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          git merge-base --is-ancestor "$tagged_commit" "refs/remotes/origin/$DEFAULT_BRANCH"
+          echo "tag_object=$(git rev-parse "refs/tags/$RELEASE_TAG")" >> "$GITHUB_OUTPUT"
+          git checkout --detach "$tagged_commit"
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
+      - name: Validate release source and demo
+        run: make check-release demo RELEASE_VERSION="$RELEASE_TAG"
+      - name: Export the validated commit
+        run: |
+          set -euo pipefail
+          .venv/bin/python scripts/export_package.py --revision "$(git rev-parse HEAD)" --output dist
+          (cd dist && sha256sum travel-analytics.tar.gz dbt-package.json > SHA256SUMS)
+      - name: Upload validated source artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-artifacts
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      vars.ENABLE_RELEASE_PUBLISHING == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated source artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-artifacts
+          path: dist
+      - name: Verify tag and publish without replacing a release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_TAG_OBJECT: ${{ needs.build.outputs.tag_object }}
+        run: |
+          set -euo pipefail
+          current_tag="$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')"
+          test "$current_tag" = "$EXPECTED_TAG_OBJECT"
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create "$RELEASE_TAG" --verify-tag --generate-notes --latest=false \
+            dist/travel-analytics.tar.gz dist/dbt-package.json dist/SHA256SUMS

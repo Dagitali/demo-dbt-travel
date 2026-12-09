@@ -1,18 +1,50 @@
-name: CI
-on: [push, pull_request]
-permissions:
-  contents: read
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# ci.yml
+# demo-travel-dbt/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Continuous integration across supported source-checkout environments.
+#
+# Responsibilities
+# - Continuous integration across supported source-checkout environments.
+#
+# Maintainer Notes
+# - Keep action pins immutable and permissions scoped to individual jobs.
+
+name: Continuous Integration (CI)
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   standalone:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    name: Standalone (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.13']
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check out source and export history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
         with:
-          version: '0.13.13'
-          python-version: '3.13'
-      - run: make install
-      - run: make check demo
+          python-version: ${{ matrix.python-version }}
+      - name: Validate source and synthetic demo
+        run: make check demo
