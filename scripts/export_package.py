@@ -1,4 +1,4 @@
-"""Export a deterministic, commit-pinned source bundle for private consumers."""
+"""Export deterministic dbt source bundles pinned to immutable commits."""
 
 import argparse
 import gzip
@@ -43,6 +43,7 @@ def export(revision: str, output: Path) -> None:
                 '--format=tar',
                 '--prefix=travel_analytics/',
                 revision,
+                'LICENSE',
                 'dbt_project.yml',
                 'models',
                 'tests',

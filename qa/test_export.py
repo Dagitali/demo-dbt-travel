@@ -37,6 +37,7 @@ def test_export_is_deterministic_and_pinned(tmp_path):
     with tarfile.open(fileobj=io.BytesIO(gzip.decompress(content))) as archive:
         assert archive.pax_headers['comment'] == revision
         names = archive.getnames()
+        assert 'travel_analytics/LICENSE' in names
         assert 'travel_analytics/models/fct_weather_risk.sql' in names
         assert not any('profiles.yml' in name for name in names)
 
