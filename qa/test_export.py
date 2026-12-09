@@ -1,0 +1,41 @@
+"""Verify deterministic bundles retain the exact Git commit identity."""
+
+import gzip
+import hashlib
+import io
+import json
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_export_is_deterministic_and_pinned(tmp_path):
+    revision = subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True
+    ).strip()
+    outputs = [tmp_path / 'first', tmp_path / 'second']
+    for output in outputs:
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / 'scripts/export_package.py'),
+                '--revision',
+                revision,
+                '--output',
+                str(output),
+            ],
+            check=True,
+        )
+    content = (outputs[0] / 'travel-analytics.tar.gz').read_bytes()
+    assert content == (outputs[1] / 'travel-analytics.tar.gz').read_bytes()
+    pin = json.loads((outputs[0] / 'dbt-package.json').read_text())
+    assert pin['revision'] == revision
+    assert pin['sha256'] == hashlib.sha256(content).hexdigest()
+    with tarfile.open(fileobj=io.BytesIO(gzip.decompress(content))) as archive:
+        assert archive.pax_headers['comment'] == revision
+        names = archive.getnames()
+        assert 'travel_analytics/models/fct_weather_risk.sql' in names
+        assert not any('profiles.yml' in name for name in names)

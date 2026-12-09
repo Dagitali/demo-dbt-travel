@@ -35,3 +35,11 @@ the archive when cross-repository authentication is separately configured.
 Feature PRs target develop. No merges, tags or publication are implicit.
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
 and [MIT license](LICENSE).
+
+## Reproducible Consumer Export
+
+Run `.venv/bin/python scripts/export_package.py --revision COMMIT --output DIR`
+with a full reviewed commit hash and an explicit output directory. Copy the
+resulting archive to the consumer dbt directory and its pin JSON into config,
+then run make dbt-deps and the consumer gates. The exporter does not fetch,
+merge, tag or publish anything. CI verifies deterministic bytes and Git identity.
