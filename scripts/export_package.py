@@ -30,6 +30,11 @@ def export(revision: str, output: Path) -> None:
     """
     if not re.fullmatch(r'[0-9a-f]{40}', revision):
         raise ValueError('A full immutable Git commit is required')
+    kind = subprocess.check_output(
+        ['git', 'cat-file', '-t', revision], cwd=ROOT, text=True
+    ).strip()
+    if kind != 'commit':
+        raise ValueError('The revision must identify a commit, not a tree or tag')
     content = gzip.compress(
         subprocess.check_output(
             [

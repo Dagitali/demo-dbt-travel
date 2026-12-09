@@ -39,3 +39,24 @@ def test_export_is_deterministic_and_pinned(tmp_path):
         names = archive.getnames()
         assert 'travel_analytics/models/fct_weather_risk.sql' in names
         assert not any('profiles.yml' in name for name in names)
+
+
+def test_export_rejects_mutable_refs_and_tree_objects(tmp_path):
+    tree = subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD^{tree}'], cwd=ROOT, text=True
+    ).strip()
+    for revision in ('main', 'a' * 39, tree):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / 'scripts/export_package.py'),
+                '--revision',
+                revision,
+                '--output',
+                str(tmp_path / 'invalid'),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode != 0
+        assert not (tmp_path / 'invalid').exists()
