@@ -1,0 +1,51 @@
+[project]
+name = "demo-travel-dbt"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["duckdb>=1.4,<3", "dbt-duckdb>=1.9,<2"]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+audit = ["pip-audit==2.10.1"]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.14,<1",
+  "mypy>=1.19,<3",
+  "types-requests",
+  "pre-commit>=4,<5",
+  "markdown-it-py>=4.3.0,<5",
+  "PyYAML>=6,<7",
+  "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+[tool.ruff.format]
+quote-style = "single"
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["scripts/demo.py"]
+[tool.pytest.ini_options]
+testpaths = ["qa"]
+addopts = "-ra --import-mode=importlib --strict-config --strict-markers"
+[tool.popo.profiles.guardrails]
+checks = ["check-docs", "check-required-files", "check-python-policy", "check-github-actions-pins", "check-repository-safety", "check-upstream-manifests"]
+[tool.popo.python-policy]
+requires-python = ">=3.13,<3.14"
+python-version = "3.13"
+python-version-file = ".python-version"
+ruff-target-version = "py313"
+[tool.popo.files]
+required = ["LICENSE", "README.md", "CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md", ".pre-commit-config.yaml", "uv.lock", "dbt_project.yml"]
+[tool.popo.safety]
+workflow-globs = [".github/workflows/*.yml"]
+[tool.popo.upstream]
+manifests = [".make/upstream.json"]
+include = [".make/*.mk"]
+require-pinned = true
