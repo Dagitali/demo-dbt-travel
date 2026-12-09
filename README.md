@@ -1,8 +1,17 @@
 # Demo Travel dbt
 
 Standalone DuckDB/dbt airport weather exposure analytics and reusable package.
+Version **0.0.0** is the initial release. See the [release notes](docs/releases/v0.0.0.md)
+and [release archive](docs/releases/README.md) for scope and validation.
+
 All fixtures are synthetic; metrics describe weather exposure, not actual flight
 delays or corporate travel costs. Python 3.13 and uv are required.
+
+- [Quick Start](#quick-start)
+- [Consumer Contract](#consumer-contract)
+- [Package Installation](#package-installation)
+- [Review and License](#review-and-license)
+- [Reproducible Consumer Export](#reproducible-consumer-export)
 
 ## Quick Start
 
@@ -24,9 +33,9 @@ facts that disappeared upstream. Null measurements remain explicit.
 The three orchestration demos consume a Git-commit-pinned, SHA-256-verified
 source archive through a local dbt package installed during explicit setup.
 This keeps private CI independent of cross-repository credentials or adjacent
-clones. The archive is a review artifact, not a published release. Regenerate
-it from a reviewed commit and update consumers together; never edit installed
-package SQL. Models and tests are owned here. Profiles and orchestrator-specific
+clones. Release bundles retain an immutable commit pin and content checksum.
+Regenerate from a reviewed release commit and update consumers together; never
+edit installed package SQL. Models and tests are owned here. Profiles and orchestrator-specific
 source/asset mappings belong to consumers. Git package installation can replace
 the archive when cross-repository authentication is separately configured.
 
