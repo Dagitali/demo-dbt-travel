@@ -49,6 +49,7 @@ def export(revision: str, output: Path) -> None:
             ],
             cwd=ROOT,
         ),
+        compresslevel=6,
         mtime=0,
     )
     output.mkdir(parents=True, exist_ok=True)
