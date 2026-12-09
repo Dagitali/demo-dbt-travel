@@ -1,0 +1,9 @@
+demo-travel-dbt
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+This product includes software developed by Dagitali LLC and contributors.
+Repository conventions and selected configuration derive from Popo; reviewed
+copies and adaptations are identified in upstream.json and .make/upstream.json.
+
+This project is licensed under the MIT License. See LICENSE for the terms.
+This notice provides attribution and does not modify the MIT License.
