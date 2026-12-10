@@ -18,6 +18,7 @@ Maintainer Notes
 
 - [Check Selection](#check-selection)
 - [Test Layers](#test-layers)
+- [Python Coverage Reporting](#python-coverage-reporting)
 - [Artifact Evidence](#artifact-evidence)
 - [Evidence Limits](#evidence-limits)
 
@@ -72,6 +73,30 @@ artifact directory was supplied.  `make check-release` includes this installatio
 accepts a fictional project identity and preserved strict data, rejects broken header identity,
 purpose and maintenance sections, and validates local action inputs/targets without running their
 shell commands.  Successful validation leaves the fixture bytes unchanged.
+
+## Python Coverage Reporting
+
+Run `make test-coverage` after explicit `make install`.  This separate target runs the default
+regression suite with the locked pytest-cov plugin, prints statement/branch coverage and writes
+`reports/coverage.json`.  Coverage data stays under `build/coverage/`.  Both directories are ignored
+generated outputs; ordinary `make check` and `make test` remain independent of coverage collection.
+
+The source scope is `scripts/`, configured in `pyproject.toml`; tests and installed dependencies are
+excluded from the report.  Subprocess patching measures script execution in child interpreters,
+including export and nested test invocations.  The root Make command supplies an absolute source
+scope, configuration file and data path so temporary working directories do not change the scope or
+receive coverage artifacts.
+
+Override `COVERAGE_DATA_FILE`, `COVERAGE_OUTPUT`, `COVERAGE_COMMAND` or `TEST_ARGS` for another
+consumer or a focused run.  Shared rules dispatch the selected command without installing tools.
+Test failures still fail the target.  No coverage percentage threshold is imposed.  A focused run is
+evidence only for its selected tests and must not be presented as full-suite coverage.
+
+Locked Linux/macOS CI jobs report coverage separately through the same Make interface, following
+Popo's branch-coverage convention.  JSON is generated in the runner workspace; no upload or
+publication is configured for it.  The percentage describes Python script execution, not SQL model
+coverage, all input combinations, hosted enforcement or consumer migrations.  SQL behavior remains
+covered by the synthetic warehouse and dbt contract suites.
 
 ## Artifact Evidence
 
