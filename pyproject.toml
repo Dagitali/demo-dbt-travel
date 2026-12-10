@@ -39,6 +39,7 @@ dev = [
   "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
   "types-pyyaml>=6.0.12.20261206",
 ]
+sbom = ["cyclonedx-bom==7.2.2"]
 
 [tool.ruff]
 target-version = "py313"
@@ -58,6 +59,7 @@ files = [
 ]
 [tool.pytest.ini_options]
 testpaths = ["qa"]
+norecursedirs = ["e2e"]
 addopts = "-ra --import-mode=importlib --strict-config --strict-markers"
 [tool.popo.profiles.guardrails]
 checks = [
