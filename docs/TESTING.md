@@ -49,10 +49,12 @@ tests, not Python pytest tests.  `qa/test_export.py` checks deterministic archiv
 checksums and invalid-reference rejection.  `qa/test_release.py` exercises version mismatch, invalid
 release versions and missing release records using isolated fixtures.  `qa/test_release_records.py`
 checks historical release records using unrelated project names.  `qa/test_automation.py` executes
-setup input validation and PR routing scripts without installing tools or contacting GitHub.
-`qa/test_delivery.py` executes the actual CD tag-selection shell in disposable Git repositories,
-covering valid tags, lightweight tags, invalid versions and commits outside default-branch history.
-It never publishes or mutates checkout tags.
+setup input validation and PR routing scripts without installing tools or contacting GitHub.  Setup
+coverage includes multiline dependency-cache inputs, nested project paths, literal globs, CRLF/blank
+lines and rejection of empty cache selections before tool setup.  `qa/test_delivery.py` executes the
+actual CD tag-selection shell in disposable Git repositories, covering valid tags, lightweight tags,
+invalid versions and commits outside default-branch history.  It never publishes or mutates checkout
+tags.
 
 `qa/e2e/` is opt-in and excluded from default discovery.  `make test-installation` selects its
 source-installation test explicitly; `make test-full` runs both default and installation suites.
@@ -78,6 +80,12 @@ check-release` builds committed source on demand; it cannot establish uncommitte
 an archive.  CD selects the checked-out tag, exports once and tests that same artifact directory.
 
 ## Evidence Limits
+
+For hook-only failures, compare `git diff --cached` with `git diff`: commit hooks hide unstaged
+tracked edits, while repository scans can still see untracked files.  Check the named manifest entry
+and its copied file in the same snapshot.  A header-classification failure can likewise mean that
+the required configuration rule was left unstaged.  See the
+[contributor staging guidance](../CONTRIBUTING.md#make-and-upstream-configuration).
 
 `make dependency-setup DEPENDENCY_BOUNDARY=lowest` and the equivalent `newest` command explicitly
 resolve separate environments.  `make test-dependencies` uses an already-prepared selection and
