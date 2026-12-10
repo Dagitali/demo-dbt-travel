@@ -41,6 +41,9 @@ local database.
 After installation, `make report-environment` reports the selected Python version and installed
 packages for reproducible diagnostics.  `make show-venv` describes environment paths before setup.
 
+Run `make test-coverage` separately for Python script branch coverage and a JSON report.  See the
+[coverage guide](docs/TESTING.md#python-coverage-reporting) for scope, output paths and limitations.
+
 ## Consumer Contract
 
 Consumers supply raw.weather with observation_id, station, observed_at, observation_date, wind_kmh,

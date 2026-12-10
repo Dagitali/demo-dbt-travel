@@ -42,6 +42,12 @@ The hygiene hooks follow Popo's shared syntax, byte-order, line-ending, symlink,
 test-name checks.  Test-name checks select `qa/`; `tests/` remains the dbt SQL suite.  Ruff settings
 in `pyproject.toml` select Python linting and formatting through Make.
 
+Use `make test-coverage` for a separate Python script coverage report after installing the locked
+tools.  Root Make variables select the command and output paths; the shared target does not set a
+percentage policy.  Keep source scope in canonical tool configuration and distinguish script
+coverage from dbt SQL behavior.  See the
+[coverage guide](docs/TESTING.md#python-coverage-reporting).
+
 ## Source and Documentation Style
 
 Use single-quoted Python strings, 88-character Python lines, strict typing and NumPy-style public

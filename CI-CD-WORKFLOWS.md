@@ -70,6 +70,12 @@ preserves in-progress release validation.  [Dependabot](.github/dependabot.yml) 
 dependency updates to `develop`; security updates follow GitHub's default-branch behavior.  These
 declarations neither configure branch protection nor create labels.
 
+Each locked platform job also runs `make test-coverage` separately from the ordinary quality gate.
+It reports Python script statement/branch coverage and generates JSON in the runner workspace,
+without a percentage threshold or artifact upload.  Collection includes child interpreters but does
+not measure dbt SQL coverage.  See the [coverage guide](docs/TESTING.md#python-coverage-reporting)
+for configurable outputs and evidence limits.
+
 ## Dependency Compatibility
 
 CI also resolves the declared minimum and newest compatible runtime selections in separate Ubuntu

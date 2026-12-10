@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Align CI with Popo's branch-coverage reporting through a configurable, explicit Make target and
+  locked pytest-cov tooling.  Measure checkout scripts including subprocess execution, generate
+  terminal/JSON reports and retain ordinary checks without a coverage percentage threshold.
 - Generalize source exports with caller-selected checkouts, repository identity, package prefixes,
   paths and artifact names through Make and CLI inputs.  Preserve default archive bytes, committed
   source selection and existing consumer pin fields.
