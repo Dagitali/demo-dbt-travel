@@ -49,6 +49,8 @@ flowchart LR
 | Exporter | `scripts/export_package.py` | Export committed package paths and a checksum pin |
 | Release Gate | `scripts/check_release.py` | Align canonical, dbt and locked versions and records |
 | Regression Tests | `qa/` | Isolated replay, export and release checks |
+| Installation Tests | `qa/e2e/`, `qa/conftest.py` | Consume selected source artifacts outside the checkout |
+| Runtime Inventory | `.make/evidence.mk`, locked `sbom` group | Inspect runtime dependencies using isolated generation tools |
 | Contributor Interface | `Makefile`, `.make/` | Explicit setup and read-only quality gates |
 | Hosted Automation | `.github/` | CI, tagged delivery and optional dependency auditing |
 

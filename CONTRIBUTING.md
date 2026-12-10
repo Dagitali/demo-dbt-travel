@@ -59,8 +59,9 @@ Mirror Popo's root-variable/include/project-target layout.  Shared rules remain 
 `.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
 implicitly update copied files.
 
-`.make/source.mk` contains locally authored configurable source-export and release rules.  The root
-selects commands and paths; copied Popo fragments stay unchanged.
+`.make/source.mk` contains locally authored configurable source-export and release rules.
+`.make/evidence.mk` separates isolated inventory setup from report generation.  The root selects
+commands and paths; copied Popo fragments stay unchanged.
 
 `.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
 and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
@@ -98,7 +99,12 @@ release gate checks aligned metadata, the dated changelog, versioned release rec
 alongside ordinary quality checks.  `make release-records` also validates every dated historical
 entry, its version heading and its archive link, without assuming a project display name or
 comparing old releases to the current package version.  Validate affected consumers before changing
-shared contracts.  Export tests read committed content; record dirty-checkout limitations honestly.
+shared contracts.  Export and installation tests read committed content; record dirty-checkout
+limitations honestly.  `make check-release` includes disposable consumer installation.
+`ARTIFACT_DIR` selects existing source artifacts; an invalid supplied directory is never rebuilt
+automatically.  For runtime inventory changes, explicitly run `make sbom-setup sbom` and verify
+generator/runtime separation.  CD tests its exported bundle and validates a runtime SBOM before
+preparing delivery checksums.
 
 Integrate through reviewed PRs.  Separately authorized annotated tags must match the canonical
 version and be reachable from the default branch.  CD validates and exports that commit, retains

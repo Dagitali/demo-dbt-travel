@@ -28,13 +28,15 @@ travel costs.  Python 3.13 and uv are required.
 - [Package Installation](#package-installation)
 - [Review and License](#review-and-license)
 - [Reproducible Consumer Export](#reproducible-consumer-export)
+- [Runtime Inventory](#runtime-inventory)
 
 ## Quick Start
 
-Run `make install`, `make check`, then `make demo`.  The fixture harness creates 24 raw observations
-for two UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated observations
-per airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a
-different local database.
+Run `make install`, `make check`, then `make demo`.  Run `make test-installation` to verify an
+exported package in a disposable consumer.  The fixture harness creates 24 raw observations for two
+UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated observations per
+airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a different
+local database.
 
 ## Consumer Contract
 
@@ -67,3 +69,10 @@ explicit output directory.  The direct CLI remains available as `scripts/export_
 --revision COMMIT --output DIR`.  Copy the resulting archive to the consumer dbt directory and its
 pin JSON into config, then run `make dbt-deps` and the consumer gates.  The exporter does not fetch,
 merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.
+
+## Runtime Inventory
+
+Run `make sbom-setup` to prepare separate locked runtime and inventory-tool environments, then `make
+sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
+separate from offline source checks.  See the
+[workflow guide](CI-CD-WORKFLOWS.md#runtime-inventory).

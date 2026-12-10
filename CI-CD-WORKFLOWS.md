@@ -22,6 +22,8 @@ Maintainer Notes
 - [Tagged Source Delivery](#tagged-source-delivery)
 - [Optional Publication](#optional-publication)
 - [Dependency Audit](#dependency-audit)
+- [Runtime Inventory](#runtime-inventory)
+- [Disposable Installation](#disposable-installation)
 - [Local Validation and Recovery](#local-validation-and-recovery)
 
 Local Make commands and hosted jobs use the same locked source-checkout setup.  Workflow
@@ -35,6 +37,8 @@ or configured repository protections.
 | [PR Gates](.github/workflows/pr.yml) | PR and merge group | Optional target-branch rules and release-history validation | Routing: none; records: contents read |
 | [CI](.github/workflows/ci.yml) | PR, main/develop push, merge group, manual | Locked setup, quality gate and synthetic demo on Linux and macOS with Python 3.13 | Contents read |
 | [CD](.github/workflows/cd.yml) | Version tag push or manual existing tag | Validate annotated tag and source, export bundle, upload artifacts; optionally publish | Build: contents read; publication: contents write |
+| [SBOM](.github/workflows/sbom.yml) | Main-branch dependency/tooling changes or manual | Inventory the locked runtime in an isolated environment | Contents read |
+| [Installation](.github/workflows/deployment-test.yml) | Manual | Install and build an exported local package on Linux and macOS | Contents read |
 | [Security](.github/workflows/security.yml) | Manual | Audit locked runtime requirements and retain findings | Contents read |
 
 ## Shared Setup and Quality Gates
@@ -44,9 +48,10 @@ resolves Python from `.python-version` unless the caller overrides it, and runs 
 default.  Its inputs also select a different version file, uv version, project directory, lockfile
 cache path or Make setup target.  `install: 'false'` skips project installation; PR record checks
 and auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
-path.  CI runs `make check demo`.  `make check` includes offline lock consistency, Ruff lint and
-formatting, mypy, Popo guardrails and pytest.  Setup can use the network; tests use synthetic
-fixtures and local Git data without live services.  No CI job requires cloud credentials.
+path.  CI runs `make check demo` and `make test-installation`.  `make check` includes offline lock
+consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  Setup can use the network;
+tests use synthetic fixtures and local Git data without live services.  No CI job requires cloud
+credentials.
 
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
 tools.  CI cancels superseded runs; CD preserves in-progress release validation.
@@ -71,16 +76,18 @@ Python standard library and needs no installed project dependencies.
 ## Tagged Source Delivery
 
 CD accepts an existing annotated `vMAJOR.MINOR.PATCH` tag whose commit is reachable from the
-repository's default branch.  It checks out that commit, runs `make check-release demo
-RELEASE_VERSION=TAG`, then exports that same commit through `make dist SOURCE_REVISION=COMMIT`.
-`SOURCE_DIST_DIR` selects the output location.  Release checks align project, dbt and locked
-versions and require a dated changelog entry, versioned release record and archive link.
+repository's default branch.  It checks out that commit, runs `make check demo docs-markdown
+release-changelog release-metadata RELEASE_VERSION=TAG`, then exports that same commit through `make
+dist SOURCE_REVISION=COMMIT`. `SOURCE_DIST_DIR` selects the output location.  Release checks align
+project, dbt and locked versions and require a dated changelog entry, versioned release record and
+archive link.  CD then runs `make test-installation ARTIFACT_DIR=DIR` against that exact export
+before uploading it; a missing or invalid supplied bundle is never rebuilt.
 
 The `RELEASE_ARTIFACT_NAME` and `ARTIFACT_RETENTION_DAYS` workflow settings select the artifact name
 and retention.  With the default settings, the uploaded `release-artifacts` artifact contains
-`travel-analytics.tar.gz`, `dbt-package.json` and `SHA256SUMS`, retained for 14 days.  A tag push
-validates and uploads artifacts without creating a GitHub Release.  The workflow does not build
-Python distributions or publish to a package registry.
+`travel-analytics.tar.gz`, `dbt-package.json`, `python-sbom.json` and `SHA256SUMS`, retained for 14
+days.  A tag push validates and uploads artifacts without creating a GitHub Release.  The workflow
+does not build Python distributions or publish to a package registry.
 
 ## Optional Publication
 
@@ -102,6 +109,39 @@ separate environment and queries advisory services.  It sends dependency names a
 services, requires no cloud credentials, retains JSON findings even on failure and does not suppress
 a failing result or apply fixes.  This is separate from offline source checks and is not a source
 security review or an SBOM attestation.
+
+## Runtime Inventory
+
+The SBOM workflow follows Popo's isolated-runtime pattern through configurable Make commands.  `make
+sbom-setup` explicitly prepares `build/runtime` with locked runtime dependencies and `build/sbom-tools`
+with only the separately locked `sbom` tool group.  Existing environments must pass the shared
+interpreter checks.  Runtime, generator, development and active environments must be distinct;
+ordinary source checks do not install inventory tools.
+
+`make sbom` generates `reports/python-sbom.json` and validates its CycloneDX schema.  Override
+`RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` or the root-selected setup/generation commands for
+another project or output location.  The inventory includes installed runtime dependencies and
+bootstrap tools.  It excludes development tools, the generator and this source project, which is not
+installed as a Python distribution.  A runtime inventory is not a signature, source inventory,
+vulnerability assessment or independently verified attestation.
+
+The supplementary workflow runs on relevant `main` pushes and manual dispatch, uploading a 14-day
+artifact.  CD also inventories the tagged checkout's locked runtime, adds the document to the source
+deliverables and computes checksums after installation and inventory validation.  Its publication
+job still downloads validated artifacts and executes no tagged project code.
+
+## Disposable Installation
+
+`make test-installation` exports committed `HEAD` into a temporary directory by default.  It
+verifies Git identity and the pin checksum, extracts the package using the safe tar data filter, and
+installs it with local `dbt deps` into an unrelated temporary consumer.  That consumer builds a
+model through the package's public dbt references against synthetic raw data; it uses neither
+registry dependencies nor the checkout's warehouse profile.
+
+For delivery evidence, supply `ARTIFACT_DIR` to test already-built artifacts.  The pin must identify
+the checked-out commit.  CI runs this suite on Linux and macOS; the manual installation workflow
+provides the same disposable check.  It does not publish, use cloud credentials or replace the
+orchestration demos' own migration suites.
 
 ## Local Validation and Recovery
 

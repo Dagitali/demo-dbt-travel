@@ -28,6 +28,10 @@ compatibility, validation and recovery details.
 
 ### Added
 
+- Validate source bundles in disposable dbt consumers, including exact prebuilt-artifact selection
+  in CD, opt-in local tests and a manual cross-platform installation workflow.
+- Add configurable isolated runtime inventories with a separately locked CycloneDX tool group,
+  supplementary SBOM workflow and validated release inventory artifacts.
 - Add configurable PR routing and project-neutral validation of dated release history, matching
   version headings and archive links using a standard-library checker.
 - Generalize shared setup with caller overrides and optional installation; expose source export,
