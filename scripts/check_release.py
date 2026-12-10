@@ -11,6 +11,11 @@
 #
 # Maintainer Notes
 # - Treat pyproject.toml as canonical and keep validation offline.
+# - Normalize Python project identity while preserving explicit dbt identifiers.
+#
+# References
+# - Python project name normalization:
+#   https://packaging.python.org/en/latest/specifications/name-normalization/
 
 """Validate source versions and release records without changing files."""
 
@@ -62,11 +67,20 @@ def check_release(
     project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
     dbt = yaml.safe_load((root / 'dbt_project.yml').read_text())
     lock = tomllib.loads((root / 'uv.lock').read_text())
-    locked = [p for p in lock['package'] if p['name'] == project['name']]
+    canonical_name = re.sub(r'[-_.]+', '-', project['name']).lower()
+    locked = [
+        package
+        for package in lock['package']
+        if re.sub(r'[-_.]+', '-', package['name']).lower() == canonical_name
+    ]
+    if len(locked) != 1:
+        raise ValueError(
+            'The lockfile must contain exactly one package matching '
+            'the normalized project name'
+        )
     if (
         project['version'] != expected
         or dbt['version'] != expected
-        or len(locked) != 1
         or locked[0]['version'] != expected
     ):
         raise ValueError('Project, dbt and locked root versions must match the release')
