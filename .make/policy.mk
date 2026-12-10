@@ -40,6 +40,10 @@ check-pre-commit: $(PRE_COMMIT_CHECK_TARGETS) ## Run configured local pre-commit
 check-upstream-manifests: ## Validate configured upstream provenance and copied bytes
 	@$(PROJECT_TOOLS_COMMAND) check-upstream-manifests
 
+.PHONY: dependency-policy
+dependency-policy: ## Validate dependency minimums against canonical metadata
+	@$(PROJECT_TOOLS_COMMAND) check-dependency-boundaries
+
 .PHONY: file-headers
 file-headers: ## Validate configured source comment headers
 	@$(PROJECT_TOOLS_COMMAND) check-file-headers
