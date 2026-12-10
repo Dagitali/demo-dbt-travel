@@ -40,6 +40,11 @@ valid when setup creates the environment during the same Make invocation.  The f
 invokes dbt beside its interpreter.  Setup is explicit; ordinary checks never sync environments or
 rewrite sources.
 
+`make report-environment` reports the selected Python version and dispatches
+`ENVIRONMENT_REPORT_COMMAND` without setup.  The shared default uses pip; this checkout selects uv
+to list packages without requiring pip inside the managed environment.  `show-venv` remains usable
+before installation because it only describes path selection.
+
 ## Command Overrides
 
 Caller-selected commands keep these rules reusable without assuming package names, export filenames
