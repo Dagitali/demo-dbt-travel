@@ -35,9 +35,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTION = yaml.safe_load(
     (ROOT / '.github/actions/setup-python-project/action.yml').read_text()
 )
-SETTINGS = ACTION['runs']['steps'][0]['run']
+CACHE_SETTINGS = next(
+    step['run'] for step in ACTION['runs']['steps'] if step.get('id') == 'cache'
+)
 PR = yaml.safe_load((ROOT / '.github/workflows/pr.yml').read_text())
 ROUTING = PR['jobs']['guard']['steps'][0]['run']
+SETTINGS = ACTION['runs']['steps'][0]['run']
 
 
 # !SECTION
@@ -217,6 +220,59 @@ def test_setup_rejects_invalid_inputs(
     )
     assert result.returncode != 0
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    ('directory', 'paths', 'expected'),
+    [
+        ('.', 'uv.lock', ['./uv.lock']),
+        (
+            'nested project/',
+            'pyproject.toml\nrequirements/*.txt',
+            ['nested project/pyproject.toml', 'nested project/requirements/*.txt'],
+        ),
+        ('.', '\nuv.lock\r\n\npyproject.toml\r\n', ['./uv.lock', './pyproject.toml']),
+        ('.', '', []),
+        ('.', '\n\r\n', []),
+    ],
+)
+def test_setup_resolves_cache_paths_without_expanding_globs(
+    tmp_path: Path,
+    directory: str,
+    paths: str,
+    expected: list[str],
+) -> None:
+    """Scope every cache input to the selected project and reject empty lists."""
+    (tmp_path / 'uv.lock').touch()
+    requirements = tmp_path / 'nested project' / 'requirements'
+    requirements.mkdir(parents=True)
+    (requirements / 'lowest.txt').touch()
+    output = tmp_path / 'outputs'
+    result = subprocess.run(
+        ['bash', '-c', CACHE_SETTINGS],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            'PROJECT_DIRECTORY': directory,
+            'CACHE_DEPENDENCY_PATHS': paths,
+            'GITHUB_OUTPUT': str(output),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if expected:
+        assert result.returncode == 0, result.stderr
+        lines = output.read_text().splitlines()
+        name, delimiter = lines[0].split('<<')
+        assert name == 'dependency-globs'
+        assert lines[-1] == delimiter
+        assert lines[1:-1] == expected
+    else:
+        assert result.returncode == 2
+        assert 'at least one path or glob' in result.stderr
+        assert not output.exists()
+    assert (tmp_path / 'uv.lock').read_bytes() == b''
 
 
 @pytest.mark.parametrize('override', ['', '3.14'])
