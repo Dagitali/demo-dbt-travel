@@ -57,6 +57,10 @@ test/demo commands.  See the
 `make build` delegates to `dist`.  Neither target deletes unrelated artifacts, installs tools or
 publishes anything.
 
+`SOURCE_ROOT`, `SOURCE_REPOSITORY`, `SOURCE_PREFIX`, `SOURCE_ARCHIVE_NAME`, `SOURCE_PIN_NAME` and
+`SOURCE_PATHS` configure the source exporter without changing shared rules.  The normal defaults
+preserve the dbt bundle contract; custom layouts require their own consumer validation.
+
 ## Provenance
 
 `upstream.json` in this directory records the three copied Popo fragments, their immutable source
