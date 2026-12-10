@@ -94,4 +94,31 @@ def test_export_rejects_mutable_refs_and_tree_objects(
         assert not (tmp_path / 'invalid').exists()
 
 
+def test_supplied_artifact_directory_is_never_rebuilt(
+    tmp_path: Path,
+) -> None:
+    """
+    Reject an empty prebuilt directory without silently exporting a bundle.
+    """
+    selected = tmp_path / 'selected'
+    selected.mkdir()
+    result = subprocess.run(
+        [
+            sys.executable,
+            '-m',
+            'pytest',
+            'qa/e2e/test_source_installation.py',
+            '--artifact-dir',
+            str(selected),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert 'dbt-package.json' in result.stdout
+    assert not list(selected.iterdir())
+
+
 # !SECTION

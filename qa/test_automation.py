@@ -46,66 +46,39 @@ ROUTING = PR['jobs']['guard']['steps'][0]['run']
 # SECTION: TESTS
 
 
-@pytest.mark.parametrize('override', ['', '3.14'])
-def test_setup_resolves_version_file_or_explicit_override(
-    tmp_path: Path, override: str
-) -> None:
-    """Use the selected project version file unless a caller overrides it."""
-    (tmp_path / 'custom-python-version').write_text('3.13\n')
-    output = tmp_path / 'outputs'
-    result = subprocess.run(
-        ['bash', '-c', SETTINGS],
-        cwd=tmp_path,
-        env={
-            **os.environ,
-            'REQUESTED_PYTHON': override,
-            'PYTHON_VERSION_FILE': 'custom-python-version',
-            'INSTALL_PROJECT': 'false',
-            'INSTALL_TARGET': 'setup_tools',
-            'GITHUB_OUTPUT': str(output),
-        },
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    assert output.read_text() == f'python-version={override or "3.13"}\n'
-
-
 @pytest.mark.parametrize(
-    'change',
-    [
-        {'INSTALL_PROJECT': 'yes'},
-        {'INSTALL_TARGET': '--eval=anything'},
-        {'REQUESTED_PYTHON': '3.13\nunexpected=value'},
-        {'PYTHON_VERSION_FILE': 'missing-file'},
-    ],
+    'collision',
+    ['development', 'tools', 'active'],
 )
-def test_setup_rejects_invalid_inputs(
-    tmp_path: Path,
-    change: dict[str, str],
+def test_inventory_setup_rejects_environment_reuse(
+    tmp_path: Path, collision: str
 ) -> None:
-    """Fail before setup when action inputs cannot be interpreted safely."""
-    (tmp_path / '.python-version').write_text('3.13\n')
-    output = tmp_path / 'outputs'
+    """Keep inventory generation separate from runtime and contributor tools."""
+    development = tmp_path / 'development'
+    runtime = development if collision == 'development' else tmp_path / 'runtime'
+    tools = runtime if collision == 'tools' else tmp_path / 'tools'
+    active = runtime if collision == 'active' else tmp_path / 'active'
     result = subprocess.run(
-        ['bash', '-c', SETTINGS],
-        cwd=tmp_path,
-        env={
-            **os.environ,
-            'REQUESTED_PYTHON': '',
-            'PYTHON_VERSION_FILE': '.python-version',
-            'INSTALL_PROJECT': 'true',
-            'INSTALL_TARGET': 'install',
-            'GITHUB_OUTPUT': str(output),
-            **change,
-        },
+        [
+            'make',
+            'sbom-setup',
+            f'VENV_DIR={development}',
+            f'RUNTIME_ENV_DIR={runtime}',
+            f'SBOM_ENV_DIR={tools}',
+            'RUNTIME_SETUP_COMMAND=true',
+            'SBOM_SETUP_COMMAND=true',
+            f'PY="{sys.executable}"',
+        ],
+        cwd=ROOT,
+        env={**os.environ, 'VIRTUAL_ENV': str(active)},
         capture_output=True,
         text=True,
         check=False,
     )
     assert result.returncode != 0
-    assert not output.exists()
+    assert 'distinct' in result.stderr or 'active environment' in result.stderr
+    assert not runtime.exists()
+    assert not tools.exists()
 
 
 @pytest.mark.parametrize(
@@ -175,3 +148,65 @@ def test_pr_routing_uses_configured_policy(
         check=False,
     )
     assert (result.returncode == 0) == success, result.stderr
+
+
+@pytest.mark.parametrize(
+    'change',
+    [
+        {'INSTALL_PROJECT': 'yes'},
+        {'INSTALL_TARGET': '--eval=anything'},
+        {'REQUESTED_PYTHON': '3.13\nunexpected=value'},
+        {'PYTHON_VERSION_FILE': 'missing-file'},
+    ],
+)
+def test_setup_rejects_invalid_inputs(
+    tmp_path: Path,
+    change: dict[str, str],
+) -> None:
+    """Fail before setup when action inputs cannot be interpreted safely."""
+    (tmp_path / '.python-version').write_text('3.13\n')
+    output = tmp_path / 'outputs'
+    result = subprocess.run(
+        ['bash', '-c', SETTINGS],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            'REQUESTED_PYTHON': '',
+            'PYTHON_VERSION_FILE': '.python-version',
+            'INSTALL_PROJECT': 'true',
+            'INSTALL_TARGET': 'install',
+            'GITHUB_OUTPUT': str(output),
+            **change,
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert not output.exists()
+
+
+@pytest.mark.parametrize('override', ['', '3.14'])
+def test_setup_resolves_version_file_or_explicit_override(
+    tmp_path: Path, override: str
+) -> None:
+    """Use the selected project version file unless a caller overrides it."""
+    (tmp_path / 'custom-python-version').write_text('3.13\n')
+    output = tmp_path / 'outputs'
+    result = subprocess.run(
+        ['bash', '-c', SETTINGS],
+        cwd=tmp_path,
+        env={
+            **os.environ,
+            'REQUESTED_PYTHON': override,
+            'PYTHON_VERSION_FILE': 'custom-python-version',
+            'INSTALL_PROJECT': 'false',
+            'INSTALL_TARGET': 'setup_tools',
+            'GITHUB_OUTPUT': str(output),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert output.read_text() == f'python-version={override or "3.13"}\n'
