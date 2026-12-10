@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# test release configuration and execution contract.
+# Offline regression coverage for source-release metadata.
 #
 # Responsibilities
-# - test release configuration and execution contract.
+# - Exercise aligned metadata using fictional project identities.
+# - Reject version drift, invalid releases and missing records.
 #
 # Maintainer Notes
 # - Keep behavior and documentation aligned with canonical project sources.
@@ -42,11 +43,11 @@ def checkout_fixture(
 ) -> Path:
     """Create an isolated checkout with matching release metadata."""
     (tmp_path / 'pyproject.toml').write_text(
-        '[project]\nname = "demo-travel-dbt"\nversion = "0.0.0"\n'
+        '[project]\nname = "example-source"\nversion = "0.0.0"\n'
     )
     (tmp_path / 'dbt_project.yml').write_text("version: '0.0.0'\n")
     (tmp_path / 'uv.lock').write_text(
-        '[[package]]\nname = "demo-travel-dbt"\nversion = "0.0.0"\n'
+        '[[package]]\nname = "example-source"\nversion = "0.0.0"\n'
     )
     records = tmp_path / 'docs/releases'
     records.mkdir(parents=True)

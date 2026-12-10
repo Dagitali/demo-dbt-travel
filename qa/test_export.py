@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# test export configuration and execution contract.
+# Regression coverage for deterministic source bundles and pins.
 #
 # Responsibilities
-# - test export configuration and execution contract.
+# - Verify content checksums and immutable Git identity.
+# - Reject mutable references and exclude consumer-owned profiles.
 #
 # Maintainer Notes
 # - Keep behavior and documentation aligned with canonical project sources.

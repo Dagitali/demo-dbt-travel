@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# test models configuration and execution contract.
+# Offline model replay, correction and deletion regression coverage.
 #
 # Responsibilities
-# - test models configuration and execution contract.
+# - Build isolated synthetic warehouses and verify output contracts.
+# - Check partition replacement after upstream corrections and deletions.
 #
 # Maintainer Notes
 # - Keep behavior and documentation aligned with canonical project sources.
