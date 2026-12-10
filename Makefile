@@ -36,6 +36,7 @@ MAXIMUM_PYTHON_VERSION ?= 3.14
 MYPY ?= $(PYTHON) -m mypy
 DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked
 LOCK_CHECK_COMMAND ?= $(UV) lock --check --offline
+ENVIRONMENT_REPORT_COMMAND ?= $(UV) --no-cache pip list --python $(PYTHON)
 
 ### Policy and Source Delivery ###
 
