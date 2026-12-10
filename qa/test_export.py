@@ -1,3 +1,16 @@
+# test_export.py
+# demo-travel-dbt/qa
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# test export configuration and execution contract.
+#
+# Responsibilities
+# - test export configuration and execution contract.
+#
+# Maintainer Notes
+# - Keep behavior and documentation aligned with canonical project sources.
+
 """Verify deterministic bundles retain the exact Git commit identity."""
 
 import gzip
@@ -9,10 +22,22 @@ import sys
 import tarfile
 from pathlib import Path
 
+# SECTION: CONSTANTS
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_export_is_deterministic_and_pinned(tmp_path):
+# !SECTION
+
+
+# SECTION: TESTS
+
+
+def test_export_is_deterministic_and_pinned(
+    tmp_path: Path,
+) -> None:
+    """Verify exports are reproducible and pinned to the requested revision."""
     revision = subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True
     ).strip()
@@ -35,6 +60,7 @@ def test_export_is_deterministic_and_pinned(tmp_path):
     assert pin['revision'] == revision
     assert pin['sha256'] == hashlib.sha256(content).hexdigest()
     with tarfile.open(fileobj=io.BytesIO(gzip.decompress(content))) as archive:
+        assert archive.pax_headers is not None
         assert archive.pax_headers['comment'] == revision
         names = archive.getnames()
         assert 'travel_analytics/LICENSE' in names
@@ -42,7 +68,10 @@ def test_export_is_deterministic_and_pinned(tmp_path):
         assert not any('profiles.yml' in name for name in names)
 
 
-def test_export_rejects_mutable_refs_and_tree_objects(tmp_path):
+def test_export_rejects_mutable_refs_and_tree_objects(
+    tmp_path: Path,
+) -> None:
+    """Verify exports reject mutable refs and tree objects."""
     tree = subprocess.check_output(
         ['git', 'rev-parse', 'HEAD^{tree}'], cwd=ROOT, text=True
     ).strip()
@@ -58,6 +87,10 @@ def test_export_rejects_mutable_refs_and_tree_objects(tmp_path):
             ],
             capture_output=True,
             text=True,
+            check=False,
         )
         assert result.returncode != 0
         assert not (tmp_path / 'invalid').exists()
+
+
+# !SECTION
