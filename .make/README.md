@@ -28,7 +28,9 @@ The root Makefile selects variables, includes shared rules, then defines project
 tooling, and `policy.mk` exposes caller-selected Popo checks, including `file-headers` and
 `automation-contracts`.  Locally authored `source.mk` provides configurable lock checks, source
 exports and release-record gates.  Locally authored `evidence.mk` provides explicit isolated
-inventory setup and report generation.  Each phony target has an adjacent `.PHONY` declaration.
+inventory setup and report generation.  `dependencies.mk` separates compatibility setup from tests;
+`audit.mk` separates runtime requirements export and auditor installation from advisory queries.
+Each phony target has an adjacent `.PHONY` declaration.
 
 ## Environment Selection
 
@@ -54,10 +56,10 @@ publishes anything.
 
 `upstream.json` in this directory records the three copied Popo fragments, their immutable source
 revision, source/adopted hashes and reviewed adaptations.  Root `upstream.json` separately records
-adopted editor, Git and GitHub configuration.  The authored `source.mk`, `evidence.mk` and
-`dependencies.mk` are maintained here through normal code review; they are not represented as
-upstream copies.  Policy explicitly lists the copied Make paths, so their provenance checks remain
-mandatory.
+adopted editor, Git and GitHub configuration.  The authored `source.mk`, `evidence.mk`,
+`dependencies.mk` and `audit.mk` are maintained here through normal code review; they are not
+represented as upstream copies.  Policy explicitly lists the copied Make paths, so their checks
+remain mandatory.
 
 Format and review copied files before recording adopted hashes.  Preserve their upstream source
 hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
