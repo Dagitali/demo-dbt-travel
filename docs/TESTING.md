@@ -75,6 +75,11 @@ shell commands.  Successful validation leaves the fixture bytes unchanged.
 
 ## Artifact Evidence
 
+Exporter fixtures also exercise a separate committed Git checkout with custom repository identity,
+package prefix, include paths and output names.  They preserve its dirty working tree, reject
+invalid names and selections before writing outputs, and compare default archive bytes with the
+original export command.  This validates reuse of the exporter without changing standard consumers.
+
 Exports read committed Git content.  Running export tests against a dirty checkout does not validate
 uncommitted SQL or configuration in an archive.  After reviewed integration, export the full commit,
 inspect the archive and update consumers with its matching pin; run each consumer's own gates.  No
