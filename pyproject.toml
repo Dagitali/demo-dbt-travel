@@ -30,6 +30,7 @@ package = false
 audit = ["pip-audit==2.10.1"]
 dev = [
   "pytest>=8,<10",
+  "pytest-cov>=7.1.0,<8",
   "ruff>=0.16.9,<0.18",
   "mypy>=1.19,<3",
   "types-requests",
@@ -40,6 +41,16 @@ dev = [
   "types-pyyaml>=6.0.12.20261206",
 ]
 sbom = ["cyclonedx-bom==7.2.2"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+
+[tool.coverage.run]
+branch = true
+source = ["scripts"]
+patch = ["subprocess"]
 
 [tool.ruff]
 target-version = "py313"
