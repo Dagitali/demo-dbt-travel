@@ -20,14 +20,24 @@ Versioned changes are summarized here; the [release archive](docs/releases/READM
 compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
+  - [Changed](#changed)
   - [Added](#added)
 - [\[0.0.0\] - 2026-12-09](#000---2026-12-09)
   - [Added](#added-1)
 
 ## Unreleased
 
+### Changed
+
+- Raise the DuckDB runtime minimum from 1.4 to 2.0.1, the latest stable release, and align the
+  minimum-dependency fixture and lock metadata.  Older DuckDB versions are no longer supported.
+
 ### Added
 
+- Mirror canonical direct runtime minimums in a checked constraints fixture using Popo's native
+  dependency policy, and test minimum/newest compatible selections in isolated CI environments.
+- Expose compatibility setup and read-only verification through reusable Make rules while preserving
+  the locked development environment and source-checkout execution contract.
 - Enforce maintained-file header structure and local action interfaces with native Popo validators
   selected through repository configuration and reusable Make entry points.
 - Link canonical Engineering development, release, incident and required-check procedures while

@@ -21,7 +21,7 @@ the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
 [release archive](docs/releases/README.md) for scope and validation.
 
 All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
-travel costs.  Python 3.13 and uv are required.
+travel costs.  Python 3.13, DuckDB `>=2.0.1,<3` and uv are required.
 
 - [Quick Start](#quick-start)
 - [Consumer Contract](#consumer-contract)
@@ -56,6 +56,10 @@ source/asset mappings belong to consumers.  Git package installation can replace
 cross-repository authentication is separately configured.
 
 ## Review and License
+
+Runtime minimums are checked against `pyproject.toml` with `make dependency-policy`.  The
+[dependency compatibility guide](CI-CD-WORKFLOWS.md#dependency-compatibility) describes isolated
+minimum/newest validation alongside the locked contributor environment.
 
 Reusable development and recovery procedures are linked from the
 [shared Engineering guide](docs/engineering.md).  Header and automation contracts run through the

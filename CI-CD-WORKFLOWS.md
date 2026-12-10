@@ -18,6 +18,7 @@ Maintainer Notes
 
 - [Workflow Map](#workflow-map)
 - [Shared Setup and Quality Gates](#shared-setup-and-quality-gates)
+- [Dependency Compatibility](#dependency-compatibility)
 - [Pull Request Policy](#pull-request-policy)
 - [Tagged Source Delivery](#tagged-source-delivery)
 - [Optional Publication](#optional-publication)
@@ -59,6 +60,36 @@ tools.  CI cancels superseded runs; CD preserves in-progress release validation.
 [Dependabot](.github/dependabot.yml) routes routine dependency updates to `develop`; security
 updates follow GitHub's default-branch behavior.  These declarations neither configure branch
 protection nor create labels.
+
+## Dependency Compatibility
+
+CI also resolves the declared minimum and newest compatible runtime selections in separate Ubuntu
+jobs.  Shared setup uses the canonical Python version file and `install: 'false'`;
+`make dependency-setup` explicitly prepares the selected environment.  `make test-dependencies`
+checks installed requirements, reports resolved versions and runs the normal regression and
+disposable consumer installation suites with that environment's interpreter.
+
+For local minimum-version validation, run these commands; repeat with `newest` for the other
+selection:
+
+```sh
+make dependency-setup DEPENDENCY_BOUNDARY=lowest
+make test-dependencies DEPENDENCY_BOUNDARY=lowest
+```
+
+The default directories are `build/dependencies-lowest` and `build/dependencies-newest`.  Setup
+refuses to reuse the locked development or active environment.  It reads dependency declarations and
+the development group from `pyproject.toml`; the lowest selection also applies
+`requirements/lowest.txt` as a constraint.  Newest permits upgrades within declared ranges.  The
+setup uses dependency installation rather than installing this source project as a wheel.  Neither
+path updates `uv.lock`, and ordinary checks never install compatibility environments.
+
+The minimum fixture covers direct runtime dependencies only.  Development tools and transitive
+dependencies resolve compatibly within their declarations; this does not establish every transitive
+minimum or every allowed combination.  Newest is the resolver's selection when setup runs, not a
+permanent version promise.  Locked Linux/macOS validation remains separate.  The added jobs do not
+configure hosted required-check rules; verify emitted names and enforcement through the
+[shared required-check procedure](docs/engineering.md).
 
 ## Pull Request Policy
 

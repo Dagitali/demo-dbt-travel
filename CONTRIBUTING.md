@@ -62,13 +62,21 @@ Follow [Architecture](ARCHITECTURE.md), [Design](DESIGN.md) and the
 
 ## Make and Upstream Configuration
 
+`pyproject.toml` owns dependency ranges; `requirements/lowest.txt` mirrors each direct runtime lower
+bound for compatibility testing.  Update both together and run `make dependency-policy`.  This
+read-only native Popo check is part of the same guardrails profile used by hooks and CI.  `uv.lock`
+remains the normal contributor setup contract; compatibility experiments use separate environments
+and do not rewrite it.
+
 Mirror Popo's root-variable/include/project-target layout.  Shared rules remain in `.make`; put
 `.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
 implicitly update copied files.
 
 `.make/source.mk` contains locally authored configurable source-export and release rules.
-`.make/evidence.mk` separates isolated inventory setup from report generation.  The root selects
-commands and paths; copied Popo fragments retain reviewed, checksum-recorded adaptations.
+`.make/evidence.mk` separates isolated inventory setup from report generation.
+`.make/dependencies.mk` separates compatibility setup from checks of an existing environment.  The
+root selects commands and paths; copied Popo fragments retain reviewed, checksum-recorded
+adaptations.
 
 `.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
 and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
