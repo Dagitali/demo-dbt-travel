@@ -34,6 +34,10 @@ ordinary checks do not install tools or rewrite sources.  `make help` lists targ
 show-venv` reports environment selection.  `make hooks` separately installs optional commit-message,
 commit and push hooks.
 
+Run `make report-environment` after installation to capture the actual selected interpreter version
+and installed packages.  This read-only command complements `show-venv` path diagnostics and never
+installs tools.  Review diagnostic output before sharing it outside the repository.
+
 The hygiene hooks follow Popo's shared syntax, byte-order, line-ending, symlink, permalink and
 test-name checks.  Test-name checks select `qa/`; `tests/` remains the dbt SQL suite.  Ruff settings
 in `pyproject.toml` select Python linting and formatting through Make.
@@ -41,9 +45,10 @@ in `pyproject.toml` select Python linting and formatting through Make.
 ## Source and Documentation Style
 
 Use single-quoted Python strings, 88-character Python lines, strict typing and NumPy-style public
-docstrings.  Docstring lines fit 79 characters including indentation.  Describe parameters, returns
-and propagated exceptions.  Keep tests synthetic and independent of live services.  Retain the
-source-checkout contract.
+docstrings.  Ruff uses the preferred quote style inside f-string expressions as well as outer
+strings, following Popo's Python 3.13 formatting convention.  Docstring lines fit 79 characters
+including indentation.  Describe parameters, returns and propagated exceptions.  Keep tests
+synthetic and independent of live services.  Retain the source-checkout contract.
 
 Use Title Case for Markdown headings at every level, preserving product names and code identifiers.
 Use file headers with the filename, project identity, copyright, purpose, responsibilities and

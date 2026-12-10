@@ -57,6 +57,12 @@ includes native file-header and automation-contract checks, covering local actio
 as workflow sources.  Setup can use the network; tests use synthetic fixtures and local Git data
 without live services.  No CI job requires cloud credentials.
 
+After installation, shared setup runs `make report-environment` to report the selected Python
+version and installed packages, complementing uv/version and path diagnostics.  `install: 'false'`
+skips that installed-environment report so setup-only callers do not require a contributor
+environment.  The root selects a uv package listing; reusable Make rules also support pip or another
+caller-selected reporting command.  Reporting never installs tools or changes the lockfile.
+
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
 tools.  CI run names identify PR source/target branches, merge queues, pushes or manual dispatches
 using Popo's shared event context.  Job identifiers remain stable.  CI cancels superseded runs; CD

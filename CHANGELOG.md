@@ -29,6 +29,11 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Align nested Python string formatting with Popo and add a configurable read-only environment
+  report shared by local diagnostics and setup automation; setup-only callers skip installed-package
+  reporting.
+- Align the development Ruff range with Popo (`>=0.16.9,<0.18`) so the declared minimum supports
+  the shared nested-string formatting setting.
 - Generalize optional dependency-audit preparation and execution through caller-configurable Make
   rules; align manual workflow artifact settings and audit documentation with Popo while retaining
   isolated locked tooling, explicit advisory queries and failing findings.

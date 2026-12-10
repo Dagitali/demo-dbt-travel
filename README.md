@@ -38,6 +38,9 @@ UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated obs
 airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a different
 local database.
 
+After installation, `make report-environment` reports the selected Python version and installed
+packages for reproducible diagnostics.  `make show-venv` describes environment paths before setup.
+
 ## Consumer Contract
 
 Consumers supply raw.weather with observation_id, station, observed_at, observation_date, wind_kmh,
