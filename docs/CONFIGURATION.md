@@ -40,6 +40,7 @@ for a local environment or another source-package consumer.
 | --- | --- |
 | `UV`, `PY`, `PYTHON` | Lockfile tool, bootstrap interpreter and check interpreter |
 | `MYPY`, `PYTEST`, `TEST_ARGS` | Type checker, test runner and optional test arguments |
+| `ENVIRONMENT_REPORT_COMMAND` | Read-only installed-package report for the selected interpreter |
 | `ARTIFACT_DIR`, `INSTALLATION_TEST_PATH`, `INSTALLATION_TEST_ARGS` | Existing source artifacts and opt-in consumer tests |
 | `RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` | Isolated inventory environments and generated report |
 | `AUDIT_ENV_DIR`, `AUDIT_PYTHON` | Isolated auditor environment and interpreter |

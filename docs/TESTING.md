@@ -42,6 +42,10 @@ syncing or rewriting source.  Hooks delegate to Make through `check-pre-commit` 
 `check-pre-push`; the commit-message hook checks Conventional Commits.  No test requires live
 services.
 
+`make report-environment` captures the selected interpreter and resolved package versions without
+preparing an environment.  Automation fixtures exercise the reusable report from an unrelated
+consumer directory, preserve reporting failures and verify that no environment or output is created.
+
 ## Test Layers
 
 `qa/test_models.py` builds synthetic fixtures in a temporary DuckDB warehouse and checks repeated
