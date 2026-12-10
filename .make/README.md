@@ -25,10 +25,10 @@ Maintainer Notes
 
 The root Makefile selects variables, includes shared rules, then defines project commands.
 `common.mk` composes checks and builds, `python.mk` handles explicit environment setup and Python
-tooling, and `policy.mk` exposes Popo checks.  Locally authored `source.mk` provides configurable
-lock checks, source exports and release-record gates.  Locally authored `evidence.mk` provides
-explicit isolated inventory setup and report generation.  Each phony target has an adjacent `.PHONY`
-declaration.
+tooling, and `policy.mk` exposes caller-selected Popo checks, including `file-headers` and
+`automation-contracts`.  Locally authored `source.mk` provides configurable lock checks, source
+exports and release-record gates.  Locally authored `evidence.mk` provides explicit isolated
+inventory setup and report generation.  Each phony target has an adjacent `.PHONY` declaration.
 
 ## Environment Selection
 
