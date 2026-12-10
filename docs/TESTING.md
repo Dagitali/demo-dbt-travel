@@ -34,6 +34,7 @@ Maintainer Notes
 | Workflow | `make github-actions-pins self-check` and `actionlint` when available |
 | Export or consumer installation | `make test-installation`; supply `ARTIFACT_DIR` for existing artifacts |
 | Inventory tooling | `make sbom-setup sbom` and inspect runtime/tool separation |
+| Audit orchestration | `make test TEST_ARGS="-k audit"`; advisory queries remain separate |
 | Release | `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make demo` |
 
 Run `make install` explicitly before checks.  `make check` runs the configured quality gate without
@@ -54,7 +55,9 @@ coverage includes multiline dependency-cache inputs, nested project paths, liter
 lines and rejection of empty cache selections before tool setup.  `qa/test_delivery.py` executes the
 actual CD tag-selection shell in disposable Git repositories, covering valid tags, lightweight tags,
 invalid versions and commits outside default-branch history.  It never publishes or mutates checkout
-tags.
+tags.  Audit fixtures reject environment reuse and missing requirements, dispatch a substitute
+auditor without installing tools, and retain reports and failures without querying advisory
+services.
 
 `qa/e2e/` is opt-in and excluded from default discovery.  `make test-installation` selects its
 source-installation test explicitly; `make test-full` runs both default and installation suites.

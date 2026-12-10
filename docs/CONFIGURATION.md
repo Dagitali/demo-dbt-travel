@@ -42,6 +42,9 @@ for a local environment or another source-package consumer.
 | `MYPY`, `PYTEST`, `TEST_ARGS` | Type checker, test runner and optional test arguments |
 | `ARTIFACT_DIR`, `INSTALLATION_TEST_PATH`, `INSTALLATION_TEST_ARGS` | Existing source artifacts and opt-in consumer tests |
 | `RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` | Isolated inventory environments and generated report |
+| `AUDIT_ENV_DIR`, `AUDIT_PYTHON` | Isolated auditor environment and interpreter |
+| `AUDIT_REQUIREMENTS`, `AUDIT_FILENAME` | Exported runtime requirements and JSON findings |
+| `AUDIT_EXPORT_COMMAND`, `AUDIT_SETUP_COMMAND`, `AUDIT_RUN_COMMAND` | Explicit audit preparation and separately invoked advisory command |
 | `DEPENDENCY_BOUNDARY`, `DEPENDENCY_ENV_DIR`, `DEPENDENCY_PYTHON` | Selected compatibility resolution and isolated interpreter |
 | `DEPENDENCY_INPUTS`, `DEPENDENCY_LOWEST_COMMAND`, `DEPENDENCY_NEWEST_COMMAND` | Canonical installer inputs and boundary setup commands |
 | `DEPENDENCY_VERIFY_COMMAND`, `DEPENDENCY_REPORT_COMMAND`, `DEPENDENCY_CHECK_TARGETS` | Read-only compatibility verification and test composition |
