@@ -1,3 +1,18 @@
+<!--
+README.md
+demo-travel-dbt/docs/releases
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+README guidance and repository responsibilities.
+
+Responsibilities
+- README guidance and repository responsibilities.
+
+Maintainer Notes
+- Keep behavior and documentation aligned with canonical project sources.
+-->
+
 # Release Notes Archive
 
 Release records describe scope, compatibility, validation and recovery.  See the

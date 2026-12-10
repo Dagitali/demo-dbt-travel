@@ -1,3 +1,18 @@
+<!--
+README.md
+demo-travel-dbt/.make
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+README guidance and repository responsibilities.
+
+Responsibilities
+- README guidance and repository responsibilities.
+
+Maintainer Notes
+- Keep behavior and documentation aligned with canonical project sources.
+-->
+
 # Make Include Architecture
 
 The root Makefile selects project variables and standalone dbt targets, then

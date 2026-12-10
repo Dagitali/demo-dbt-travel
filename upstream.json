@@ -132,7 +132,7 @@
       "path": ".github/copilot-instructions.md",
       "upstreamPath": ".github/copilot-instructions.md",
       "upstreamSha256": "3c785746d796e2bcb18852dc31660fcdbd837a8580b663e90114d913bbb6b5da",
-      "sha256": "c9eb13731823dcd5123c2eb48f5793149ba825f50e764167099ab6f41c40248c",
+      "sha256": "265ddbbe2e1d187bda64e955cfc29bb917bac332565bd286a9d00968cd0007c1",
       "customization": {
         "reason": "Keep the authoritative agent and contributor pointers without importing unrelated shared diagram instructions.",
         "owner": "Dagitali maintainers",
