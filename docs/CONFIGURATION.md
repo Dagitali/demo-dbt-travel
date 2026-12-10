@@ -41,6 +41,8 @@ for a local environment or another source-package consumer.
 | --- | --- |
 | `UV`, `PY`, `PYTHON` | Lockfile tool, bootstrap interpreter and check interpreter |
 | `MYPY`, `PYTEST`, `TEST_ARGS` | Type checker, test runner and optional test arguments |
+| `COVERAGE_DATA_FILE`, `COVERAGE_OUTPUT` | Generated coverage data and JSON report paths |
+| `COVERAGE_COMMAND` | Explicit source scope, reporter and test selection for `test-coverage` |
 | `ENVIRONMENT_REPORT_COMMAND` | Read-only installed-package report for the selected interpreter |
 | `ARTIFACT_DIR`, `INSTALLATION_TEST_PATH`, `INSTALLATION_TEST_ARGS` | Existing source artifacts and opt-in consumer tests |
 | `RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` | Isolated inventory environments and generated report |
