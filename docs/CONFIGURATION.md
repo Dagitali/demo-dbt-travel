@@ -34,6 +34,16 @@ separately installs optional hooks.
 
 ## Contributor Command Overrides
 
+Project navigation URLs and license/notice metadata are declared under `[project]` in
+`pyproject.toml`, following Popo's metadata structure.  `tool.uv.package = false` still preserves
+source-checkout execution; these fields do not introduce a Python distribution or publication step.
+License metadata does not change the explicit source-export include list or existing bundle bytes.
+
+Pytest uses native `[tool.pytest]` settings, with `pytest>=9.1.1,<10` in the development group and a
+configuration minimum of 9.1.  Discovery remains `qa/`, excluding `e2e` unless explicitly selected;
+strict configuration/markers and importlib mode remain enabled.  Shared tool defaults do not change
+dbt SQL discovery or the separate source-installation contract.
+
 The root Makefile selects commands before loading reusable rules.  Override only the boundary needed
 for a local environment or another source-package consumer.
 

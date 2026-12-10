@@ -49,6 +49,11 @@ consumer directory, preserve reporting failures and verify that no environment o
 
 ## Test Layers
 
+Canonical native `[tool.pytest]` settings require pytest 9.1 or newer; the development requirement
+is `>=9.1.1,<10`.  `testpaths = ["qa"]` selects the default suite, and `norecursedirs = ["e2e"]`
+keeps source-installation tests opt-in.  Explicit test paths still select that suite through Make.
+Importlib mode, strict configuration and strict markers follow Popo's shared defaults.
+
 `qa/test_models.py` builds synthetic fixtures in a temporary DuckDB warehouse and checks repeated
 execution, upstream deletion and correction reconciliation.  `tests/` contains dbt SQL contract
 tests, not Python pytest tests.  `qa/test_export.py` checks deterministic archives, Git identity,
