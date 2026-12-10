@@ -60,9 +60,9 @@
       "path": ".gitignore",
       "upstreamPath": ".gitignore",
       "upstreamSha256": "fd45726958343b66138cc1069846ad0cd42613abee266f68e5785f4f7ca4a5d4",
-      "sha256": "482f9b91be56bb17b3b72b005b97856a800aa32984410217690533e778af86d7",
+      "sha256": "16037b609189460c82b7c0aa5472d5b812b80266ed2c96b11b2f62420dd57818",
       "customization": {
-        "reason": "Retain generic Popo exclusions and project outputs; ignore generated inventory reports under reports/.",
+        "reason": "Retain generic Popo exclusions and project outputs; ignore generated inventory reports under reports/. Keep the leading comment block contiguous and use the configured directory identity.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -156,9 +156,9 @@
       "path": ".github/workflows/pr.yml",
       "upstreamPath": ".github/workflows/pr.yml",
       "upstreamSha256": "c57e59377f98fc5d587adc14c2923aaa9b633a3b1a5f73055a2a98624597c927",
-      "sha256": "51d605cefa5b58b89ae1396a8008bc257e632eaae5bbe203ef54a21aed4391d5",
+      "sha256": "f0e70943964aa4f0e361c90269983334dffb4077c9a6f8dc6f4501da04cf1398",
       "customization": {
-        "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names.",
+        "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names. Use the common workflow-directory header identity.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -168,9 +168,9 @@
       "path": ".github/workflows/deployment-test.yml",
       "upstreamPath": ".github/workflows/deployment-test.yml",
       "upstreamSha256": "19aaec4b6842de2a95c8e1d5e83f04fea68165bd307e820110547043f9e4fb4b",
-      "sha256": "64e78585c6aaab0ce4b2ead2c944ce445881cc7c0847aafa519425c6732d17b0",
+      "sha256": "ac2512eef3d4a3c3e7831f6d49c3255ae40c4eb12e111aed76c4d0e1b3a4889c",
       "customization": {
-        "reason": "Adapt disposable installation validation to local dbt source bundles and the supported platform matrix.",
+        "reason": "Adapt disposable installation validation to local dbt source bundles and the supported platform matrix. Use the common workflow-directory header identity.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -180,9 +180,9 @@
       "path": ".github/workflows/sbom.yml",
       "upstreamPath": ".github/workflows/sbom.yml",
       "upstreamSha256": "d5847730017ff82853a436f164b769b995d3c5ad712a47c07154eff87d1a9c94",
-      "sha256": "b301fb4cfe21abf9ecf43cd3b13fa98cdce9928790ee8ff9dc413b0764c3d8ed",
+      "sha256": "ffef75c96b56120c8b493c72ad2f2a21214be9b7173f4be482fb0d4d027ea31d",
       "customization": {
-        "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project.",
+        "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project. Use the common workflow-directory header identity.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
