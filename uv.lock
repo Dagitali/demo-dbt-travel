@@ -495,7 +495,7 @@ dev = [
     { name = "mypy", specifier = ">=1.19,<3" },
     { name = "popo", git = "https://github.com/Dagitali/popo.git?rev=969c013ec74effc3313a8e5bb08cb29e24bfc653" },
     { name = "pre-commit", specifier = ">=4,<5" },
-    { name = "pytest", specifier = ">=8,<10" },
+    { name = "pytest", specifier = ">=9.1.1,<10" },
     { name = "pytest-cov", specifier = ">=7.1.0,<8" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "ruff", specifier = ">=0.16.9,<0.18" },
