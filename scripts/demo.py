@@ -1,3 +1,17 @@
+# demo.py
+# demo-travel-dbt/scripts
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Synthetic fixture loading and standalone model execution.
+#
+# Responsibilities
+# - Populate a dedicated raw warehouse and execute local dbt builds.
+# - Verify the fixture output grain without live service requirements.
+#
+# Maintainer Notes
+# - Use a dedicated demo warehouse; fixture loading replaces raw.weather.
+
 """Build the shared models from an explicitly synthetic raw-table fixture."""
 
 import json
@@ -9,11 +23,23 @@ from pathlib import Path
 
 import duckdb
 
+# SECTION: CONSTANTS
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def load_fixture(path: Path) -> None:
-    """Replace the standalone synthetic raw relation.
+# !SECTION
+
+
+# SECTION: FUNCTIONS
+
+
+def load_fixture(
+    path: Path,
+) -> None:
+    """
+    Replace the standalone synthetic raw relation.
 
     Parameters
     ----------
@@ -58,8 +84,11 @@ def load_fixture(path: Path) -> None:
         )
 
 
-def build(path: Path) -> None:
-    """Build and test the shared models for the fixture partition.
+def build(
+    path: Path,
+) -> None:
+    """
+    Build and test the shared models for the fixture partition.
 
     Parameters
     ----------
@@ -106,5 +135,14 @@ def main() -> None:
     print('PASS: 24 synthetic facts and six airport-day rows')
 
 
+# !SECTION
+
+
+# SECTION: MAIN ENTRY POINT
+
+
 if __name__ == '__main__':
     main()
+
+
+# !SECTION

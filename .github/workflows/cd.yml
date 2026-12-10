@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# cd.yml
+# demo-travel-dbt/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Validated tagged-source delivery and optional GitHub publication.
+#
+# Responsibilities
+# - Validate an existing annotated version tag on the default branch history.
+# - Export once, test that source bundle and attach checksums and a runtime SBOM.
+# - Optionally create a GitHub Release from those validated artifacts.
+#
+# Maintainer Notes
+# - Tag pushes validate only. Publication requires manual opt-in from the
+#   default branch, ENABLE_RELEASE_PUBLISHING=true and the release environment.
+# - Configure required environment reviewers before enabling publication;
+#   workflow declarations do not establish hosted protections.
+# - Publication does not create tags, replace releases or publish to an index.
+# - Historical releases are never marked latest automatically.
+# - Only publication has contents:write; no tagged code runs in that job.
+# - Preserve immutable action pins and recheck the tag object before publishing.
+#
+# References
+# - GitHub release CLI:
+#   https://cli.github.com/manual/gh_release_create
+# - CycloneDX Python tooling:
+#   https://cyclonedx-bom-tool.readthedocs.io/en/latest/usage.html
+
+---
+name: Continuous Delivery (CD)
+run-name: 'CD: validate ${{ inputs.release_tag || github.ref_name }}'
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing annotated vMAJOR.MINOR.PATCH tag
+        required: true
+        type: string
+      publish:
+        description: Publish validated source bundle as a new GitHub Release
+        type: boolean
+        default: false
+permissions: {}
+env:
+  RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+  SOURCE_DIST_DIR: dist
+  RELEASE_ARTIFACT_NAME: release-artifacts
+  ARTIFACT_RETENTION_DAYS: '14'
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.release_tag || github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: Validate and export release source
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      tag_object: ${{ steps.tag.outputs.tag_object }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and select annotated release tag
+        id: tag
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Release tag must use vMAJOR.MINOR.PATCH' >&2
+            exit 1
+          fi
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          tagged_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          git merge-base --is-ancestor "$tagged_commit" "refs/remotes/origin/$DEFAULT_BRANCH"
+          echo "tag_object=$(git rev-parse "refs/tags/$RELEASE_TAG")" >> "$GITHUB_OUTPUT"
+          git checkout --detach "$tagged_commit"
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
+      - name: Validate release source and demo
+        run: make check demo docs-markdown release-changelog release-metadata RELEASE_VERSION="$RELEASE_TAG"
+      - name: Export the validated commit
+        run: |
+          set -euo pipefail
+          make dist SOURCE_REVISION="$(git rev-parse HEAD)"
+      - name: Test the exact source artifacts selected for delivery
+        run: make test-installation ARTIFACT_DIR="$SOURCE_DIST_DIR"
+      - name: Inventory the locked runtime separately from generation tools
+        run: >-
+          make sbom-setup sbom
+          RUNTIME_ENV_DIR="$RUNNER_TEMP/release-runtime"
+          SBOM_ENV_DIR="$RUNNER_TEMP/release-tools"
+          SBOM_OUTPUT="$SOURCE_DIST_DIR/python-sbom.json"
+      - name: Generate artifact checksums
+        run: |
+          set -euo pipefail
+          (cd "$SOURCE_DIST_DIR" && sha256sum -- ./*.tar.gz ./*.json > SHA256SUMS)
+      - name: Upload validated source artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ env.RELEASE_ARTIFACT_NAME }}
+          path: ${{ env.SOURCE_DIST_DIR }}/
+          if-no-files-found: error
+          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
+  release:
+    name: Publish GitHub release
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.publish &&
+      vars.ENABLE_RELEASE_PUBLISHING == 'true' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated source artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ env.RELEASE_ARTIFACT_NAME }}
+          path: ${{ env.SOURCE_DIST_DIR }}
+      - name: Verify tag and publish without replacing a release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_TAG_OBJECT: ${{ needs.build.outputs.tag_object }}
+        run: |
+          set -euo pipefail
+          current_tag="$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')"
+          test "$current_tag" = "$EXPECTED_TAG_OBJECT"
+          (cd "$SOURCE_DIST_DIR" && sha256sum --check SHA256SUMS)
+          gh release create "$RELEASE_TAG" --verify-tag --generate-notes --latest=false \
+            "$SOURCE_DIST_DIR"/*.tar.gz "$SOURCE_DIST_DIR"/*.json "$SOURCE_DIST_DIR"/SHA256SUMS

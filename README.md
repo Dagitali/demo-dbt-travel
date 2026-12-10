@@ -1,45 +1,115 @@
+<!--
+README.md
+demo-travel-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Project overview, contributor quick start and consumer entry points.
+
+Responsibilities
+- Introduce the supported source workflow and data contract.
+- Link canonical guides rather than duplicating detailed policy.
+
+Maintainer Notes
+- Keep behavior and documentation aligned with canonical project sources.
+-->
+
 # Demo Travel dbt
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.
-All fixtures are synthetic; metrics describe weather exposure, not actual flight
-delays or corporate travel costs. Python 3.13 and uv are required.
+Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0** is
+the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
+[release archive](docs/releases/README.md) for scope and validation.
+
+All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
+travel costs.  Python 3.13, DuckDB `>=2.0.1,<3` and uv are required.
+
+- [Quick Start](#quick-start)
+- [Consumer Contract](#consumer-contract)
+- [Package Installation](#package-installation)
+- [Review and License](#review-and-license)
+- [Reproducible Consumer Export](#reproducible-consumer-export)
+- [Runtime Inventory](#runtime-inventory)
 
 ## Quick Start
 
-Run `make install`, `make check`, then `make demo`. The fixture harness creates
-24 raw observations for two UTC dates; dbt produces 24 facts and six airport-day
-rows, with two elevated observations per airport/day. No live API is contacted.
-Set TRAVEL_WAREHOUSE to an absolute path for a different local database.
+Run `make install`, `make check`, then `make demo`.  Run `make test-installation` to verify an
+exported package in a disposable consumer.  The fixture harness creates 24 raw observations for two
+UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated observations per
+airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a different
+local database.
+
+After installation, `make report-environment` reports the selected Python version and installed
+packages for reproducible diagnostics.  `make show-venv` describes environment paths before setup.
+
+Run `make test-coverage` separately for Python script branch coverage and a JSON report.  See the
+[coverage guide](docs/TESTING.md#python-coverage-reporting) for scope, output paths and limitations.
 
 ## Consumer Contract
 
-Consumers supply raw.weather with observation_id, station, observed_at,
-observation_date, wind_kmh, visibility_m, source_mode and loaded_at. Models retain
-stg_weather, fct_weather_risk and mart_airport_day in the configured analytics
-schema. Set partition_date for incremental builds. Replacing a partition removes
-facts that disappeared upstream. Null measurements remain explicit.
+Consumers supply raw.weather with observation_id, station, observed_at, observation_date, wind_kmh,
+visibility_m, source_mode and loaded_at.  Models retain stg_weather, fct_weather_risk and
+mart_airport_day in the configured analytics schema.  Set partition_date for incremental builds.
+Replacing a partition removes facts that disappeared upstream.  Null measurements remain explicit.
 
 ## Package Installation
 
-The three orchestration demos consume a Git-commit-pinned, SHA-256-verified
-source archive through a local dbt package installed during explicit setup.
-This keeps private CI independent of cross-repository credentials or adjacent
-clones. The archive is a review artifact, not a published release. Regenerate
-it from a reviewed commit and update consumers together; never edit installed
-package SQL. Models and tests are owned here. Profiles and orchestrator-specific
-source/asset mappings belong to consumers. Git package installation can replace
-the archive when cross-repository authentication is separately configured.
+The three orchestration demos consume a Git-commit-pinned, SHA-256-verified source archive through a
+local dbt package installed during explicit setup.  This keeps private CI independent of
+cross-repository credentials or adjacent clones.  Release bundles retain an immutable commit pin and
+content checksum.  Regenerate from a reviewed release commit and update consumers together; never
+edit installed package SQL.  Models and tests are owned here.  Profiles and orchestrator-specific
+source/asset mappings belong to consumers.  Git package installation can replace the archive when
+cross-repository authentication is separately configured.
 
 ## Review and License
 
-Feature PRs target develop. No merges, tags or publication are implicit.
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
-and [MIT license](LICENSE).
+Canonical project links, license/notice metadata and native pytest settings live in
+`pyproject.toml`.  The [testing guide](docs/TESTING.md) describes the configured source-checkout
+suite and separate artifact-installation checks.
+
+Shared repository conventions follow Popo; the
+[design comparison](DESIGN.md#intentional-differences-from-popo) records the runtime, packaging and
+consumer differences that remain intentional.
+
+Runtime minimums are checked against `pyproject.toml` with `make dependency-policy`.  The
+[dependency compatibility guide](CI-CD-WORKFLOWS.md#dependency-compatibility) describes isolated
+minimum/newest validation alongside the locked contributor environment.
+
+Optional hooks share Popo's general repository hygiene checks.  Contributor automation accepts
+multiple dependency-cache inputs for reuse in nested source checkouts; see the
+[setup interface](CI-CD-WORKFLOWS.md#shared-setup-and-quality-gates) and
+[staging guidance](CONTRIBUTING.md#make-and-upstream-configuration).
+
+Reusable development and recovery procedures are linked from the
+[shared Engineering guide](docs/engineering.md).  Header and automation contracts run through the
+same configured Popo profile in local hooks and CI.
+
+Feature PRs target develop.  No merges, tags or publication are implicit.  See the
+[documentation index](docs/README.md), [architecture](ARCHITECTURE.md),
+[workflow map](CI-CD-WORKFLOWS.md) and [support](SUPPORT.md).  See [contributing](CONTRIBUTING.md),
+[security](SECURITY.md), [changelog](CHANGELOG.md) and [MIT license](LICENSE).
 
 ## Reproducible Consumer Export
 
-Run `.venv/bin/python scripts/export_package.py --revision COMMIT --output DIR`
-with a full reviewed commit hash and an explicit output directory. Copy the
-resulting archive to the consumer dbt directory and its pin JSON into config,
-then run make dbt-deps and the consumer gates. The exporter does not fetch,
-merge, tag or publish anything. CI verifies deterministic bytes and Git identity.
+Run `make dist SOURCE_REVISION=COMMIT SOURCE_DIST_DIR=DIR` with a full reviewed commit hash and an
+explicit output directory.  The direct CLI remains available as `scripts/export_package.py
+--revision COMMIT --output DIR`.  Copy the resulting archive to the consumer dbt directory and its
+pin JSON into config, then run `make dbt-deps` and the consumer gates.  The exporter does not fetch,
+merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.
+
+Export tooling also accepts another checkout, repository identity, package prefix, output names and
+an explicit path selection through root Make variables or CLI options.  Defaults preserve the
+existing consumer bundle and pin format.  See the
+[source-export configuration](docs/CONFIGURATION.md#source-export-configuration) before overriding
+them; custom bundles need their own consumer validation.
+
+## Runtime Inventory
+
+For optional vulnerability auditing, run `make audit-setup`, then `make audit` explicitly.  These
+commands use isolated tools and public advisory services; see the
+[dependency audit guide](CI-CD-WORKFLOWS.md#dependency-audit) for report paths and overrides.
+
+Run `make sbom-setup` to prepare separate locked runtime and inventory-tool environments, then `make
+sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
+separate from offline source checks.  See the
+[workflow guide](CI-CD-WORKFLOWS.md#runtime-inventory).

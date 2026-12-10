@@ -1,3 +1,16 @@
+-- mart_airport_day.sql
+-- demo-travel-dbt/models
+--
+-- Copyright © 2026 Dagitali LLC. All rights reserved.
+--
+-- mart_airport_day shared weather analytics SQL contract.
+--
+-- Responsibilities
+-- - mart_airport_day shared weather analytics SQL contract.
+--
+-- Maintainer Notes
+-- - Preserve model semantics and consumer data compatibility.
+
 select station, observation_date, source_mode,
        count(*) as observations,
        count(*) filter (where weather_risk = 'elevated') as elevated_observations,

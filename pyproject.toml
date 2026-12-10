@@ -1,13 +1,41 @@
+# pyproject.toml
+# demo-travel-dbt
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Canonical project metadata, dependencies and repository policy.
+#
+# Responsibilities
+# - Declare runtime boundaries and locked development-tool inputs.
+# - Configure validators independently of their reusable implementations.
+#
+# Maintainer Notes
+# - Keep Python, dbt and locked root versions aligned.
+# - Keep reusable tool defaults separate from source-package and consumer policy.
+# - Project links and license metadata do not enable Python distribution builds.
+# - Preserve explicit test discovery and opt-in artifact-installation boundaries.
+#
+# References
+# - pyproject.toml specification:
+#   https://packaging.python.org/en/latest/specifications/pyproject-toml/
+
 [project]
 name = "demo-travel-dbt"
-version = "0.1.0"
+version = "0.0.0"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Dagitali LLC"}]
 description = "Reusable DuckDB/dbt airport weather analytics and offline fixture harness"
 requires-python = ">=3.13,<3.14"
-dependencies = ["duckdb>=1.4,<3", "dbt-duckdb>=1.9,<2"]
+dependencies = ["duckdb>=2.0.1,<3", "dbt-duckdb>=1.9,<2"]
+
+[project.urls]
+Changelog = "https://github.com/Dagitali/demo-travel-dbt/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/Dagitali/demo-travel-dbt/tree/main/docs"
+Homepage = "https://github.com/Dagitali/demo-travel-dbt"
+Issues = "https://github.com/Dagitali/demo-travel-dbt/issues"
+Repository = "https://github.com/Dagitali/demo-travel-dbt"
 
 [tool.uv]
 package = false
@@ -15,48 +43,118 @@ package = false
 [dependency-groups]
 audit = ["pip-audit==2.10.1"]
 dev = [
-  "pytest>=8,<10",
-  "ruff>=0.14,<1",
+  "pytest>=9.1.1,<10",
+  "pytest-cov>=7.1.0,<8",
+  "ruff>=0.16.9,<0.18",
   "mypy>=1.19,<3",
   "types-requests",
   "pre-commit>=4,<5",
   "markdown-it-py>=4.3.0,<5",
   "PyYAML>=6,<7",
   "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
+  "types-pyyaml>=6.0.12.20261206",
 ]
+sbom = ["cyclonedx-bom==7.2.2"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+
+[tool.coverage.run]
+branch = true
+source = ["scripts"]
+patch = ["subprocess"]
 
 [tool.ruff]
 target-version = "py313"
 line-length = 88
 [tool.ruff.format]
 quote-style = "single"
+nested-string-quote-style = "preferred"
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "UP", "W"]
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["scripts/demo.py", "scripts/export_package.py"]
-[tool.pytest.ini_options]
+files = [
+  "scripts/demo.py",
+  "scripts/export_package.py",
+  "scripts/check_release.py",
+  "scripts/check_release_records.py",
+]
+# Native pytest settings retain consumer-owned discovery and artifact boundaries.
+[tool.pytest]
+minversion = "9.1"
 testpaths = ["qa"]
-addopts = "-ra --import-mode=importlib --strict-config --strict-markers"
+norecursedirs = ["e2e"]
+addopts = ["-ra", "--import-mode=importlib", "--strict-config", "--strict-markers"]
 [tool.popo.profiles.guardrails]
-checks = ["check-docs", "check-python-source", "check-required-files", "check-python-policy", "check-github-actions-pins", "check-repository-safety", "check-upstream-manifests"]
+checks = [
+  "check-docs",
+  "check-python-source",
+  "check-required-files",
+  "check-file-headers",
+  "check-automation-contracts",
+  "check-python-policy",
+  "check-dependency-boundaries",
+  "check-github-actions-pins",
+  "check-repository-safety",
+  "check-upstream-manifests",
+]
 [tool.popo.python-policy]
 requires-python = ">=3.13,<3.14"
 python-version = "3.13"
 python-version-file = ".python-version"
 ruff-target-version = "py313"
 [tool.popo.files]
-required = ["LICENSE", "README.md", "CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md", ".pre-commit-config.yaml", "uv.lock", "dbt_project.yml"]
+required = [
+  "LICENSE",
+  "README.md",
+  "CONTRIBUTING.md",
+  "CHANGELOG.md",
+  "SECURITY.md",
+  ".pre-commit-config.yaml",
+  "uv.lock",
+  "dbt_project.yml",
+  "ARCHITECTURE.md",
+  "DESIGN.md",
+  "CI-CD-WORKFLOWS.md",
+  "SUPPORT.md",
+  "CODE_OF_CONDUCT.md",
+  "ROADMAP.md",
+  "NOTICE",
+  ".editorconfig",
+  ".gitattributes",
+  "docs/README.md",
+  "upstream.json",
+]
 [tool.popo.safety]
 workflow-globs = [".github/workflows/*.yml"]
 [tool.popo.upstream]
-manifests = [".make/upstream.json"]
-include = [".make/*.mk"]
+manifests = [".make/upstream.json", "upstream.json"]
+include = [
+  ".make/common.mk",
+  ".make/python.mk",
+  ".make/policy.mk",
+  ".editorconfig",
+  ".gitattributes",
+  ".github/dependabot.yml",
+  ".github/release.yml",
+  ".gitignore",
+  ".pre-commit-config.yaml",
+  ".github/actions/*/action.yml",
+  ".github/workflows/*.yml",
+  ".github/copilot-instructions.md",
+  ".github/instructions/*.md",
+  "requirements/*.txt",
+]
 require-pinned = true
 
 [tool.popo.python-source]
-include = ["scripts/*.py"]
+include = [
+  "scripts/*.py",
+]
 annotations = true
 file-overviews = true
 declaration-docs = true
@@ -64,3 +162,133 @@ parameter-docs = true
 return-docs = true
 raises-docs = true
 documentation-width = 79
+
+# Reuse Popo's native validators; discovery and preservation remain local policy.
+[tool.popo.automation]
+workflow-globs = [".github/workflows/*.yml"]
+action-globs = [".github/actions/*/action.yml"]
+yaml-globs = [".github/dependabot.yml", ".github/release.yml", ".pre-commit-config.yaml"]
+
+[tool.popo.headers]
+project = "demo-travel-dbt"
+notice = "Copyright © 2026 Dagitali LLC. All rights reserved."
+
+[[tool.popo.headers.rules]]
+patterns = [".make/*.mk"]
+format = "hash"
+prefix = "{filename}\n.make\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["requirements/*.txt"]
+format = "hash"
+prefix = "{filename}\n{project}/requirements\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["scripts/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/scripts\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["models/*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/models\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["qa/e2e/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/qa/e2e\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["qa/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/qa\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/actions/setup-python-project/action.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/.github/actions/setup-python-project\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/workflows/*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/.github/workflows\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["docs/releases/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/docs/releases\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["docs/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/docs\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = [".make/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/.make\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/.github\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["*.md"]
+format = "html"
+prefix = "{filename}\n{project}\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["Makefile", ".editorconfig", ".gitattributes", ".gitignore", ".pre-commit-config.yaml", "*.toml", "*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["models/*.sql"]
+format = "raw"
+prefix = "-- {filename}\n-- {project}/models\n--\n-- {notice}\n--\n-- "
+required-text = ["\n-- Responsibilities\n-- - ", "\n-- Maintainer Notes\n-- - "]
+
+[[tool.popo.headers.rules]]
+patterns = ["tests/*.sql"]
+format = "raw"
+prefix = "-- {filename}\n-- {project}/tests\n--\n-- {notice}\n--\n-- "
+required-text = ["\n-- Responsibilities\n-- - ", "\n-- Maintainer Notes\n-- - "]
+
+[[tool.popo.headers.exceptions]]
+patterns = ["*.json", "uv.lock", ".python-version"]
+reason = "Strict data, generated lock metadata and version selectors retain their consumer-required formats."
+
+[[tool.popo.headers.exceptions]]
+patterns = ["LICENSE", "NOTICE"]
+reason = "License and attribution documents preserve their authoritative plain-text formats."
+
+[[tool.popo.headers.exceptions]]
+patterns = [".github/instructions/*.md"]
+reason = "Copied instructions preserve YAML frontmatter and are verified byte-for-byte through upstream.json."
+
+[tool.popo.dependencies]
+metadata = "pyproject.toml"
+requirements = "requirements/lowest.txt"
+mode = "minimum-constraints"

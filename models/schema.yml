@@ -1,3 +1,16 @@
+# schema.yml
+# demo-travel-dbt/models
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Raw source and model contracts for shared weather analytics.
+#
+# Responsibilities
+# - Raw source and model contracts for shared weather analytics.
+#
+# Maintainer Notes
+# - Keep data contracts comparable across orchestration demos.
+
 version: 2
 sources:
   - name: raw

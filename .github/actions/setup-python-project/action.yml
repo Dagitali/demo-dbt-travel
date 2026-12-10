@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-action.json
+#
+# action.yml
+# demo-travel-dbt/.github/actions/setup-python-project
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Configurable uv and Python setup for source-checkout projects.
+#
+# Responsibilities
+# - Resolve caller overrides and project version-file defaults.
+# - Cache locked tools and install only when explicitly selected.
+# - Report the installed interpreter and packages after explicit installation.
+#
+# Maintainer Notes
+# - Callers check out source before invoking this composite action.
+# - Keep remote actions pinned to full commit SHAs.
+# - Boolean-like inputs are strings and must be compared explicitly.
+# - Keep paths, version files and Make commands caller-selectable.
+# - Setup-only callers skip installed-environment diagnostics; no implicit
+#   package-installation or Python-distribution contract is imposed.
+#
+# References
+# - uv setup action:
+#   https://github.com/astral-sh/setup-uv
+# - GitHub composite actions:
+#   https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
+# - GitHub Actions metadata syntax:
+#   https://docs.github.com/en/actions/sharing-automations/creating-actions/metadata-syntax-for-github-actions
+
+---
+name: Set up Python project
+description: Set up uv and optionally install a locked source-checkout environment
+inputs:
+  python-version:
+    description: Python version override; otherwise read python-version-file
+    required: false
+    default: ''
+  python-version-file:
+    description: Version file relative to working-directory
+    required: false
+    default: .python-version
+  uv-version:
+    description: uv version to install
+    required: false
+    default: '0.13.13'
+  install:
+    description: Install the project using its Make target ('true' or 'false')
+    required: false
+    default: 'true'
+  install-target:
+    description: Explicit Make setup target
+    required: false
+    default: install
+  working-directory:
+    description: Project root relative to the checkout
+    required: false
+    default: .
+  cache-dependency-path:
+    description: Newline-separated dependency paths or globs relative to working-directory
+    required: false
+    default: uv.lock
+runs:
+  using: composite
+  steps:
+    - name: Resolve setup inputs
+      id: settings
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        REQUESTED_PYTHON: ${{ inputs.python-version }}
+        PYTHON_VERSION_FILE: ${{ inputs.python-version-file }}
+        INSTALL_PROJECT: ${{ inputs.install }}
+        INSTALL_TARGET: ${{ inputs.install-target }}
+      run: |
+        set -euo pipefail
+        if [[ "$INSTALL_PROJECT" != true && "$INSTALL_PROJECT" != false ]]; then
+          echo "install must be 'true' or 'false'" >&2
+          exit 2
+        fi
+        if [[ ! "$INSTALL_TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]]; then
+          echo 'install-target must be a Make target name' >&2
+          exit 2
+        fi
+        version="$REQUESTED_PYTHON"
+        if [[ -z "$version" ]]; then
+          version="$(cat "$PYTHON_VERSION_FILE")"
+        fi
+        if [[ -z "$version" || "$version" == *$'\n'* || "$version" == *$'\r'* ]]; then
+          echo 'Python version must be a nonempty single line' >&2
+          exit 2
+        fi
+        echo "python-version=$version" >> "$GITHUB_OUTPUT"
+    - name: Resolve cache dependency paths
+      id: cache
+      shell: bash
+      env:
+        PROJECT_DIRECTORY: ${{ inputs.working-directory }}
+        CACHE_DEPENDENCY_PATHS: ${{ inputs.cache-dependency-path }}
+      run: |
+        set -euo pipefail
+        paths=''
+        while IFS= read -r path || [[ -n "$path" ]]; do
+          path="${path%$'\r'}"
+          [[ -n "$path" ]] || continue
+          paths+="${PROJECT_DIRECTORY%/}/${path}"$'\n'
+        done <<< "$CACHE_DEPENDENCY_PATHS"
+        if [[ -z "$paths" ]]; then
+          echo 'cache-dependency-path must contain at least one path or glob' >&2
+          exit 2
+        fi
+        delimiter="CACHE_DEPENDENCY_GLOBS_${RANDOM}_${RANDOM}"
+        {
+          printf 'dependency-globs<<%s\n' "$delimiter"
+          printf '%s' "$paths"
+          printf '%s\n' "$delimiter"
+        } >> "$GITHUB_OUTPUT"
+    - name: Set up uv and Python
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      with:
+        version: ${{ inputs.uv-version }}
+        python-version: ${{ steps.settings.outputs.python-version }}
+        enable-cache: true
+        cache-dependency-glob: ${{ steps.cache.outputs.dependency-globs }}
+    - name: Install locked tools
+      if: inputs.install == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        INSTALL_TARGET: ${{ inputs.install-target }}
+      run: make "$INSTALL_TARGET"
+    - name: Report environment
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        uv --version
+        make show-venv
+    - name: Report installed Python environment
+      if: inputs.install == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: make report-environment

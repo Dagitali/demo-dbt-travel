@@ -1,5 +1,18 @@
+# dbt_project.yml
+# demo-travel-dbt
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Reusable travel_analytics dbt package configuration.
+#
+# Responsibilities
+# - Reusable travel_analytics dbt package configuration.
+#
+# Maintainer Notes
+# - Keep this version aligned with pyproject.toml.
+
 name: travel_analytics
-version: '0.1.0'
+version: '0.0.0'
 config-version: 2
 profile: travel
 model-paths: [models]

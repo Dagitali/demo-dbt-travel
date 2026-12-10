@@ -1,9 +1,28 @@
-"""Exercise package models, repeat builds and deletion/correction reconciliation."""
+# test_models.py
+# demo-travel-dbt/qa
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Offline model replay, correction and deletion regression coverage.
+#
+# Responsibilities
+# - Build isolated synthetic warehouses and verify output contracts.
+# - Check partition replacement after upstream corrections and deletions.
+#
+# Maintainer Notes
+# - Keep behavior and documentation aligned with canonical project sources.
+
+"""
+Exercise package models, repeat builds and deletion/correction reconciliation.
+"""
 
 import importlib.util
 from pathlib import Path
 
 import duckdb
+
+# SECTION: CONSTANTS
+
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/demo.py'
 SPEC = importlib.util.spec_from_file_location('demo', SCRIPT)
@@ -12,7 +31,16 @@ DEMO = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DEMO)
 
 
-def test_models_replay_and_corrections(tmp_path):
+# !SECTION
+
+
+# SECTION: TESTS
+
+
+def test_models_replay_and_corrections(
+    tmp_path: Path,
+) -> None:
+    """Verify repeat builds and reconcile source deletions and corrections."""
     path = tmp_path / 'weather.duckdb'
     DEMO.load_fixture(path)
     DEMO.build(path)
@@ -42,3 +70,6 @@ def test_models_replay_and_corrections(tmp_path):
             "where station='KJFK' "
             "and observation_date='2026-11-29'"
         ).fetchone() == (3,)
+
+
+# !SECTION

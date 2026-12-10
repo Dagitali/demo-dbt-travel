@@ -1,3 +1,16 @@
+-- fct_weather_risk.sql
+-- demo-travel-dbt/models
+--
+-- Copyright © 2026 Dagitali LLC. All rights reserved.
+--
+-- fct_weather_risk shared weather analytics SQL contract.
+--
+-- Responsibilities
+-- - fct_weather_risk shared weather analytics SQL contract.
+--
+-- Maintainer Notes
+-- - Preserve model semantics and consumer data compatibility.
+
 {{ config(materialized='incremental', unique_key='observation_id',
           incremental_strategy='delete+insert',
           pre_hook="{% if is_incremental() %}delete from {{ this }} where observation_date = cast('{{ var('partition_date') }}' as date){% endif %}") }}

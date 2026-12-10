@@ -1,0 +1,204 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dagitali/engineering/main/schemas/upstream-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "upstream": {
+    "repository": "https://github.com/Dagitali/popo",
+    "state": "pinned",
+    "tag": null,
+    "revision": "75ab492f2012e5b9068ecbd82e37f51bf7bd0cad"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "upstreamPath": ".gitattributes",
+      "upstreamSha256": "085f9920e26df08af1cdfd24b750f3fea6ea21ca266720cab1a815e95d9b85d3",
+      "sha256": "b2d855eafe8808a901d2694508297b76d488ec15a3d42e2d59770baec339794f",
+      "customization": {
+        "reason": "Retain Popo text normalization and adapt project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-09",
+        "reviewBy": "2027-03-09"
+      }
+    },
+    {
+      "path": ".editorconfig",
+      "upstreamPath": ".editorconfig",
+      "upstreamSha256": "d088cb78cf726596cabb7f1c6205ef611c6fcc4e82f890c32282d4ee9195a96d",
+      "sha256": "35998fdaa5f7b3eafb3fc2d1e037cc269b6e7bf73e10e706ea864c2478676952",
+      "customization": {
+        "reason": "Adopt Popo language-neutral editor defaults with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "upstreamPath": ".github/dependabot.yml",
+      "upstreamSha256": "1597d5eaf30941d961c64fcc1555ff1e2d94f5399c5e7706a0d1786f95d40150",
+      "sha256": "8aa07280f0a43bca763650244c3491db8887323522f7a9be75ff494c89609c8b",
+      "customization": {
+        "reason": "Adopt Popo dependency review routing and release-note grouping with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-09",
+        "reviewBy": "2027-03-09"
+      }
+    },
+    {
+      "path": ".github/release.yml",
+      "upstreamPath": ".github/release.yml",
+      "upstreamSha256": "4c9cc13309269e4672b936960d83d92932d76b6a10fa40179881024f60c11484",
+      "sha256": "da155d1b107a55cb3b2672271766b78ccfe660da48927f508340569850ebec59",
+      "customization": {
+        "reason": "Adopt Popo dependency review routing and release-note grouping with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-09",
+        "reviewBy": "2027-03-09"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "upstreamPath": ".gitignore",
+      "upstreamSha256": "fd45726958343b66138cc1069846ad0cd42613abee266f68e5785f4f7ca4a5d4",
+      "sha256": "16037b609189460c82b7c0aa5472d5b812b80266ed2c96b11b2f62420dd57818",
+      "customization": {
+        "reason": "Retain generic Popo exclusions and project outputs; ignore generated inventory reports under reports/. Keep the leading comment block contiguous and use the configured directory identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "upstreamPath": ".pre-commit-config.yaml",
+      "upstreamSha256": "4c5ef0d32d7f62185d0fcd3fa4a55b61220b279af15d4d8a573bb17ef990b994",
+      "sha256": "1e502b763463b18f9f72abd640cc180b57f424abfc786f282e061e316600a830",
+      "customization": {
+        "reason": "Adopt shared hygiene, symlink, text and test-name checks with immutable hygiene hooks; scope Python test names to qa and delegate canonical Ruff policy to Make without duplicate tool environments or a live credential requirement. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/actions/setup-python-project/action.yml",
+      "upstreamPath": ".github/actions/setup-python-project/action.yml",
+      "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
+      "sha256": "95e9fb38494c205fe9e82205550502035a54800fa3e62a7c7c1688186c6749d2",
+      "customization": {
+        "reason": "Use caller-selectable uv, version files, project roots, optional Make setup and multiline dependency cache inputs; report the installed interpreter and packages through the shared Make interface only when installation is selected. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "upstreamPath": ".github/workflows/ci.yml",
+      "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
+      "sha256": "e7be304040b0a9206cec214953f6ef651b05d11c56cdeb03414e8d08bae3cb55",
+      "customization": {
+        "reason": "Retain locked Linux/macOS source checks, stable job identifiers and isolated dependency-boundary jobs. Adopt Popo branch-coverage reporting through an explicit configurable Make target with source-checkout scope, without a percentage gate or report publication.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/cd.yml",
+      "upstreamPath": ".github/workflows/cd.yml",
+      "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
+      "sha256": "c28f587e7858c7207672ec5b62fd467c6c98c741af1507984e71909e2aa52bd5",
+      "customization": {
+        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "upstreamPath": ".github/workflows/security.yml",
+      "upstreamSha256": "c5b560ee6621d4ed0fd64b3f1f3106e5b6de44777fcb9d627ff0ddfd4813ba46",
+      "sha256": "b00b40530ea1c6c95b75ba3be2574a815aee244cccd2dff90fd853f457df0a18",
+      "customization": {
+        "reason": "Retain manual locked runtime auditing and isolated tools; dispatch configurable Make setup and audit commands and adopt Popo artifact-name, report-path, retention and run-context settings without suppressing failures or applying fixes.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "upstreamPath": ".github/copilot-instructions.md",
+      "upstreamSha256": "3c785746d796e2bcb18852dc31660fcdbd837a8580b663e90114d913bbb6b5da",
+      "sha256": "df1f6b6320f3cfab8c2753899a3367744af4e4f0f89dee648e57f4a52db910fc",
+      "customization": {
+        "reason": "Adopt generic policy pointers and portable diagram guidance with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/instructions/mermaid.instructions.md",
+      "upstreamPath": ".github/instructions/mermaid.instructions.md",
+      "upstreamSha256": "a2cd20dbd4600784c3bb5af9a63d31b6f91cf85e0f5e58655b7763b4e804f7df",
+      "sha256": "8535e59f1db73f9ce0a149c97f69447ab347ee47764fbe65d485c1bf45595be8",
+      "customization": {
+        "reason": "Adopt portable, optional diagram guidance with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/pr.yml",
+      "upstreamPath": ".github/workflows/pr.yml",
+      "upstreamSha256": "c57e59377f98fc5d587adc14c2923aaa9b633a3b1a5f73055a2a98624597c927",
+      "sha256": "f0e70943964aa4f0e361c90269983334dffb4077c9a6f8dc6f4501da04cf1398",
+      "customization": {
+        "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names. Use the common workflow-directory header identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/deployment-test.yml",
+      "upstreamPath": ".github/workflows/deployment-test.yml",
+      "upstreamSha256": "19aaec4b6842de2a95c8e1d5e83f04fea68165bd307e820110547043f9e4fb4b",
+      "sha256": "ac2512eef3d4a3c3e7831f6d49c3255ae40c4eb12e111aed76c4d0e1b3a4889c",
+      "customization": {
+        "reason": "Adapt disposable installation validation to local dbt source bundles and the supported platform matrix. Use the common workflow-directory header identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/sbom.yml",
+      "upstreamPath": ".github/workflows/sbom.yml",
+      "upstreamSha256": "d5847730017ff82853a436f164b769b995d3c5ad712a47c07154eff87d1a9c94",
+      "sha256": "ffef75c96b56120c8b493c72ad2f2a21214be9b7173f4be482fb0d4d027ea31d",
+      "customization": {
+        "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project. Use the common workflow-directory header identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": "requirements/lowest.txt",
+      "upstreamPath": "requirements/lowest.txt",
+      "upstreamSha256": "38dffc75a28b4ae59fd0b70f81d6d69268d77915424ec41b42a497bdce5b0a9f",
+      "sha256": "7c2c6564af22852244d75670b3be8f1f8b8afc322d3a3162dedc2746df88c491",
+      "customization": {
+        "reason": "Mirror this source project's two direct runtime lower bounds from canonical metadata and use the configured requirements-directory header identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    }
+  ]
+}
