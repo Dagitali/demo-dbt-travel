@@ -48,6 +48,10 @@ percentage policy.  Keep source scope in canonical tool configuration and distin
 coverage from dbt SQL behavior.  See the
 [coverage guide](docs/TESTING.md#python-coverage-reporting).
 
+Native `[tool.pytest]` configuration and the development pytest range live in `pyproject.toml`.
+Keep shared runner defaults separate from this repository's `qa/` discovery and explicitly selected
+installation suite.  Use the [testing guide](docs/TESTING.md) for those boundaries.
+
 ## Source and Documentation Style
 
 Use single-quoted Python strings, 88-character Python lines, strict typing and NumPy-style public

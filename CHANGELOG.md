@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Align canonical project URLs, license/notice metadata and native pytest configuration with Popo.
+  Raise the development pytest minimum to 9.1.1 while preserving default regression discovery,
+  strict runner settings and opt-in source-installation tests.
 - Align CI with Popo's branch-coverage reporting through a configurable, explicit Make target and
   locked pytest-cov tooling.  Measure checkout scripts including subprocess execution, generate
   terminal/JSON reports and retain ordinary checks without a coverage percentage threshold.

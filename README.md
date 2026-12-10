@@ -63,6 +63,10 @@ cross-repository authentication is separately configured.
 
 ## Review and License
 
+Canonical project links, license/notice metadata and native pytest settings live in
+`pyproject.toml`.  The [testing guide](docs/TESTING.md) describes the configured source-checkout
+suite and separate artifact-installation checks.
+
 Shared repository conventions follow Popo; the
 [design comparison](DESIGN.md#intentional-differences-from-popo) records the runtime, packaging and
 consumer differences that remain intentional.
