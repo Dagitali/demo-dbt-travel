@@ -1,3 +1,16 @@
+# export_package.py
+# demo-travel-dbt/scripts
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Deterministic immutable-commit dbt source bundle export.
+#
+# Responsibilities
+# - Deterministic immutable-commit dbt source bundle export.
+#
+# Maintainer Notes
+# - Do not fetch, tag or publish; export only committed package paths.
+
 """Export deterministic dbt source bundles pinned to immutable commits."""
 
 import argparse
@@ -8,7 +21,16 @@ import re
 import subprocess
 from pathlib import Path
 
+# SECTION: CONSTANTS
+
+
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# !SECTION
+
+
+# SECTION: FUNCTIONS
 
 
 def export(revision: str, output: Path) -> None:
@@ -77,5 +99,14 @@ def main() -> None:
     export(args.revision, args.output)
 
 
+# !SECTION
+
+
+# SECTION: MAIN ENTRY POINT
+
+
 if __name__ == '__main__':
     main()
+
+
+# !SECTION

@@ -1,3 +1,16 @@
+# demo.py
+# demo-travel-dbt/scripts
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Build and verify shared models using synthetic local fixtures.
+#
+# Responsibilities
+# - Build and verify shared models using synthetic local fixtures.
+#
+# Maintainer Notes
+# - Use a dedicated demo warehouse; fixture loading replaces raw.weather.
+
 """Build the shared models from an explicitly synthetic raw-table fixture."""
 
 import json
@@ -9,7 +22,16 @@ from pathlib import Path
 
 import duckdb
 
+# SECTION: CONSTANTS
+
+
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# !SECTION
+
+
+# SECTION: FUNCTIONS
 
 
 def load_fixture(path: Path) -> None:
@@ -106,5 +128,14 @@ def main() -> None:
     print('PASS: 24 synthetic facts and six airport-day rows')
 
 
+# !SECTION
+
+
+# SECTION: MAIN ENTRY POINT
+
+
 if __name__ == '__main__':
     main()
+
+
+# !SECTION
