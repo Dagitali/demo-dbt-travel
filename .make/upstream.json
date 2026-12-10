@@ -18,9 +18,9 @@
       "path": "python.mk",
       "upstreamPath": ".make/python.mk",
       "upstreamSha256": "0ab6dd26ab3418564b8203de26e201d5918b0b085b3e7784baa7e1303985cca0",
-      "sha256": "31a32b046cad9bedd2fbab9467e78790b00ac71dd119c3d331afe70842222037",
+      "sha256": "f1f332bc437e6dee0d2b45fce63be26f472e63a035fcd5f7b3a70749a303cef8",
       "customization": {
-        "reason": "Expose caller-selected install, check, hook and environment-report commands; retain locked uv setup, interpreter reuse and PATH-safe hook installation. The new report target prints the selected Python version and dispatches a read-only package report without setup.",
+        "reason": "Expose caller-selected install, check, hook, environment-report and coverage commands. Preserve uv setup and interpreter reuse; coverage reporting prepares configurable output directories without installation or a percentage threshold.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

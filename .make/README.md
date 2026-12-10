@@ -45,6 +45,11 @@ rewrite sources.
 to list packages without requiring pip inside the managed environment.  `show-venv` remains usable
 before installation because it only describes path selection.
 
+`make test-coverage` separately dispatches `COVERAGE_COMMAND` and prepares the caller-selected data
+and report directories.  The root owns source scope, subprocess collection and report formats;
+shared rules neither install tools nor impose a coverage threshold.  Ordinary checks retain their
+existing composition.
+
 ## Command Overrides
 
 Caller-selected commands keep these rules reusable without assuming package names, export filenames

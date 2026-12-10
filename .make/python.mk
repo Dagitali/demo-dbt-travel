@@ -56,6 +56,9 @@ HOOK_INSTALL_ARGS ?=
 PYTHON_LINT_PATHS ?= $(PYTHON_FORMAT_PATHS)
 HOST_TEST_PATHS ?= "$(TESTS_DIR)"
 HOST_TEST_ARGS ?=
+COVERAGE_DATA_FILE ?= .coverage
+COVERAGE_OUTPUT ?= coverage.json
+COVERAGE_COMMAND ?=
 
 # !SECTION
 
@@ -107,6 +110,13 @@ report-environment: ## Report the selected interpreter and installed packages wi
 show-venv: ## Report selected environment paths and interpreters
 	@printf '%s\n' 'VENV_DIR = $(VENV_DIR)' 'VENV_BIN = $(VENV_BIN)' \
 	  'PY = $(PY)' 'VENV_PYTHON = $(VENV_PYTHON)' 'PYTHON = $(PYTHON)'
+
+.PHONY: test-coverage
+test-coverage: ## Run configured coverage reporting without setup or a percentage gate
+	@$(if $(strip $(COVERAGE_COMMAND)),:,echo "COVERAGE_COMMAND is required" >&2; exit 2)
+	@test -n "$(strip $(COVERAGE_DATA_FILE))" && test -n "$(strip $(COVERAGE_OUTPUT))" || (echo "Coverage data and report paths are required" >&2; exit 2)
+	mkdir -p "$$(dirname "$(COVERAGE_DATA_FILE)")" "$$(dirname "$(COVERAGE_OUTPUT)")"
+	$(COVERAGE_COMMAND)
 
 .PHONY: test-host
 test-host: ## Run Python tooling tests against disposable fixtures
