@@ -56,7 +56,7 @@ release-records: ## Validate historical release records and their archive
 dist: ## Export an immutable source revision into an explicit output directory
 	@test -n "$(strip $(SOURCE_REVISION))" || (echo "SOURCE_REVISION is required" >&2; exit 2)
 	@test -n "$(strip $(SOURCE_DIST_DIR))" || (echo "SOURCE_DIST_DIR is required" >&2; exit 2)
-	@test -n "$(strip $(DIST_BUILD_COMMAND))" || (echo "DIST_BUILD_COMMAND is required" >&2; exit 2)
+	@$(if $(strip $(DIST_BUILD_COMMAND)),:,echo "DIST_BUILD_COMMAND is required" >&2; exit 2)
 	$(DIST_BUILD_COMMAND)
 
 # !SECTION
