@@ -51,6 +51,7 @@ TESTS_DIR ?= tests
 DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" -m pip install $(PIP_INSTALL_FLAGS) $(DEV_INSTALL_ARGS)
 DEV_CHECK_COMMAND ?= "$(VENV_PYTHON)" -m pip check
 HOOK_INSTALL_COMMAND ?= $(PRE_COMMIT) install $(HOOK_INSTALL_ARGS)
+ENVIRONMENT_REPORT_COMMAND ?= $(PYTHON) -m pip list
 HOOK_INSTALL_ARGS ?=
 PYTHON_LINT_PATHS ?= $(PYTHON_FORMAT_PATHS)
 HOST_TEST_PATHS ?= "$(TESTS_DIR)"
@@ -95,6 +96,12 @@ lint-python: ## Run Python lint and formatting checks
 
 .PHONY: setup
 setup: dev ## Alias for dev
+
+.PHONY: report-environment
+report-environment: ## Report the selected interpreter and installed packages without setup
+	@$(if $(strip $(ENVIRONMENT_REPORT_COMMAND)),:,echo "ENVIRONMENT_REPORT_COMMAND is required" >&2; exit 2)
+	$(PYTHON) --version
+	$(ENVIRONMENT_REPORT_COMMAND)
 
 .PHONY: show-venv
 show-venv: ## Report selected environment paths and interpreters
