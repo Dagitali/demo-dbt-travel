@@ -30,7 +30,7 @@ package = false
 audit = ["pip-audit==2.10.1"]
 dev = [
   "pytest>=8,<10",
-  "ruff>=0.14,<1",
+  "ruff>=0.16.9,<0.18",
   "mypy>=1.19,<3",
   "types-requests",
   "pre-commit>=4,<5",
@@ -46,6 +46,7 @@ target-version = "py313"
 line-length = 88
 [tool.ruff.format]
 quote-style = "single"
+nested-string-quote-style = "preferred"
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "UP", "W"]
 [tool.mypy]

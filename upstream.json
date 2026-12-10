@@ -84,9 +84,9 @@
       "path": ".github/actions/setup-python-project/action.yml",
       "upstreamPath": ".github/actions/setup-python-project/action.yml",
       "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
-      "sha256": "7879053f40a166485f4840441e22164a1ca9351eaa2873d6facf7ebf7a9aac47",
+      "sha256": "2283f45f164b0609b22d09b1f18f49a8854ac451a5a7a99763bc5fe9ac382263",
       "customization": {
-        "reason": "Use caller-selectable uv, version files, project roots and optional Make setup for locked source checkouts; normalize each newline-separated dependency cache path or glob relative to the selected project directory.",
+        "reason": "Use caller-selectable uv, version files, project roots, optional Make setup and multiline dependency cache inputs; report the installed interpreter and packages through the shared Make interface only when installation is selected.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

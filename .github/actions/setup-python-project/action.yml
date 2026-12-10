@@ -10,6 +10,7 @@
 # Responsibilities
 # - Resolve caller overrides and project version-file defaults.
 # - Cache locked tools and install only when explicitly selected.
+# - Report the installed interpreter and packages after explicit installation.
 #
 # Maintainer Notes
 # - Callers check out source before invoking this composite action.
@@ -120,3 +121,8 @@ runs:
       run: |
         uv --version
         make show-venv
+    - name: Report installed Python environment
+      if: inputs.install == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: make report-environment

@@ -49,6 +49,44 @@ SETTINGS = ACTION['runs']['steps'][0]['run']
 # SECTION: TESTS
 
 
+@pytest.mark.parametrize('report_status', [0, 1])
+def test_environment_report_uses_consumer_commands_without_setup(
+    tmp_path: Path,
+    report_status: int,
+) -> None:
+    """Report an unrelated consumer's environment and preserve command failure."""
+    reporter = tmp_path / 'report.py'
+    reporter.write_text(
+        'import sys\nprint("example-package 1.2.3")\nsys.exit(int(sys.argv[1]))\n'
+    )
+    before = sorted(tmp_path.iterdir())
+    result = subprocess.run(
+        [
+            'make',
+            '-f',
+            str(ROOT / '.make/python.mk'),
+            'report-environment',
+            f'PYTHON="{sys.executable}"',
+            f'VENV_DIR={tmp_path / 'environment'}',
+            (
+                f'ENVIRONMENT_REPORT_COMMAND="{sys.executable}" '
+                f'"{reporter}" {report_status}'
+            ),
+            'DEV_INSTALL_COMMAND=false',
+            'DEV_CHECK_COMMAND=false',
+        ],
+        cwd=tmp_path,
+        env={**os.environ, 'VIRTUAL_ENV': ''},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (result.returncode == 0) == (report_status == 0), result.stderr
+    assert 'Python ' in result.stdout
+    assert 'example-package 1.2.3' in result.stdout
+    assert sorted(tmp_path.iterdir()) == before
+
+
 @pytest.mark.parametrize(
     'audit_status',
     [0, 1],
@@ -105,8 +143,8 @@ def test_audit_requires_explicit_setup_for_missing_requirements(
         [
             'make',
             'audit',
-            f'AUDIT_ENV_DIR={tmp_path / "audit-tools"}',
-            f'AUDIT_REQUIREMENTS={tmp_path / "requirements.txt"}',
+            f'AUDIT_ENV_DIR={tmp_path / 'audit-tools'}',
+            f'AUDIT_REQUIREMENTS={tmp_path / 'requirements.txt'}',
             f'AUDIT_FILENAME={report}',
             'AUDIT_RUN_COMMAND=true',
             'AUDIT_EXPORT_COMMAND=true',
@@ -142,8 +180,8 @@ def test_audit_setup_rejects_environment_reuse(
             'audit-setup',
             f'VENV_DIR={development}',
             f'AUDIT_ENV_DIR={tools}',
-            f'AUDIT_REQUIREMENTS={tmp_path / "requirements.txt"}',
-            f'AUDIT_FILENAME={tmp_path / "audit.json"}',
+            f'AUDIT_REQUIREMENTS={tmp_path / 'requirements.txt'}',
+            f'AUDIT_FILENAME={tmp_path / 'audit.json'}',
             'AUDIT_EXPORT_COMMAND=false',
             'AUDIT_SETUP_COMMAND=false',
         ],
@@ -409,7 +447,7 @@ def test_setup_resolves_version_file_or_explicit_override(
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert output.read_text() == f'python-version={override or "3.13"}\n'
+    assert output.read_text() == f'python-version={override or '3.13'}\n'
 
 
 # !SECTION
