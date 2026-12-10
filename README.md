@@ -60,6 +60,10 @@ cross-repository authentication is separately configured.
 
 ## Review and License
 
+Shared repository conventions follow Popo; the
+[design comparison](DESIGN.md#intentional-differences-from-popo) records the runtime, packaging and
+consumer differences that remain intentional.
+
 Runtime minimums are checked against `pyproject.toml` with `make dependency-policy`.  The
 [dependency compatibility guide](CI-CD-WORKFLOWS.md#dependency-compatibility) describes isolated
 minimum/newest validation alongside the locked contributor environment.

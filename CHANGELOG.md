@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Align CI/CD, setup-action and hook header guidance with Popo, including permissions, publication,
+  diagnostics and staged-snapshot boundaries; record intentional differences through reusable
+  configuration and source-package contracts.
 - Align nested Python string formatting with Popo and add a configurable read-only environment
   report shared by local diagnostics and setup automation; setup-only callers skip installed-package
   reporting.

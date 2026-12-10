@@ -81,6 +81,10 @@ Mirror Popo's root-variable/include/project-target layout.  Shared rules remain 
 `.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
 implicitly update copied files.
 
+Use the [intentional-difference register](DESIGN.md#intentional-differences-from-popo) when
+comparing Popo updates.  Prefer caller-selected commands or native policy settings for reusable
+behavior; preserve the documented runtime, source-package and consumer boundaries.
+
 `.make/source.mk` contains locally authored configurable source-export and release rules.
 `.make/evidence.mk` separates isolated inventory setup from report generation.
 `.make/dependencies.mk` separates compatibility setup from checks of an existing environment.  The

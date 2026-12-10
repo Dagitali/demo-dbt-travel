@@ -19,6 +19,7 @@ Maintainer Notes
 - [Source Package and Consumer Ownership](#source-package-and-consumer-ownership)
 - [Incremental Correctness](#incremental-correctness)
 - [Contributor and Automation Conventions](#contributor-and-automation-conventions)
+- [Intentional Differences From Popo](#intentional-differences-from-popo)
 - [Change Review](#change-review)
 
 ## Source Package and Consumer Ownership
@@ -47,10 +48,26 @@ composition, hook entry points, dependency review, CI and guarded release public
 independently records shared Make fragments.  Checks do not update these copies or install
 dependencies implicitly.
 
-Purposeful differences remain: Python 3.13 only, uv's lockfile, a static canonical version and dbt
-source bundles rather than Git-derived Python wheels.  CI validates Linux and macOS; Windows support
-is not claimed.  No new live weather or cloud requirements are introduced.  No fixed release cadence
-or maintenance window is promised.
+## Intentional Differences From Popo
+
+Adopt shared conventions through configuration and command overrides.  Retain differences required
+by the consumer contract rather than importing another project's package or support policy.
+
+| Boundary | Shared Convention | Local Choice and Authority |
+| --- | --- | --- |
+| Runtime support | Metadata declares supported versions; CI exercises them | Python 3.13 only in `pyproject.toml` and `.python-version`; Linux/macOS workflow coverage, with no Windows support claim |
+| Setup | Explicit, isolated installation with dependency verification | Locked uv dependency groups and `tool.uv.package = false`; no editable Python distribution |
+| Source identity | Validate versioned metadata, immutable source and checksums | Static project version aligned with dbt and the lockfile; Git-commit-pinned dbt archives |
+| Installation | Test the selected artifacts in a disposable consumer | dbt local-package installation; consumer-owned profiles and orchestration |
+| Tool selection | Reusable Make rules dispatch caller-selected commands | Root commands choose uv for setup, package reporting, inventory and auditing |
+| Local/CI checks | Delegate to the same Make and Popo policy interfaces | `qa/` holds Python regression tests; `tests/` holds dbt SQL contracts |
+| Publication | Separate validation from optional guarded publication | Source archives and runtime inventory; no package-index publication |
+| Provenance | Preserve immutable source hashes and reviewed adaptations | Copied files appear in upstream manifests; authored Make modules remain locally maintained |
+
+The [configuration guide](docs/CONFIGURATION.md) owns inputs and overrides; the
+[workflow map](CI-CD-WORKFLOWS.md) owns triggers, permissions and evidence limits.  Popo's adjacent
+checkout is a comparison source, not a runtime dependency.  Tests use synthetic data without live
+weather or cloud requirements.  No fixed release cadence or maintenance window is promised.
 
 ## Change Review
 
