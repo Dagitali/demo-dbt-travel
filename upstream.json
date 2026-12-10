@@ -72,21 +72,21 @@
       "path": ".pre-commit-config.yaml",
       "upstreamPath": ".pre-commit-config.yaml",
       "upstreamSha256": "4c5ef0d32d7f62185d0fcd3fa4a55b61220b279af15d4d8a573bb17ef990b994",
-      "sha256": "c5a26d8e6d67fd24ca8b18731df994cd64afb1138dea2e49bdcac5c931c3a861",
+      "sha256": "59d85d01ed2f2044d9fc1ba638c8896b48dc764270d1aabc0a10034e8ab413fa",
       "customization": {
-        "reason": "Use the existing immutable hygiene pin and shared Make hook interfaces; retain source-checkout tooling.",
+        "reason": "Adopt shared hygiene, symlink, text and test-name checks with immutable hygiene hooks; scope Python test names to qa and delegate canonical Ruff policy to Make without duplicate tool environments or a live credential requirement.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
       "path": ".github/actions/setup-python-project/action.yml",
       "upstreamPath": ".github/actions/setup-python-project/action.yml",
       "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
-      "sha256": "c4fc0821b7ca56bb28a5c77c9af389d315cd995735b96f1f1e0f0344e8e190fc",
+      "sha256": "7879053f40a166485f4840441e22164a1ca9351eaa2873d6facf7ebf7a9aac47",
       "customization": {
-        "reason": "Use caller-selectable uv, version files, project roots and optional Make setup for locked source checkouts.",
+        "reason": "Use caller-selectable uv, version files, project roots and optional Make setup for locked source checkouts; normalize each newline-separated dependency cache path or glob relative to the selected project directory.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -96,9 +96,9 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "059a1462b5f2eb89949533272cf5c38e3b426c2ec942956db09104b18fe9b1f5",
+      "sha256": "bfede0632c5cd0c8855be279a2c23ed86d36226c7e24b1c8223562731ea37fb5",
       "customization": {
-        "reason": "Retain locked Linux/macOS source validation and add isolated minimum/newest runtime compatibility jobs through caller-configurable Make commands.",
+        "reason": "Retain locked Linux/macOS source checks and configurable isolated dependency-boundary jobs; adopt Popo event-context run names and cache both runtime metadata and minimum constraints without changing job identifiers.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

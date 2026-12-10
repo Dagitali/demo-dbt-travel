@@ -6,12 +6,18 @@
 # Optional local hygiene, policy and pre-push quality hooks.
 #
 # Responsibilities
-# - Optional local hygiene, policy and pre-push quality hooks.
+# - Catch syntax, text-formatting and repository-hygiene issues before review.
+# - Delegate project policy and pre-push validation to shared Make interfaces.
 #
 # Maintainer Notes
 # - Install hooks explicitly and delegate project checks to Make.
+# - Keep Python modernization, linting and formatting in the canonical Ruff
+#   configuration rather than duplicating tool environments here.
+# - Scope test-name checks to the configured Python suite, not dbt SQL tests.
 
 default_install_hook_types: [commit-msg, pre-commit, pre-push]
+default_language_version:
+  python: python3
 default_stages: [pre-commit]
 minimum_pre_commit_version: '4.0.0'
 repos:
@@ -29,16 +35,25 @@ repos:
     hooks:
       - id: check-added-large-files
       - id: check-ast
+      - id: check-builtin-literals
       - id: check-case-conflict
       - id: check-docstring-first
       - id: check-json
       - id: check-merge-conflict
         args: [--assume-in-merge]
+      - id: check-shebang-scripts-are-executable
       - id: check-toml
+      - id: check-vcs-permalinks
       - id: check-yaml
       - id: debug-statements
+      - id: destroyed-symlinks
       - id: detect-private-key
       - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+      - id: name-tests-test
+        args: [--pytest-test-first]
+        files: ^qa/.*\.py$
       - id: trailing-whitespace
       - id: no-commit-to-branch
         args: [--branch, develop, --branch, main]

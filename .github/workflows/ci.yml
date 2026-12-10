@@ -15,6 +15,16 @@
 # - Keep action pins immutable and permissions scoped to individual jobs.
 
 name: Continuous Integration (CI)
+run-name: >-
+  ${{
+    github.event_name == 'pull_request' &&
+    format('CI: {0} -> {1}', github.head_ref, github.base_ref) ||
+    github.event_name == 'merge_group' &&
+    format('CI: merge queue for {0}', github.ref_name) ||
+    github.event_name == 'push' &&
+    format('CI: push on {0}', github.ref_name) ||
+    'CI: manual dispatch'
+  }}
 on:
   push:
     branches: [main, develop]
@@ -74,7 +84,9 @@ jobs:
         uses: ./.github/actions/setup-python-project
         with:
           install: 'false'
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: |
+            pyproject.toml
+            requirements/lowest.txt
       - name: Install the selected dependency boundary explicitly
         run: make dependency-setup
       - name: Verify compatibility and disposable installation

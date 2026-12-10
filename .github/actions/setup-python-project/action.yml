@@ -42,7 +42,7 @@ inputs:
     required: false
     default: .
   cache-dependency-path:
-    description: Lockfile path relative to working-directory
+    description: Newline-separated dependency paths or globs relative to working-directory
     required: false
     default: uv.lock
 runs:
@@ -76,13 +76,37 @@ runs:
           exit 2
         fi
         echo "python-version=$version" >> "$GITHUB_OUTPUT"
+    - name: Resolve cache dependency paths
+      id: cache
+      shell: bash
+      env:
+        PROJECT_DIRECTORY: ${{ inputs.working-directory }}
+        CACHE_DEPENDENCY_PATHS: ${{ inputs.cache-dependency-path }}
+      run: |
+        set -euo pipefail
+        paths=''
+        while IFS= read -r path || [[ -n "$path" ]]; do
+          path="${path%$'\r'}"
+          [[ -n "$path" ]] || continue
+          paths+="${PROJECT_DIRECTORY%/}/${path}"$'\n'
+        done <<< "$CACHE_DEPENDENCY_PATHS"
+        if [[ -z "$paths" ]]; then
+          echo 'cache-dependency-path must contain at least one path or glob' >&2
+          exit 2
+        fi
+        delimiter="CACHE_DEPENDENCY_GLOBS_${RANDOM}_${RANDOM}"
+        {
+          printf 'dependency-globs<<%s\n' "$delimiter"
+          printf '%s' "$paths"
+          printf '%s\n' "$delimiter"
+        } >> "$GITHUB_OUTPUT"
     - name: Set up uv and Python
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       with:
         version: ${{ inputs.uv-version }}
         python-version: ${{ steps.settings.outputs.python-version }}
         enable-cache: true
-        cache-dependency-glob: ${{ format('{0}/{1}', inputs.working-directory, inputs.cache-dependency-path) }}
+        cache-dependency-glob: ${{ steps.cache.outputs.dependency-globs }}
     - name: Install locked tools
       if: inputs.install == 'true'
       shell: bash
