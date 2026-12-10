@@ -26,6 +26,7 @@ Maintainer Notes
 | Change | Validation |
 | --- | --- |
 | Python or contributor configuration | `make lint typecheck test self-check` |
+| Dependency declarations | `make dependency-policy`, locked checks and both compatibility selections |
 | Header or automation policy | `make file-headers automation-contracts` and `make test TEST_ARGS="-k policy"` |
 | Documentation | `make docs-markdown release-records` and verify claims against sources |
 | Models or raw/output contract | `make test demo` and affected consumer migration suites |
@@ -58,8 +59,8 @@ source-installation test explicitly; `make test-full` runs both default and inst
 `qa/conftest.py` supplies `--artifact-dir` and builds a temporary committed export only when no
 artifact directory was supplied.  `make check-release` includes this installation boundary.
 
-`qa/test_policy_contracts.py` exercises the public Popo CLI with isolated consumer configuration.
-It accepts a fictional project identity and preserved strict data, rejects broken header identity,
+`qa/test_policy_contracts.py` exercises the public Popo CLI with isolated consumer configuration. It
+accepts a fictional project identity and preserved strict data, rejects broken header identity,
 purpose and maintenance sections, and validates local action inputs/targets without running their
 shell commands.  Successful validation leaves the fixture bytes unchanged.
 
@@ -77,6 +78,12 @@ check-release` builds committed source on demand; it cannot establish uncommitte
 an archive.  CD selects the checked-out tag, exports once and tests that same artifact directory.
 
 ## Evidence Limits
+
+`make dependency-setup DEPENDENCY_BOUNDARY=lowest` and the equivalent `newest` command explicitly
+resolve separate environments.  `make test-dependencies` uses an already-prepared selection and
+never installs tools.  These tests complement `uv.lock`; they do not replace locked validation.  The
+minimum fixture checks direct runtime floors only.  Hosted matrix results, newest selections on
+other dates and downstream consumer environments require their own evidence.
 
 Record exact command results, failures and skipped checks.  Local macOS success does not prove
 hosted Linux or macOS jobs, tagged delivery, consumer migration or publication.  Manual advisory

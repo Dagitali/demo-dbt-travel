@@ -25,11 +25,11 @@ Maintainer Notes
 
 ## Runtime and Environment
 
-Python `>=3.13,<3.14`, DuckDB `>=1.4,<3` and dbt-duckdb `>=1.9,<2` are declared in `pyproject.toml`.
-Install the locked contributor environment with `make install`.  `make show-venv` reports
-interpreter selection; active environments take priority for checks, otherwise Make selects `.venv`.
-Setup is explicit and does not replace an incompatible environment.  `make hooks` separately
-installs optional hooks.
+Python `>=3.13,<3.14`, DuckDB `>=2.0.1,<3` and dbt-duckdb `>=1.9,<2` are declared in
+`pyproject.toml`.  Install the locked contributor environment with `make install`.  `make show-venv`
+reports interpreter selection; active environments take priority for checks, otherwise Make selects
+`.venv`.  Setup is explicit and does not replace an incompatible environment.  `make hooks`
+separately installs optional hooks.
 
 ## Contributor Command Overrides
 
@@ -42,6 +42,9 @@ for a local environment or another source-package consumer.
 | `MYPY`, `PYTEST`, `TEST_ARGS` | Type checker, test runner and optional test arguments |
 | `ARTIFACT_DIR`, `INSTALLATION_TEST_PATH`, `INSTALLATION_TEST_ARGS` | Existing source artifacts and opt-in consumer tests |
 | `RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` | Isolated inventory environments and generated report |
+| `DEPENDENCY_BOUNDARY`, `DEPENDENCY_ENV_DIR`, `DEPENDENCY_PYTHON` | Selected compatibility resolution and isolated interpreter |
+| `DEPENDENCY_INPUTS`, `DEPENDENCY_LOWEST_COMMAND`, `DEPENDENCY_NEWEST_COMMAND` | Canonical installer inputs and boundary setup commands |
+| `DEPENDENCY_VERIFY_COMMAND`, `DEPENDENCY_REPORT_COMMAND`, `DEPENDENCY_CHECK_TARGETS` | Read-only compatibility verification and test composition |
 | `DEMO_COMMAND` | Project-specific fixture verification |
 | `LOCK_CHECK_COMMAND` | Read-only dependency-lock validation |
 | `CHECK_TARGETS`, `CHECK_RELEASE_TARGETS` | Contributor and release check composition |
@@ -70,10 +73,14 @@ native checker verifies parsed references, local action targets and caller input
 also checks immutable remote pins and copied-file provenance.  These checks inspect configuration
 and never run workflow shell code, install tools, stage files or refresh hashes.
 
-Run `make file-headers automation-contracts` for focused validation.  A pass establishes declared
-structure and interface consistency; verify actual local execution and hosted behavior separately.
-The [shared Engineering guide](engineering.md) links planning and operational procedures; local
-configuration and commands remain authoritative here.
+`tool.popo.dependencies` checks that `requirements/lowest.txt` pins the direct runtime lower bounds
+from canonical metadata.  The fixture mirrors the declared spelling, such as `duckdb==2.0.1`.  It is
+a constraint, not a second runtime requirements source and not the ordinary contributor lockfile.
+
+Run `make dependency-policy file-headers automation-contracts` for focused validation.  A pass
+establishes declared structure and interface consistency; verify actual local execution and hosted
+behavior separately.  The [shared Engineering guide](engineering.md) links planning and operational
+procedures; local configuration and commands remain authoritative here.
 
 ## Warehouse and Partition
 
