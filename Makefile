@@ -43,7 +43,13 @@ ENVIRONMENT_REPORT_COMMAND ?= $(UV) --no-cache pip list --python $(PYTHON)
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
 RELEASE_CHANGELOG_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-release-changelog
 RELEASE_RECORDS_COMMAND ?= $(PYTHON) scripts/check_release_records.py
-DIST_BUILD_COMMAND ?= $(PYTHON) scripts/export_package.py --revision "$(SOURCE_REVISION)" --output "$(SOURCE_DIST_DIR)"
+SOURCE_ROOT ?= .
+SOURCE_REPOSITORY ?= https://github.com/Dagitali/demo-travel-dbt
+SOURCE_PREFIX ?= travel_analytics
+SOURCE_ARCHIVE_NAME ?= travel-analytics.tar.gz
+SOURCE_PIN_NAME ?= dbt-package.json
+SOURCE_PATHS ?= LICENSE dbt_project.yml models tests
+DIST_BUILD_COMMAND ?= $(PYTHON) scripts/export_package.py --revision "$(SOURCE_REVISION)" --output "$(SOURCE_DIST_DIR)" --root "$(SOURCE_ROOT)" --repository "$(SOURCE_REPOSITORY)" --prefix "$(SOURCE_PREFIX)" --archive-name "$(SOURCE_ARCHIVE_NAME)" --pin-name "$(SOURCE_PIN_NAME)" --paths $(SOURCE_PATHS)
 
 ### Runtime Inventory ###
 
