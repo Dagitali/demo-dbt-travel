@@ -50,6 +50,116 @@ SETTINGS = ACTION['runs']['steps'][0]['run']
 
 
 @pytest.mark.parametrize(
+    'audit_status',
+    [0, 1],
+)
+def test_audit_preserves_findings_and_failure_without_setup(
+    tmp_path: Path,
+    audit_status: int,
+) -> None:
+    """
+    Run a caller-selected auditor without setup and retain failing reports.
+    """
+    requirements = tmp_path / 'requirements.txt'
+    requirements.write_text('example-package==1.2.3\n')
+    report = tmp_path / 'reports' / 'findings.json'
+    runner = tmp_path / 'auditor.py'
+    runner.write_text(
+        'import pathlib, sys\n'
+        'pathlib.Path(sys.argv[1]).write_text("[]\\n")\n'
+        'sys.exit(int(sys.argv[2]))\n'
+    )
+    tools = tmp_path / 'audit-tools'
+    result = subprocess.run(
+        [
+            'make',
+            'audit',
+            f'AUDIT_ENV_DIR={tools}',
+            f'AUDIT_REQUIREMENTS={requirements}',
+            f'AUDIT_FILENAME={report}',
+            (
+                f'AUDIT_RUN_COMMAND="{sys.executable}" "{runner}" '
+                f'"{report}" {audit_status}'
+            ),
+            'AUDIT_EXPORT_COMMAND=false',
+            'AUDIT_SETUP_COMMAND=false',
+        ],
+        cwd=ROOT,
+        env={**os.environ, 'VIRTUAL_ENV': ''},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (result.returncode == 0) == (audit_status == 0), result.stderr
+    assert report.read_text() == '[]\n'
+    assert requirements.read_text() == 'example-package==1.2.3\n'
+    assert not tools.exists()
+
+
+def test_audit_requires_explicit_setup_for_missing_requirements(
+    tmp_path: Path,
+) -> None:
+    """Fail without preparing tools, exporting inputs or invoking the auditor."""
+    report = tmp_path / 'reports' / 'findings.json'
+    result = subprocess.run(
+        [
+            'make',
+            'audit',
+            f'AUDIT_ENV_DIR={tmp_path / "audit-tools"}',
+            f'AUDIT_REQUIREMENTS={tmp_path / "requirements.txt"}',
+            f'AUDIT_FILENAME={report}',
+            'AUDIT_RUN_COMMAND=true',
+            'AUDIT_EXPORT_COMMAND=true',
+            'AUDIT_SETUP_COMMAND=true',
+        ],
+        cwd=ROOT,
+        env={**os.environ, 'VIRTUAL_ENV': ''},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert 'run audit-setup explicitly' in result.stderr
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    'collision',
+    ['development', 'active'],
+)
+def test_audit_setup_rejects_environment_reuse(
+    tmp_path: Path,
+    collision: str,
+) -> None:
+    """
+    Reject shared audit environments before exporting or installing tools.
+    """
+    development = tmp_path / 'development'
+    tools = development if collision == 'development' else tmp_path / 'audit-tools'
+    result = subprocess.run(
+        [
+            'make',
+            'audit-setup',
+            f'VENV_DIR={development}',
+            f'AUDIT_ENV_DIR={tools}',
+            f'AUDIT_REQUIREMENTS={tmp_path / "requirements.txt"}',
+            f'AUDIT_FILENAME={tmp_path / "audit.json"}',
+            'AUDIT_EXPORT_COMMAND=false',
+            'AUDIT_SETUP_COMMAND=false',
+        ],
+        cwd=ROOT,
+        env={**os.environ, 'VIRTUAL_ENV': str(tools) if collision == 'active' else ''},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert f'must not reuse the {collision} environment' in result.stderr
+    assert not tools.exists()
+    assert not (tmp_path / 'requirements.txt').exists()
+
+
+@pytest.mark.parametrize(
     'problem',
     ['selection', 'development', 'active'],
 )
