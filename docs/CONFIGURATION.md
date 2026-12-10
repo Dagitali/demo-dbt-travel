@@ -4,10 +4,11 @@ demo-travel-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-CONFIGURATION guidance and repository responsibilities.
+Runtime, contributor tooling and consumer configuration reference.
 
 Responsibilities
-- CONFIGURATION guidance and repository responsibilities.
+- Identify canonical settings and explicit command overrides.
+- Document warehouse, partition, source and delivery inputs.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -16,6 +17,7 @@ Maintainer Notes
 # Configuration
 
 - [Runtime and Environment](#runtime-and-environment)
+- [Contributor Command Overrides](#contributor-command-overrides)
 - [Warehouse and Partition](#warehouse-and-partition)
 - [Raw and Output Contract](#raw-and-output-contract)
 - [Consumer Pins and Releases](#consumer-pins-and-releases)
@@ -27,6 +29,28 @@ Install the locked contributor environment with `make install`.  `make show-venv
 interpreter selection; active environments take priority for checks, otherwise Make selects `.venv`.
 Setup is explicit and does not replace an incompatible environment.  `make hooks` separately
 installs optional hooks.
+
+## Contributor Command Overrides
+
+The root Makefile selects commands before loading reusable rules.  Override only the boundary needed
+for a local environment or another source-package consumer.
+
+| Variable | Default Role |
+| --- | --- |
+| `UV`, `PY`, `PYTHON` | Lockfile tool, bootstrap interpreter and check interpreter |
+| `MYPY`, `PYTEST`, `TEST_ARGS` | Type checker, test runner and optional test arguments |
+| `DEMO_COMMAND` | Project-specific fixture verification |
+| `LOCK_CHECK_COMMAND` | Read-only dependency-lock validation |
+| `CHECK_TARGETS`, `CHECK_RELEASE_TARGETS` | Contributor and release check composition |
+| `SOURCE_REVISION`, `SOURCE_DIST_DIR` | Explicit immutable export commit and output directory |
+| `DIST_BUILD_COMMAND` | Project-specific source exporter behind `make dist` |
+| `RELEASE_CHANGELOG_COMMAND`, `RELEASE_RECORDS_COMMAND` | Dated-entry and historical-record validation |
+
+For example, `make test TEST_ARGS="-k release"` selects release tests, and `make dist
+SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=/absolute/output` exports reviewed source. `make build`
+uses the same `dist` target.  Checks never install tools; `dist` never deletes existing output or
+publishes artifacts.  The metadata checker also accepts `--root` for validation of another source
+checkout.
 
 ## Warehouse and Partition
 

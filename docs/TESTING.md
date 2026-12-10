@@ -4,10 +4,11 @@ demo-travel-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-TESTING guidance and repository responsibilities.
+Check selection, test layers and validation evidence boundaries.
 
 Responsibilities
-- TESTING guidance and repository responsibilities.
+- Map changed interfaces to focused validation commands.
+- Distinguish local checks, committed exports and hosted evidence.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -25,7 +26,7 @@ Maintainer Notes
 | Change | Validation |
 | --- | --- |
 | Python or contributor configuration | `make lint typecheck test self-check` |
-| Documentation | `make docs-markdown` and verify claims against sources |
+| Documentation | `make docs-markdown release-records` and verify claims against sources |
 | Models or raw/output contract | `make test demo` and affected consumer migration suites |
 | Copied configuration | `make check-upstream-manifests` |
 | Workflow | `make github-actions-pins self-check` and `actionlint` when available |
@@ -42,10 +43,12 @@ services.
 execution, upstream deletion and correction reconciliation.  `tests/` contains dbt SQL contract
 tests, not Python pytest tests.  `qa/test_export.py` checks deterministic archives, Git identity,
 checksums and invalid-reference rejection.  `qa/test_release.py` exercises version mismatch, invalid
-release versions and missing release records using isolated fixtures.  `qa/test_delivery.py`
-executes the actual CD tag-selection shell in disposable Git repositories, covering valid tags,
-lightweight tags, invalid versions and commits outside default-branch history.  It never publishes
-or mutates checkout tags.
+release versions and missing release records using isolated fixtures.  `qa/test_release_records.py`
+checks historical release records using unrelated project names.  `qa/test_automation.py` executes
+setup input validation and PR routing scripts without installing tools or contacting GitHub.
+`qa/test_delivery.py` executes the actual CD tag-selection shell in disposable Git repositories,
+covering valid tags, lightweight tags, invalid versions and commits outside default-branch history.
+It never publishes or mutates checkout tags.
 
 ## Artifact Evidence
 

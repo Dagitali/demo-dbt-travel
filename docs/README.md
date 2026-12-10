@@ -4,10 +4,11 @@ demo-travel-dbt/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-README guidance and repository responsibilities.
+Navigation for project documentation and canonical sources.
 
 Responsibilities
-- README guidance and repository responsibilities.
+- Direct readers to configuration, testing and operational guides.
+- Keep detailed policy in its owning document.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
