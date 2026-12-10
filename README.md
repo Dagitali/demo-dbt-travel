@@ -61,6 +61,11 @@ Runtime minimums are checked against `pyproject.toml` with `make dependency-poli
 [dependency compatibility guide](CI-CD-WORKFLOWS.md#dependency-compatibility) describes isolated
 minimum/newest validation alongside the locked contributor environment.
 
+Optional hooks share Popo's general repository hygiene checks.  Contributor automation accepts
+multiple dependency-cache inputs for reuse in nested source checkouts; see the
+[setup interface](CI-CD-WORKFLOWS.md#shared-setup-and-quality-gates) and
+[staging guidance](CONTRIBUTING.md#make-and-upstream-configuration).
+
 Reusable development and recovery procedures are linked from the
 [shared Engineering guide](docs/engineering.md).  Header and automation contracts run through the
 same configured Popo profile in local hooks and CI.

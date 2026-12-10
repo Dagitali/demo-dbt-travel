@@ -46,9 +46,11 @@ or configured repository protections.
 
 The [setup action](.github/actions/setup-python-project/action.yml) installs the pinned uv version,
 resolves Python from `.python-version` unless the caller overrides it, and runs `make install` by
-default.  Its inputs also select a different version file, uv version, project directory, lockfile
-cache path or Make setup target.  `install: 'false'` skips project installation; PR record checks
-and auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
+default.  Its inputs also select a different version file, uv version, project directory, dependency
+cache paths or Make setup target.  `cache-dependency-path` accepts newline-separated paths or globs;
+every entry is relative to `working-directory`.  Blank lines are ignored and an empty list is
+rejected before tool setup.  `install: 'false'` skips project installation; PR record checks and
+auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
 path.  CI runs `make check demo` and `make test-installation`.  `make check` includes offline lock
 consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  The shared profile now
 includes native file-header and automation-contract checks, covering local action interfaces as well
@@ -56,18 +58,20 @@ as workflow sources.  Setup can use the network; tests use synthetic fixtures an
 without live services.  No CI job requires cloud credentials.
 
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
-tools.  CI cancels superseded runs; CD preserves in-progress release validation.
-[Dependabot](.github/dependabot.yml) routes routine dependency updates to `develop`; security
-updates follow GitHub's default-branch behavior.  These declarations neither configure branch
-protection nor create labels.
+tools.  CI run names identify PR source/target branches, merge queues, pushes or manual dispatches
+using Popo's shared event context.  Job identifiers remain stable.  CI cancels superseded runs; CD
+preserves in-progress release validation.  [Dependabot](.github/dependabot.yml) routes routine
+dependency updates to `develop`; security updates follow GitHub's default-branch behavior.  These
+declarations neither configure branch protection nor create labels.
 
 ## Dependency Compatibility
 
 CI also resolves the declared minimum and newest compatible runtime selections in separate Ubuntu
-jobs.  Shared setup uses the canonical Python version file and `install: 'false'`;
-`make dependency-setup` explicitly prepares the selected environment.  `make test-dependencies`
-checks installed requirements, reports resolved versions and runs the normal regression and
-disposable consumer installation suites with that environment's interpreter.
+jobs.  Shared setup uses the canonical Python version file and `install: 'false'`; its dependency
+cache includes both canonical metadata and the minimum constraints fixture.  `make dependency-setup`
+explicitly prepares the selected environment.  `make test-dependencies` checks installed
+requirements, reports resolved versions and runs the normal regression and disposable consumer
+installation suites with that environment's interpreter.
 
 For local minimum-version validation, run these commands; repeat with `newest` for the other
 selection:

@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Align shared hygiene hooks and CI event-context names with Popo.  Generalize setup caching to
+  newline-separated dependency paths/globs and include minimum constraints in compatibility cache
+  inputs; document consistent partial staging for copied files and policy configuration.
 - Raise the DuckDB runtime minimum from 1.4 to 2.0.1, the latest stable release, and align the
   minimum-dependency fixture and lock metadata.  Older DuckDB versions are no longer supported.
 

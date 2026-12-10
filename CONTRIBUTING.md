@@ -34,6 +34,10 @@ ordinary checks do not install tools or rewrite sources.  `make help` lists targ
 show-venv` reports environment selection.  `make hooks` separately installs optional commit-message,
 commit and push hooks.
 
+The hygiene hooks follow Popo's shared syntax, byte-order, line-ending, symlink, permalink and
+test-name checks.  Test-name checks select `qa/`; `tests/` remains the dbt SQL suite.  Ruff settings
+in `pyproject.toml` select Python linting and formatting through Make.
+
 ## Source and Documentation Style
 
 Use single-quoted Python strings, 88-character Python lines, strict typing and NumPy-style public
@@ -87,6 +91,13 @@ Format and review an adopted file before updating its local `sha256` in the mani
 `upstreamSha256` as the hash of the pinned upstream Git object; formatting alone changes the local
 byte checksum.  Recheck provenance and hooks and include the file and manifest together in the
 reviewed change.  Checks never refresh hashes automatically or stage files.
+
+Pre-Commit temporarily hides unstaged tracked edits when checking a commit.  A passing working-tree
+check therefore does not prove that the staged snapshot is consistent.  Stage each intended copied
+file together with its matching manifest entry and any required policy configuration.  Untracked
+files can remain visible to repository-wide checks even while tracked edits are hidden.  Use
+`git diff --cached` and `git diff` to review both snapshots; partial staging should preserve these
+dependencies.  Stage only the files or hunks needed for the intended change.
 
 ## Documentation Synchronization
 
