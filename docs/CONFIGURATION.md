@@ -166,4 +166,9 @@ The exporter takes `--revision` as a full immutable commit and `--output` as an 
 `dbt-package.json` records repository, revision and SHA-256.  Verify both identity and bytes before
 installing the local dbt package.  The project and dbt versions match the canonical version in
 `pyproject.toml`; `make release-metadata RELEASE_VERSION=vMAJOR.MINOR.PATCH` checks the alignment.
+The checker compares Python project names using standard normalization: case differences and runs of
+`.`, `_` or `-` are equivalent.  Exactly one lock entry must match that identity.  Missing roots,
+duplicate equivalent roots and version drift fail validation.  Metadata files retain their original
+spelling; dbt identifiers and archive/pin names retain their explicit values.  See the
+[name normalization specification](https://packaging.python.org/en/latest/specifications/name-normalization/).
 See [release policy](../CONTRIBUTING.md#release-policy) for delivery safeguards.

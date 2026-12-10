@@ -91,6 +91,10 @@ Feature PRs target develop.  No merges, tags or publication are implicit.  See t
 
 ## Reproducible Consumer Export
 
+Release validation accepts equivalent Python project-name spellings in canonical metadata and the
+lockfile, following Popo's normalization convention.  It requires a unique matching root and aligned
+versions; see [release identity checks](docs/CONFIGURATION.md#consumer-pins-and-releases).
+
 Run `make dist SOURCE_REVISION=COMMIT SOURCE_DIST_DIR=DIR` with a full reviewed commit hash and an
 explicit output directory.  The direct CLI remains available as `scripts/export_package.py
 --revision COMMIT --output DIR`.  Copy the resulting archive to the consumer dbt directory and its
