@@ -63,6 +63,38 @@ def checkout_fixture(
 
 
 @pytest.mark.parametrize(
+    ('project_name', 'locked_name'),
+    [
+        ('Example_Source', 'example-source'),
+        ('example.source', 'EXAMPLE-SOURCE'),
+        ('Example-._Source', 'example-source'),
+        ('example-source', 'example_source'),
+    ],
+)
+def test_release_accepts_equivalent_project_names_without_rewriting(
+    checkout: Path,
+    project_name: str,
+    locked_name: str,
+) -> None:
+    """
+    Accept standard name equivalents and preserve the consumer's metadata.
+    """
+    project = checkout / 'pyproject.toml'
+    project.write_text(project.read_text().replace('example-source', project_name))
+    lock = checkout / 'uv.lock'
+    lock.write_text(lock.read_text().replace('example-source', locked_name))
+    lock.write_text(
+        lock.read_text()
+        + '\n[[package]]\nname = "unrelated-dependency"\nversion = "1.2.3"\n'
+    )
+    before = {path: path.read_bytes() for path in checkout.rglob('*') if path.is_file()}
+    RELEASE.check_release(checkout, 'v0.0.0')
+    assert {
+        path: path.read_bytes() for path in checkout.rglob('*') if path.is_file()
+    } == before
+
+
+@pytest.mark.parametrize(
     'version',
     ['0.0.0', 'v0.0.0'],
 )
@@ -101,6 +133,27 @@ def test_release_rejects_version_drift(
     path = checkout / filename
     path.write_text(path.read_text().replace('0.0.0', '0.1.0'))
     with pytest.raises(ValueError, match='versions must match'):
+        RELEASE.check_release(checkout, 'v0.0.0')
+
+
+@pytest.mark.parametrize(
+    'locked_names',
+    [[], ['unrelated-source'], ['example-source', 'EXAMPLE_SOURCE']],
+)
+def test_release_requires_one_normalized_root(
+    checkout: Path,
+    locked_names: list[str],
+) -> None:
+    """
+    Reject absent or ambiguous roots after applying standard normalization.
+    """
+    content = '\n'.join(
+        f'[[package]]\nname = "{name}"\nversion = "0.0.0"\n' for name in locked_names
+    )
+    (checkout / 'uv.lock').write_text(content or 'package = []\n')
+    with pytest.raises(
+        ValueError, match='exactly one package.*normalized project name'
+    ):
         RELEASE.check_release(checkout, 'v0.0.0')
 
 
