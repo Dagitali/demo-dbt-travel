@@ -54,9 +54,10 @@ publishes anything.
 
 `upstream.json` in this directory records the three copied Popo fragments, their immutable source
 revision, source/adopted hashes and reviewed adaptations.  Root `upstream.json` separately records
-adopted editor, Git and GitHub configuration.  The authored `source.mk` and `evidence.mk` are
-maintained here through normal code review; they are not represented as upstream copies.  Policy
-explicitly lists the copied Make paths, so their provenance checks remain mandatory.
+adopted editor, Git and GitHub configuration.  The authored `source.mk`, `evidence.mk` and
+`dependencies.mk` are maintained here through normal code review; they are not represented as
+upstream copies.  Policy explicitly lists the copied Make paths, so their provenance checks remain
+mandatory.
 
 Format and review copied files before recording adopted hashes.  Preserve their upstream source
 hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
