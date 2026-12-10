@@ -37,6 +37,10 @@ MYPY ?= $(PYTHON) -m mypy
 DEV_INSTALL_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked
 LOCK_CHECK_COMMAND ?= $(UV) lock --check --offline
 ENVIRONMENT_REPORT_COMMAND ?= $(UV) --no-cache pip list --python $(PYTHON)
+COVERAGE_DATA_FILE ?= build/coverage/.coverage
+COVERAGE_OUTPUT ?= reports/coverage.json
+# Absolute data paths keep subprocess reports out of disposable consumer checkouts.
+COVERAGE_COMMAND ?= COVERAGE_FILE="$(if $(or $(filter /%,$(firstword $(COVERAGE_DATA_FILE))),$(findstring :/,$(COVERAGE_DATA_FILE))),$(COVERAGE_DATA_FILE),$(CURDIR)/$(COVERAGE_DATA_FILE))" $(PYTEST) --cov="$(CURDIR)/scripts" --cov-config="$(CURDIR)/pyproject.toml" --cov-report=term-missing --cov-report=json:"$(COVERAGE_OUTPUT)" $(TEST_ARGS)
 
 ### Policy and Source Delivery ###
 
