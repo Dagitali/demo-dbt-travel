@@ -53,6 +53,7 @@ files = [
   "scripts/demo.py",
   "scripts/export_package.py",
   "scripts/check_release.py",
+  "scripts/check_release_records.py",
 ]
 [tool.pytest.ini_options]
 testpaths = ["qa"]
@@ -99,7 +100,9 @@ workflow-globs = [".github/workflows/*.yml"]
 [tool.popo.upstream]
 manifests = [".make/upstream.json", "upstream.json"]
 include = [
-  ".make/*.mk",
+  ".make/common.mk",
+  ".make/python.mk",
+  ".make/policy.mk",
   ".editorconfig",
   ".gitattributes",
   ".github/dependabot.yml",

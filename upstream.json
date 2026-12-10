@@ -84,12 +84,12 @@
       "path": ".github/actions/setup-python-project/action.yml",
       "upstreamPath": ".github/actions/setup-python-project/action.yml",
       "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
-      "sha256": "05aa192566655e2a9f49c6a1c9f8ca512161f0ebe980d06ed9cdbb0f32ec0813",
+      "sha256": "c4fc0821b7ca56bb28a5c77c9af389d315cd995735b96f1f1e0f0344e8e190fc",
       "customization": {
-        "reason": "Use locked uv setup rather than editable Python distribution installation.",
+        "reason": "Use caller-selectable uv, version files, project roots and optional Make setup for locked source checkouts.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
@@ -138,6 +138,18 @@
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-09",
         "reviewBy": "2027-03-09"
+      }
+    },
+    {
+      "path": ".github/workflows/pr.yml",
+      "upstreamPath": ".github/workflows/pr.yml",
+      "upstreamSha256": "c57e59377f98fc5d587adc14c2923aaa9b633a3b1a5f73055a2a98624597c927",
+      "sha256": "51d605cefa5b58b89ae1396a8008bc257e632eaae5bbe203ef54a21aed4391d5",
+      "customization": {
+        "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     }
   ]
