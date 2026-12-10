@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Generalize release metadata identity matching with standard Python project-name normalization,
+  following Popo's dependency policy.  Accept equivalent case/separator spellings while rejecting
+  absent or ambiguous lock roots; preserve version checks and original metadata bytes.
 - Align canonical project URLs, license/notice metadata and native pytest configuration with Popo.
   Raise the development pytest minimum to 9.1.1 while preserving default regression discovery,
   strict runner settings and opt-in source-installation tests.
