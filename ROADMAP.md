@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-ROADMAP guidance and repository responsibilities.
+Current foundations and evidence needed for future scope decisions.
 
 Responsibilities
-- ROADMAP guidance and repository responsibilities.
+- Distinguish implemented foundations from pending readiness work.
+- Keep future commitments subject to explicit maintainer decisions.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.

@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-DESIGN guidance and repository responsibilities.
+Design decisions, reusable conventions and consumer-owned policy.
 
 Responsibilities
-- DESIGN guidance and repository responsibilities.
+- Explain source-package delivery and incremental correctness.
+- Keep reusable tooling independent of project-specific configuration.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -53,6 +54,9 @@ or maintenance window is promised.
 
 ## Change Review
 
-Keep generic rules in `.make` and project commands in the root Makefile.  Preserve copied hashes and
-record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
+Keep generic rules in `.make` and project commands in the root Makefile.  Locally authored
+`.make/source.mk` accepts command overrides; only copied fragments belong in the upstream manifest.
+Shared setup accepts caller settings and version files, PR policy uses configured routing rules, and
+release records use version headings with arbitrary project display names.  Preserve copied hashes
+and record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
 document consumer effects and keep subsequent work in `Unreleased` until a new release is agreed.

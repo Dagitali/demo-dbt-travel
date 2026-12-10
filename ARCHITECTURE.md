@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-ARCHITECTURE guidance and repository responsibilities.
+System context, component ownership and execution boundaries.
 
 Responsibilities
-- ARCHITECTURE guidance and repository responsibilities.
+- Map source components to their responsibilities.
+- Describe data flow, consumer ownership and sources of truth.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.

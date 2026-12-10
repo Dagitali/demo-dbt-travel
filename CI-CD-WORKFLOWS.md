@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-CI-CD-WORKFLOWS guidance and repository responsibilities.
+Hosted workflow behavior, permissions and evidence boundaries.
 
 Responsibilities
-- CI-CD-WORKFLOWS guidance and repository responsibilities.
+- Map triggers to shared setup, validation and delivery commands.
+- Explain optional routing, auditing and publication configuration.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -17,6 +18,7 @@ Maintainer Notes
 
 - [Workflow Map](#workflow-map)
 - [Shared Setup and Quality Gates](#shared-setup-and-quality-gates)
+- [Pull Request Policy](#pull-request-policy)
 - [Tagged Source Delivery](#tagged-source-delivery)
 - [Optional Publication](#optional-publication)
 - [Dependency Audit](#dependency-audit)
@@ -30,6 +32,7 @@ or configured repository protections.
 
 | Workflow | Trigger | Work | Permissions |
 | --- | --- | --- | --- |
+| [PR Gates](.github/workflows/pr.yml) | PR and merge group | Optional target-branch rules and release-history validation | Routing: none; records: contents read |
 | [CI](.github/workflows/ci.yml) | PR, main/develop push, merge group, manual | Locked setup, quality gate and synthetic demo on Linux and macOS with Python 3.13 | Contents read |
 | [CD](.github/workflows/cd.yml) | Version tag push or manual existing tag | Validate annotated tag and source, export bundle, upload artifacts; optionally publish | Build: contents read; publication: contents write |
 | [Security](.github/workflows/security.yml) | Manual | Audit locked runtime requirements and retain findings | Contents read |
@@ -37,10 +40,13 @@ or configured repository protections.
 ## Shared Setup and Quality Gates
 
 The [setup action](.github/actions/setup-python-project/action.yml) installs the pinned uv version,
-selects Python and runs `make install`.  CI runs `make check demo`.  `make check` includes offline
-lock consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  Setup can use the
-network; tests use synthetic fixtures and local Git data without live services.  No CI job requires
-cloud credentials.
+resolves Python from `.python-version` unless the caller overrides it, and runs `make install` by
+default.  Its inputs also select a different version file, uv version, project directory, lockfile
+cache path or Make setup target.  `install: 'false'` skips project installation; PR record checks
+and auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
+path.  CI runs `make check demo`.  `make check` includes offline lock consistency, Ruff lint and
+formatting, mypy, Popo guardrails and pytest.  Setup can use the network; tests use synthetic
+fixtures and local Git data without live services.  No CI job requires cloud credentials.
 
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
 tools.  CI cancels superseded runs; CD preserves in-progress release validation.
@@ -48,17 +54,33 @@ tools.  CI cancels superseded runs; CD preserves in-progress release validation.
 updates follow GitHub's default-branch behavior.  These declarations neither configure branch
 protection nor create labels.
 
+## Pull Request Policy
+
+The PR workflow follows Popo's configurable `PR_TARGET_RULES` interface: a JSON object keyed by
+exact target branch.  Each rule supplies `head_pattern` and optional `same_repository`.  An unset
+variable applies no additional hosted routing restriction.  The contributor policy still requires
+reviewed feature PRs into `develop` and allows stacked PRs; configuring hosted enforcement is a
+separate maintainer action.
+
+The release-record job checks all dated changelog versions, valid calendar dates, duplicate
+versions, matching document headings and archive links.  Display names are arbitrary; each record's
+top-level heading must end with `vMAJOR.MINOR.PATCH`.  Release and hotfix branch names also select a
+required candidate, including Popo's `release/prepare-VERSION` form.  The checker uses only the
+Python standard library and needs no installed project dependencies.
+
 ## Tagged Source Delivery
 
 CD accepts an existing annotated `vMAJOR.MINOR.PATCH` tag whose commit is reachable from the
-repository's default branch.  It checks out that commit, runs
-`make check-release demo RELEASE_VERSION=TAG`, then exports that same commit.  Release checks align
-project, dbt and locked versions and require a dated changelog entry, versioned release record and
-archive link.
+repository's default branch.  It checks out that commit, runs `make check-release demo
+RELEASE_VERSION=TAG`, then exports that same commit through `make dist SOURCE_REVISION=COMMIT`.
+`SOURCE_DIST_DIR` selects the output location.  Release checks align project, dbt and locked
+versions and require a dated changelog entry, versioned release record and archive link.
 
-The uploaded `release-artifacts` artifact contains `travel-analytics.tar.gz`, `dbt-package.json` and
-`SHA256SUMS`, retained for 14 days.  A tag push validates and uploads artifacts without creating a
-GitHub Release.  The workflow does not build Python distributions or publish to a package registry.
+The `RELEASE_ARTIFACT_NAME` and `ARTIFACT_RETENTION_DAYS` workflow settings select the artifact name
+and retention.  With the default settings, the uploaded `release-artifacts` artifact contains
+`travel-analytics.tar.gz`, `dbt-package.json` and `SHA256SUMS`, retained for 14 days.  A tag push
+validates and uploads artifacts without creating a GitHub Release.  The workflow does not build
+Python distributions or publish to a package registry.
 
 ## Optional Publication
 

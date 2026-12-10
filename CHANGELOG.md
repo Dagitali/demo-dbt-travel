@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-CHANGELOG guidance and repository responsibilities.
+Concise versioned history and pending user-visible changes.
 
 Responsibilities
-- CHANGELOG guidance and repository responsibilities.
+- Keep agreed releases dated and preserve their historical scope.
+- Link detailed compatibility and evidence through the release archive.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -15,8 +16,8 @@ Maintainer Notes
 
 # Changelog
 
-Versioned changes are summarized here; the [release archive](docs/releases/README.md)
-contains compatibility, validation and recovery details.
+Versioned changes are summarized here; the [release archive](docs/releases/README.md) contains
+compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
   - [Added](#added)
@@ -27,10 +28,16 @@ contains compatibility, validation and recovery details.
 
 ### Added
 
+- Add configurable PR routing and project-neutral validation of dated release history, matching
+  version headings and archive links using a standard-library checker.
+- Generalize shared setup with caller overrides and optional installation; expose source export,
+  test and release commands through reusable Make interfaces.
+- Adopt Popo's general editor, ignore and diagram guidance, and replace placeholder file-header
+  responsibilities with concrete maintenance contracts.
 - Align contributor documentation, file headers, editor/Git defaults, optional hooks and dependency
   review with Popo; record adopted configuration provenance.
-- Add a shared locked setup action, Linux/macOS CI, annotated-tag source delivery,
-  separately gated GitHub publication and manual isolated runtime auditing.
+- Add a shared locked setup action, Linux/macOS CI, annotated-tag source delivery, separately gated
+  GitHub publication and manual isolated runtime auditing.
 - Validate release metadata and archive records with offline regression coverage.
 
 

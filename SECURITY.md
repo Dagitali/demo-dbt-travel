@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-SECURITY guidance and repository responsibilities.
+Sensitive reporting and dependency-audit support boundaries.
 
 Responsibilities
-- SECURITY guidance and repository responsibilities.
+- Keep private data and credentials out of public reports.
+- Describe advisory checks without implying remediation or attestation.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.

@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Participation standards, private reporting, and proportionate moderation.
+Participation standards and private conduct-reporting guidance.
 
 Responsibilities
-- CODE OF CONDUCT guidance and repository responsibilities.
+- Describe respectful participation and unacceptable conduct.
+- Identify reporting and moderation boundaries without inventing contacts.
 
 Maintainer Notes
 - Keep claims grounded in repository sources and preserve consumer-owned

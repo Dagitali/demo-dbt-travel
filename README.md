@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-README guidance and repository responsibilities.
+Project overview, contributor quick start and consumer entry points.
 
 Responsibilities
-- README guidance and repository responsibilities.
+- Introduce the supported source workflow and data contract.
+- Link canonical guides rather than duplicating detailed policy.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -61,7 +62,8 @@ Feature PRs target develop.  No merges, tags or publication are implicit.  See t
 
 ## Reproducible Consumer Export
 
-Run `.venv/bin/python scripts/export_package.py --revision COMMIT --output DIR` with a full reviewed
-commit hash and an explicit output directory.  Copy the resulting archive to the consumer dbt
-directory and its pin JSON into config, then run make dbt-deps and the consumer gates.  The exporter
-does not fetch, merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.
+Run `make dist SOURCE_REVISION=COMMIT SOURCE_DIST_DIR=DIR` with a full reviewed commit hash and an
+explicit output directory.  The direct CLI remains available as `scripts/export_package.py
+--revision COMMIT --output DIR`.  Copy the resulting archive to the consumer dbt directory and its
+pin JSON into config, then run `make dbt-deps` and the consumer gates.  The exporter does not fetch,
+merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.

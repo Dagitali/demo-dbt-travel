@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Agent collaboration, repository boundaries and validation duties.
+Repository boundaries, collaboration and agent validation duties.
 
 Responsibilities
-- Agent collaboration, repository boundaries and validation duties.
+- Preserve user work and keep changes within the authorized scope.
+- Require source-backed validation and reviewed integration.
 
 Maintainer Notes
 - Preserve user work and execute the authorized scope with reviewable results.
@@ -28,8 +29,8 @@ canonical.  Keep the source layout, offline fixtures and source-checkout executi
 Consumers own orchestration, credentials and warehouse profiles.  Preserve shared model names and
 data contracts across the three demos; validate their migration suites before changing contracts.
 
-Use the [architecture](ARCHITECTURE.md) and [design](DESIGN.md) to orient changes.
-Do not import Popo's Python-distribution contract into this dbt source package.
+Use the [architecture](ARCHITECTURE.md) and [design](DESIGN.md) to orient changes.  Do not import
+Popo's Python-distribution contract into this dbt source package.
 
 ## Development Policy
 
@@ -48,10 +49,10 @@ Follow the documented header and link conventions.  Update README and `Unrelease
 changes; keep workflow claims aligned with their YAML and version-specific evidence in the release
 archive.
 
-Validate provenance on copied updates. Preserve immutable source revisions,
-source/adopted hashes and reviewed adaptations in `upstream.json` and
-`.make/upstream.json`. Never rewrite copied Make fragments without updating and
-validating their provenance. Do not infer hosted results from local checks.
+Validate provenance on copied updates.  Preserve immutable source revisions, source/adopted hashes
+and reviewed adaptations in `upstream.json` and `.make/upstream.json`.  Never rewrite copied Make
+fragments without updating and validating their provenance.  Do not infer hosted results from local
+checks.
 
 ## Git and Automation
 
@@ -68,8 +69,8 @@ practical.  Documentation changes require `make docs-markdown`; copied updates r
 `make check-upstream-manifests`.  Workflow changes also require immutable-pin validation and
 `actionlint` when available.
 
-For release preparation, run `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and
-`make demo`.  Source exports read committed content; dirty-checkout checks do not establish an
-artifact containing uncommitted changes.  Report hosted checks, consumer migrations and publication
+For release preparation, run `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make
+demo`.  Source exports read committed content; dirty-checkout checks do not establish an artifact
+containing uncommitted changes.  Report hosted checks, consumer migrations and publication
 separately from local results.  Explain files changed, preserved boundaries, failures and skipped
 checks in the final response.

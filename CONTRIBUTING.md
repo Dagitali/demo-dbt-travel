@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-CONTRIBUTING guidance and repository responsibilities.
+Development workflow, documentation style and release policy.
 
 Responsibilities
-- CONTRIBUTING guidance and repository responsibilities.
+- Provide stable contributor commands and review expectations.
+- Keep setup, checks, copied configuration and release evidence consistent.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
@@ -29,9 +30,9 @@ Do not merge, tag, publish packages, change visibility or repository rules witho
 authorization.  Do not stage or commit unrelated work or commit implicitly.
 
 Install Python 3.13 and uv, then run `make install check demo`.  `make install` syncs `uv.lock`;
-ordinary checks do not install tools or rewrite sources.  `make help` lists targets and
-`make show-venv` reports environment selection.  `make hooks` separately installs optional
-commit-message, commit and push hooks.
+ordinary checks do not install tools or rewrite sources.  `make help` lists targets and `make
+show-venv` reports environment selection.  `make hooks` separately installs optional commit-message,
+commit and push hooks.
 
 ## Source and Documentation Style
 
@@ -40,13 +41,12 @@ docstrings.  Docstring lines fit 79 characters including indentation.  Describe 
 and propagated exceptions.  Keep tests synthetic and independent of live services.  Retain the
 source-checkout contract.
 
-Use Title Case for Markdown headings at every level, preserving product names
-and code identifiers. Use file headers with the filename, project identity,
-copyright, purpose, responsibilities and maintainer notes. Use HTML comments in
-Markdown, hash comments in Python/TOML/YAML/Make and SQL comments in dbt SQL.
-Preserve executable docstrings; do not add comments to JSON, generated `uv.lock`,
-`LICENSE`, `NOTICE` or the single-value `.python-version` file. Keep reference
-link definitions sorted by destination and prefer links to canonical guidance.
+Use Title Case for Markdown headings at every level, preserving product names and code identifiers.
+Use file headers with the filename, project identity, copyright, purpose, responsibilities and
+maintainer notes.  Use HTML comments in Markdown, hash comments in Python/TOML/YAML/Make and SQL
+comments in dbt SQL.  Preserve executable docstrings; do not add comments to JSON, generated
+`uv.lock`, `LICENSE`, `NOTICE` or the single-value `.python-version` file.  Keep reference link
+definitions sorted by destination and prefer links to canonical guidance.
 
 Keep shared SQL, fixtures, model names and raw/output contracts comparable across
 the three orchestration demos. Consumers own profiles and orchestration metadata.
@@ -59,10 +59,18 @@ Mirror Popo's root-variable/include/project-target layout.  Shared rules remain 
 `.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
 implicitly update copied files.
 
-`.make/upstream.json` records shared Make provenance; `upstream.json` records
-adopted editor, Git and GitHub configuration. Preserve the pinned source revision,
-source hashes, adopted hashes and reviewed adaptation rationale. Validate with
-`make check-upstream-manifests` before accepting copied updates.
+`.make/source.mk` contains locally authored configurable source-export and release rules.  The root
+selects commands and paths; copied Popo fragments stay unchanged.
+
+`.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
+and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
+reviewed adaptation rationale.  Validate with `make check-upstream-manifests` before accepting
+copied updates.
+
+Format and review an adopted file before updating its local `sha256` in the manifest.  Preserve
+`upstreamSha256` as the hash of the pinned upstream Git object; formatting alone changes the local
+byte checksum.  Recheck provenance and hooks and include the file and manifest together in the
+reviewed change.  Checks never refresh hashes automatically or stage files.
 
 ## Documentation Synchronization
 
@@ -87,8 +95,10 @@ historical evidence.
 
 Run `make install`, `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make demo`.  The
 release gate checks aligned metadata, the dated changelog, versioned release record and archive link
-alongside ordinary quality checks.  Validate affected consumers before changing shared contracts.
-Export tests read committed content; record dirty-checkout limitations honestly.
+alongside ordinary quality checks.  `make release-records` also validates every dated historical
+entry, its version heading and its archive link, without assuming a project display name or
+comparing old releases to the current package version.  Validate affected consumers before changing
+shared contracts.  Export tests read committed content; record dirty-checkout limitations honestly.
 
 Integrate through reviewed PRs.  Separately authorized annotated tags must match the canonical
 version and be reachable from the default branch.  CD validates and exports that commit, retains

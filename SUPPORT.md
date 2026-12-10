@@ -4,10 +4,11 @@ demo-travel-dbt
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-SUPPORT guidance and repository responsibilities.
+Support channels, documented interfaces and maintenance expectations.
 
 Responsibilities
-- SUPPORT guidance and repository responsibilities.
+- Direct users to canonical guides and sanitized reporting inputs.
+- Keep support promises grounded in established project policy.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
