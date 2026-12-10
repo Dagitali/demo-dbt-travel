@@ -24,7 +24,7 @@ FORMAT_CHECK_TARGETS ?= format-python-check
 LINT_TARGETS ?= lint-python
 FIX_TARGETS ?= fix-python
 PRE_COMMIT_CHECK_TARGETS ?= lint self-check release-records
-CHECK_RELEASE_TARGETS ?= check docs-markdown release-changelog release-metadata
+CHECK_RELEASE_TARGETS ?= check docs-markdown release-changelog release-metadata test-installation
 
 ### Python and Locked Setup ###
 
@@ -44,13 +44,24 @@ RELEASE_CHANGELOG_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-release-changelog
 RELEASE_RECORDS_COMMAND ?= $(PYTHON) scripts/check_release_records.py
 DIST_BUILD_COMMAND ?= $(PYTHON) scripts/export_package.py --revision "$(SOURCE_REVISION)" --output "$(SOURCE_DIST_DIR)"
 
+### Runtime Inventory ###
+
+RUNTIME_PYTHON ?= $(RUNTIME_ENV_DIR)/$(if $(filter Windows_NT,$(OS)),Scripts/python.exe,bin/python)
+SBOM_PYTHON ?= $(SBOM_ENV_DIR)/$(if $(filter Windows_NT,$(OS)),Scripts/python.exe,bin/python)
+RUNTIME_SETUP_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(abspath $(RUNTIME_ENV_DIR))" $(UV) sync --locked --no-dev --no-default-groups
+SBOM_SETUP_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(abspath $(SBOM_ENV_DIR))" $(UV) sync --locked --only-group sbom --no-default-groups
+SBOM_GENERATE_COMMAND ?= "$(SBOM_PYTHON)" -m cyclonedx_py environment "$(abspath $(RUNTIME_PYTHON))" --output-format JSON --validate --output-file "$(SBOM_OUTPUT)"
+
 ### Project Commands ###
 
+ARTIFACT_DIR ?=
+INSTALLATION_TEST_PATH ?= qa/e2e/test_source_installation.py
+INSTALLATION_TEST_ARGS ?= $(TEST_ARGS) $(if $(strip $(ARTIFACT_DIR)),--artifact-dir "$(ARTIFACT_DIR)",)
 TEST_ARGS ?=
 DEMO_COMMAND ?= $(PYTHON) scripts/demo.py
 RELEASE_METADATA_COMMAND ?= $(PYTHON) scripts/check_release.py
 
-include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk
+include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk .make/evidence.mk
 
 # !SECTION
 
@@ -63,9 +74,8 @@ install: dev ## Install the locked tooling environment
 
 ##@ Quality
 
-.PHONY: typecheck
-typecheck: ## Check Python types using pyproject.toml
-	$(MYPY)
+.PHONY: check-pre-push
+check-pre-push: check ## Run the local pre-push quality gate
 
 .PHONY: guardrails
 guardrails: self-check ## Alias for configured repository policy
@@ -75,17 +85,25 @@ release-metadata: ## Check source versions and archive records (RELEASE_VERSION 
 	@test -n "$(strip $(RELEASE_VERSION))" || (echo "RELEASE_VERSION is required" >&2; exit 2)
 	$(RELEASE_METADATA_COMMAND) --version "$(RELEASE_VERSION)"
 
-.PHONY: check-pre-push
-check-pre-push: check ## Run the local pre-push quality gate
+.PHONY: typecheck
+typecheck: ## Check Python types using pyproject.toml
+	$(MYPY)
 
 ##@ Testing
+
+.PHONY: demo
+demo: ## Build and verify the synthetic fixture warehouse
+	$(DEMO_COMMAND)
 
 .PHONY: test
 test: ## Run the default regression suite
 	$(PYTEST) $(TEST_ARGS)
 
-.PHONY: demo
-demo: ## Build and verify the synthetic fixture warehouse
-	$(DEMO_COMMAND)
+.PHONY: test-installation
+test-installation: ## Install source artifacts into a disposable local consumer
+	$(PYTEST) $(INSTALLATION_TEST_ARGS) "$(INSTALLATION_TEST_PATH)"
+
+.PHONY: test-full
+test-full: test test-installation ## Run default and disposable installation suites
 
 # !SECTION
