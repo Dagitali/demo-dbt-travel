@@ -49,9 +49,10 @@ default.  Its inputs also select a different version file, uv version, project d
 cache path or Make setup target.  `install: 'false'` skips project installation; PR record checks
 and auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
 path.  CI runs `make check demo` and `make test-installation`.  `make check` includes offline lock
-consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  Setup can use the network;
-tests use synthetic fixtures and local Git data without live services.  No CI job requires cloud
-credentials.
+consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  The shared profile now
+includes native file-header and automation-contract checks, covering local action interfaces as well
+as workflow sources.  Setup can use the network; tests use synthetic fixtures and local Git data
+without live services.  No CI job requires cloud credentials.
 
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
 tools.  CI cancels superseded runs; CD preserves in-progress release validation.
@@ -113,10 +114,10 @@ security review or an SBOM attestation.
 ## Runtime Inventory
 
 The SBOM workflow follows Popo's isolated-runtime pattern through configurable Make commands.  `make
-sbom-setup` explicitly prepares `build/runtime` with locked runtime dependencies and `build/sbom-tools`
-with only the separately locked `sbom` tool group.  Existing environments must pass the shared
-interpreter checks.  Runtime, generator, development and active environments must be distinct;
-ordinary source checks do not install inventory tools.
+sbom-setup` explicitly prepares `build/runtime` with locked runtime dependencies and
+`build/sbom-tools` with only the separately locked `sbom` tool group.  Existing environments must
+pass the shared interpreter checks.  Runtime, generator, development and active environments must be
+distinct; ordinary source checks do not install inventory tools.
 
 `make sbom` generates `reports/python-sbom.json` and validates its CycloneDX schema.  Override
 `RUNTIME_ENV_DIR`, `SBOM_ENV_DIR`, `SBOM_OUTPUT` or the root-selected setup/generation commands for
@@ -144,6 +145,10 @@ provides the same disposable check.  It does not publish, use cloud credentials 
 orchestration demos' own migration suites.
 
 ## Local Validation and Recovery
+
+Use the [shared incident response and required-check procedures](docs/engineering.md) to coordinate
+diagnosis and separately authorized hosted changes.  Existing CI job names and triggers are retained
+when extending the local guardrails profile.
 
 Run `make install check demo` and, for a release,
 `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH`.  `actionlint` validates workflow syntax

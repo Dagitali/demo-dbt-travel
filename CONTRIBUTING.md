@@ -48,6 +48,13 @@ comments in dbt SQL.  Preserve executable docstrings; do not add comments to JSO
 `uv.lock`, `LICENSE`, `NOTICE` or the single-value `.python-version` file.  Keep reference link
 definitions sorted by destination and prefer links to canonical guidance.
 
+`make file-headers` checks filename, directory/project identity, notice, purpose and maintenance
+sections with Popo's native templates.  `make automation-contracts` validates workflow YAML, local
+action targets, declared inputs and remote action pins.  Both checks belong to the configured
+guardrails profile and run through existing hooks and CI without adding an installation step.
+Strict data, generated locks, licensing documents and byte-verified frontmatter instructions have
+explicit preservation scopes; adding a file format requires a rule or a documented exception.
+
 Keep shared SQL, fixtures, model names and raw/output contracts comparable across
 the three orchestration demos. Consumers own profiles and orchestration metadata.
 Follow [Architecture](ARCHITECTURE.md), [Design](DESIGN.md) and the
@@ -61,7 +68,7 @@ implicitly update copied files.
 
 `.make/source.mk` contains locally authored configurable source-export and release rules.
 `.make/evidence.mk` separates isolated inventory setup from report generation.  The root selects
-commands and paths; copied Popo fragments stay unchanged.
+commands and paths; copied Popo fragments retain reviewed, checksum-recorded adaptations.
 
 `.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
 and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
@@ -74,6 +81,11 @@ byte checksum.  Recheck provenance and hooks and include the file and manifest t
 reviewed change.  Checks never refresh hashes automatically or stage files.
 
 ## Documentation Synchronization
+
+Use [shared Engineering guidance](docs/engineering.md) for development planning, release
+preparation, CI incident diagnosis and required-check transitions.  Keep this project's commands,
+consumer contracts, branch routes and publication decisions in local policy; link shared procedures
+instead of maintaining duplicate checklists.
 
 Update the README and `Unreleased` changelog for user-visible changes. Keep
 [configuration](docs/CONFIGURATION.md) aligned with project metadata and model

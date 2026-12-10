@@ -28,6 +28,10 @@ compatibility, validation and recovery details.
 
 ### Added
 
+- Enforce maintained-file header structure and local action interfaces with native Popo validators
+  selected through repository configuration and reusable Make entry points.
+- Link canonical Engineering development, release, incident and required-check procedures while
+  retaining project-specific commands and contracts locally.
 - Validate source bundles in disposable dbt consumers, including exact prebuilt-artifact selection
   in CD, opt-in local tests and a manual cross-platform installation workflow.
 - Add configurable isolated runtime inventories with a separately locked CycloneDX tool group,

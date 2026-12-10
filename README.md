@@ -57,6 +57,10 @@ cross-repository authentication is separately configured.
 
 ## Review and License
 
+Reusable development and recovery procedures are linked from the
+[shared Engineering guide](docs/engineering.md).  Header and automation contracts run through the
+same configured Popo profile in local hooks and CI.
+
 Feature PRs target develop.  No merges, tags or publication are implicit.  See the
 [documentation index](docs/README.md), [architecture](ARCHITECTURE.md),
 [workflow map](CI-CD-WORKFLOWS.md) and [support](SUPPORT.md).  See [contributing](CONTRIBUTING.md),
