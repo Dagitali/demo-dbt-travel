@@ -18,6 +18,7 @@ Maintainer Notes
 
 - [Runtime and Environment](#runtime-and-environment)
 - [Contributor Command Overrides](#contributor-command-overrides)
+- [Source Export Configuration](#source-export-configuration)
 - [Repository Policy](#repository-policy)
 - [Warehouse and Partition](#warehouse-and-partition)
 - [Raw and Output Contract](#raw-and-output-contract)
@@ -53,6 +54,9 @@ for a local environment or another source-package consumer.
 | `LOCK_CHECK_COMMAND` | Read-only dependency-lock validation |
 | `CHECK_TARGETS`, `CHECK_RELEASE_TARGETS` | Contributor and release check composition |
 | `SOURCE_REVISION`, `SOURCE_DIST_DIR` | Explicit immutable export commit and output directory |
+| `SOURCE_ROOT`, `SOURCE_REPOSITORY` | Source checkout and repository identity recorded in the pin |
+| `SOURCE_PREFIX`, `SOURCE_ARCHIVE_NAME`, `SOURCE_PIN_NAME` | Package directory and output basenames |
+| `SOURCE_PATHS` | Explicit root-relative paths supplied to the exporter |
 | `DIST_BUILD_COMMAND` | Project-specific source exporter behind `make dist` |
 | `RELEASE_CHANGELOG_COMMAND`, `RELEASE_RECORDS_COMMAND` | Dated-entry and historical-record validation |
 
@@ -61,6 +65,41 @@ SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=/absolute/output` exports reviewed s
 uses the same `dist` target.  Checks never install tools; `dist` never deletes existing output or
 publishes artifacts.  The metadata checker also accepts `--root` for validation of another source
 checkout.
+
+## Source Export Configuration
+
+The root Makefile selects the exporter inputs; `.make/source.mk` dispatches `DIST_BUILD_COMMAND`.
+These defaults retain the existing dbt consumer contract:
+
+| Make Variable | CLI Option | Default |
+| --- | --- | --- |
+| `SOURCE_ROOT` | `--root` | Current checkout (`.` in Make; script checkout for direct CLI use) |
+| `SOURCE_REPOSITORY` | `--repository` | `https://github.com/Dagitali/demo-travel-dbt` |
+| `SOURCE_PREFIX` | `--prefix` | `travel_analytics` |
+| `SOURCE_ARCHIVE_NAME` | `--archive-name` | `travel-analytics.tar.gz` |
+| `SOURCE_PIN_NAME` | `--pin-name` | `dbt-package.json` |
+| `SOURCE_PATHS` | `--paths` | `LICENSE dbt_project.yml models tests` |
+
+For example, a source-package consumer can select another local checkout without editing the
+exporter:
+
+```sh
+make dist SOURCE_ROOT=/path/to/source SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=/path/to/artifacts \
+  SOURCE_REPOSITORY=https://example.invalid/source SOURCE_PREFIX=example_package \
+  SOURCE_ARCHIVE_NAME=example-source.tar.gz SOURCE_PIN_NAME=source-pin.json \
+  SOURCE_PATHS='LICENSE dbt_project.yml models tests'
+```
+
+Direct CLI callers supply individual paths after `--paths`; Make treats `SOURCE_PATHS` as shell
+arguments.  Select literal root-relative paths, without parent traversal or Git pathspec magic.  The
+prefix and output names must each be a single safe path component, and the archive and pin names
+must differ even on case-insensitive filesystems.  Configuration errors fail before creating output.
+The repository value is caller-supplied identity, not verified ownership or a remote fetch target.
+
+Exports still require a full immutable commit, read committed content only and preserve the pin's
+`repository`, `revision` and `sha256` fields.  Existing checkout changes are excluded.  The standard
+installation suite and CD use the default bundle layout; overriding inputs does not establish
+compatibility for a different package.  Validate custom artifacts with their owning consumer.
 
 ## Repository Policy
 
