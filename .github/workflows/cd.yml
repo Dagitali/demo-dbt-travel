@@ -5,10 +5,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Validated tagged-source delivery with opt-in GitHub publication.
+# Validated tagged-source delivery and optional GitHub publication.
 #
 # Responsibilities
-# - Validated tagged-source delivery with opt-in GitHub publication.
+# - Verify immutable tag identity and export the validated source commit.
+# - Keep publication opt-in and isolated from tagged project code.
 #
 # Maintainer Notes
 # - Keep action pins immutable and permissions scoped to individual jobs.
@@ -32,6 +33,9 @@ permissions: {}
 env:
   RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
   DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+  SOURCE_DIST_DIR: dist
+  RELEASE_ARTIFACT_NAME: release-artifacts
+  ARTIFACT_RETENTION_DAYS: '14'
 concurrency:
   group: ${{ github.workflow }}-${{ inputs.release_tag || github.ref }}
   cancel-in-progress: false
@@ -73,15 +77,15 @@ jobs:
       - name: Export the validated commit
         run: |
           set -euo pipefail
-          .venv/bin/python scripts/export_package.py --revision "$(git rev-parse HEAD)" --output dist
-          (cd dist && sha256sum travel-analytics.tar.gz dbt-package.json > SHA256SUMS)
+          make dist SOURCE_REVISION="$(git rev-parse HEAD)"
+          (cd "$SOURCE_DIST_DIR" && sha256sum -- ./*.tar.gz ./*.json > SHA256SUMS)
       - name: Upload validated source artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: release-artifacts
-          path: dist/
+          name: ${{ env.RELEASE_ARTIFACT_NAME }}
+          path: ${{ env.SOURCE_DIST_DIR }}/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
   release:
     name: Publish GitHub release
     needs: build
@@ -98,8 +102,8 @@ jobs:
       - name: Download validated source artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: release-artifacts
-          path: dist
+          name: ${{ env.RELEASE_ARTIFACT_NAME }}
+          path: ${{ env.SOURCE_DIST_DIR }}
       - name: Verify tag and publish without replacing a release
         shell: bash
         env:
@@ -110,6 +114,6 @@ jobs:
           set -euo pipefail
           current_tag="$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')"
           test "$current_tag" = "$EXPECTED_TAG_OBJECT"
-          (cd dist && sha256sum --check SHA256SUMS)
+          (cd "$SOURCE_DIST_DIR" && sha256sum --check SHA256SUMS)
           gh release create "$RELEASE_TAG" --verify-tag --generate-notes --latest=false \
-            dist/travel-analytics.tar.gz dist/dbt-package.json dist/SHA256SUMS
+            "$SOURCE_DIST_DIR"/*.tar.gz "$SOURCE_DIST_DIR"/*.json "$SOURCE_DIST_DIR"/SHA256SUMS

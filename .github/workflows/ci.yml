@@ -5,10 +5,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Continuous integration across supported source-checkout environments.
+# Continuous integration across supported source environments.
 #
 # Responsibilities
-# - Continuous integration across supported source-checkout environments.
+# - Execute the shared setup and local validation interface.
+# - Exercise supported platform settings with bounded read-only jobs.
 #
 # Maintainer Notes
 # - Keep action pins immutable and permissions scoped to individual jobs.

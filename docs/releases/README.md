@@ -4,10 +4,11 @@ demo-travel-dbt/docs/releases
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-README guidance and repository responsibilities.
+Release archive index and maintenance conventions.
 
 Responsibilities
-- README guidance and repository responsibilities.
+- Index versioned records and preserve their evidence boundaries.
+- Keep release operations distinct from documentation preparation.
 
 Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.

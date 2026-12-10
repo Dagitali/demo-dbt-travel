@@ -4,31 +4,59 @@ demo-travel-dbt/.make
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-README guidance and repository responsibilities.
+Make include composition, caller overrides and provenance boundaries.
 
 Responsibilities
-- README guidance and repository responsibilities.
+- Explain reusable rule ownership and explicit setup.
+- Distinguish copied upstream fragments from locally authored rules.
 
 Maintainer Notes
-- Keep behavior and documentation aligned with canonical project sources.
+- Keep project-specific commands in the root Makefile.
 -->
 
 # Make Include Architecture
 
-The root Makefile selects project variables and standalone dbt targets, then
-includes common.mk, python.mk and policy.mk. Each phony target has its own
-adjacent PHONY declaration. Setup is explicit; ordinary checks never sync.
+- [Rule Ownership](#rule-ownership)
+- [Environment Selection](#environment-selection)
+- [Command Overrides](#command-overrides)
+- [Provenance](#provenance)
+
+## Rule Ownership
+
+The root Makefile selects variables, includes shared rules, then defines project commands.
+`common.mk` composes checks and builds, `python.mk` handles explicit environment setup and Python
+tooling, and `policy.mk` exposes Popo checks.  Locally authored `source.mk` provides configurable
+lock checks, source exports and release-record gates.  Each phony target has an adjacent `.PHONY`
+declaration.
 
 ## Environment Selection
 
-The root selects the active environment when present, otherwise the managed
-VENV_DIR interpreter. This selection remains valid when setup creates the
-environment during the same Make invocation. The standalone harness invokes
-the dbt executable beside that interpreter, rather than relying on global PATH.
+`PY` bootstraps Python using uv and the project's version file.  `PYTHON` selects an active
+environment when present, otherwise the managed `VENV_DIR` interpreter.  That selection remains
+valid when setup creates the environment during the same Make invocation.  The fixture harness
+invokes dbt beside its interpreter.  Setup is explicit; ordinary checks never sync environments or
+rewrite sources.
+
+## Command Overrides
+
+Caller-selected commands keep these rules reusable without assuming package names, export filenames
+or test layouts.  The root selects `LOCK_CHECK_COMMAND`, `DIST_BUILD_COMMAND`,
+`RELEASE_CHANGELOG_COMMAND`, `RELEASE_RECORDS_COMMAND`, `CHECK_RELEASE_TARGETS` and the project
+test/demo commands.  See the
+[configuration reference](../docs/CONFIGURATION.md#contributor-command-overrides).
+
+`make dist SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=DIR` exports into an explicit directory.
+`make build` delegates to `dist`.  Neither target deletes unrelated artifacts, installs tools or
+publishes anything.
 
 ## Provenance
 
-upstream.json records the Popo source revision, source/adopted hashes and the
-reviewed Python command overrides inherited from the demo conventions. Keep
-those fragments and provenance aligned when updating them. Standalone project
-commands belong in the root Makefile; package SQL belongs in models and tests.
+`upstream.json` in this directory records the three copied Popo fragments, their immutable source
+revision, source/adopted hashes and reviewed adaptations.  Root `upstream.json` separately records
+adopted editor, Git and GitHub configuration.  The authored `source.mk` is maintained here through
+normal code review; it is not represented as an upstream copy.  Policy explicitly lists the copied
+Make paths, so their provenance checks remain mandatory.
+
+Format and review copied files before recording adopted hashes.  Preserve their upstream source
+hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
+checksum; no check refreshes hashes automatically.

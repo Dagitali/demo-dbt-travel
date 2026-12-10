@@ -24,12 +24,12 @@
       "path": ".editorconfig",
       "upstreamPath": ".editorconfig",
       "upstreamSha256": "d088cb78cf726596cabb7f1c6205ef611c6fcc4e82f890c32282d4ee9195a96d",
-      "sha256": "1289e90a4dd5c8a299a119689a13fe474a73697733710d9f38fab18c3fcd3283",
+      "sha256": "35998fdaa5f7b3eafb3fc2d1e037cc269b6e7bf73e10e706ea864c2478676952",
       "customization": {
-        "reason": "Scope Popo editor defaults to maintained Python, dbt, configuration and Markdown paths.",
+        "reason": "Adopt Popo language-neutral editor defaults with project identity.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
@@ -60,12 +60,12 @@
       "path": ".gitignore",
       "upstreamPath": ".gitignore",
       "upstreamSha256": "fd45726958343b66138cc1069846ad0cd42613abee266f68e5785f4f7ca4a5d4",
-      "sha256": "dacf9b4dd401f381b8c0a2392eb2715cb67cd2466ee8d60f167da253b3ae7cb9",
+      "sha256": "53d70cf3d8a3492da6fd959733edd7192d04d207dd7a21d6c94026bda20f953c",
       "customization": {
-        "reason": "Keep project-specific dbt outputs and adopt relevant Popo OS, editor and coverage exclusions.",
+        "reason": "Adopt Popo general OS, editor and Python exclusions plus source-package outputs.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
@@ -96,48 +96,60 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "3fb6d502abb39190de9f12532d34f9f906e32ea66710ef081a598c59c0baf516",
+      "sha256": "b5d4561c1d7e426f921511223df38f4e5dc5cf128a3aa96a0472b95624af4430",
       "customization": {
         "reason": "Validate the supported Python 3.13 source workflow on Linux and macOS without Python distribution jobs.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
       "path": ".github/workflows/cd.yml",
       "upstreamPath": ".github/workflows/cd.yml",
       "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
-      "sha256": "9ba90e15504ed2b448a0daf9eeac6268b09678c12623cff24d2d182a90c75217",
+      "sha256": "5ded9c216903b7d10b5f8de7855825f5d9e05b754d4fa09fbaee5ada14f993d8",
       "customization": {
-        "reason": "Preserve annotated-tag and opt-in publication gates while delivering immutable dbt source bundles instead of wheels.",
+        "reason": "Preserve tag and publication gates while exporting through configurable Make targets and generic artifact paths.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
       "path": ".github/workflows/security.yml",
       "upstreamPath": ".github/workflows/security.yml",
       "upstreamSha256": "c5b560ee6621d4ed0fd64b3f1f3106e5b6de44777fcb9d627ff0ddfd4813ba46",
-      "sha256": "4abd4fb86762cf4049fa59c66325585f760fd1ede2284ce7c5f12f6ff8962e2c",
+      "sha256": "bdb651edd39d3398cb2ca803229052d9346ba0bbd4b33937bf8c8f2529a76cc9",
       "customization": {
-        "reason": "Audit locked runtime requirements with the locked audit group in an isolated uv environment.",
+        "reason": "Use setup without installing development tools and resolve audit Python from the project version file.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {
       "path": ".github/copilot-instructions.md",
       "upstreamPath": ".github/copilot-instructions.md",
       "upstreamSha256": "3c785746d796e2bcb18852dc31660fcdbd837a8580b663e90114d913bbb6b5da",
-      "sha256": "265ddbbe2e1d187bda64e955cfc29bb917bac332565bd286a9d00968cd0007c1",
+      "sha256": "df1f6b6320f3cfab8c2753899a3367744af4e4f0f89dee648e57f4a52db910fc",
       "customization": {
-        "reason": "Keep the authoritative agent and contributor pointers without importing unrelated shared diagram instructions.",
+        "reason": "Adopt generic policy pointers and portable diagram guidance with project identity.",
         "owner": "Dagitali maintainers",
-        "reviewedOn": "2026-12-09",
-        "reviewBy": "2027-03-09"
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/instructions/mermaid.instructions.md",
+      "upstreamPath": ".github/instructions/mermaid.instructions.md",
+      "upstreamSha256": "a2cd20dbd4600784c3bb5af9a63d31b6f91cf85e0f5e58655b7763b4e804f7df",
+      "sha256": "8535e59f1db73f9ce0a149c97f69447ab347ee47764fbe65d485c1bf45595be8",
+      "customization": {
+        "reason": "Adopt portable, optional diagram guidance with project identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
       }
     },
     {

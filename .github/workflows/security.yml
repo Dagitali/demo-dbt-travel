@@ -5,10 +5,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Explicit advisory auditing of locked runtime dependencies.
+# Manual auditing of locked runtime dependencies.
 #
 # Responsibilities
-# - Explicit advisory auditing of locked runtime dependencies.
+# - Separate runtime requirements from the isolated audit environment.
+# - Retain findings while preserving a failing advisory result.
 #
 # Maintainer Notes
 # - Keep action pins immutable and permissions scoped to individual jobs.
@@ -34,12 +35,14 @@ jobs:
           persist-credentials: false
       - name: Set up project
         uses: ./.github/actions/setup-python-project
+        with:
+          install: 'false'
       - name: Export runtime requirements and install isolated auditor
         shell: bash
         run: |
           set -euo pipefail
           uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/runtime-requirements.txt"
-          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/audit-tools" uv sync --locked --only-group audit --no-default-groups --python 3.13
+          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/audit-tools" uv sync --locked --only-group audit --no-default-groups
       - name: Audit dependencies without automatic fixes
         run: >-
           "$RUNNER_TEMP/audit-tools/bin/python" -m pip_audit --requirement "$RUNNER_TEMP/runtime-requirements.txt"

@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Canonical project metadata, dependencies and tool configuration.
+# Canonical project metadata, dependencies and repository policy.
 #
 # Responsibilities
-# - Canonical project metadata, dependencies and tool configuration.
+# - Declare runtime boundaries and locked development-tool inputs.
+# - Configure validators independently of their reusable implementations.
 #
 # Maintainer Notes
 # - Keep Python, dbt and locked root versions aligned.
@@ -112,6 +113,7 @@ include = [
   ".github/actions/*/action.yml",
   ".github/workflows/*.yml",
   ".github/copilot-instructions.md",
+  ".github/instructions/*.md",
 ]
 require-pinned = true
 
