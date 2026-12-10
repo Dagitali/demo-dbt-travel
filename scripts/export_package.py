@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Deterministic immutable-commit dbt source bundle export.
+# Deterministic dbt source export from immutable Git commits.
 #
 # Responsibilities
-# - Deterministic immutable-commit dbt source bundle export.
+# - Export the selected package paths with stable compression.
+# - Record source identity and a SHA-256 content checksum.
 #
 # Maintainer Notes
 # - Do not fetch, tag or publish; export only committed package paths.
@@ -33,8 +34,12 @@ ROOT = Path(__file__).resolve().parents[1]
 # SECTION: FUNCTIONS
 
 
-def export(revision: str, output: Path) -> None:
-    """Export only the reviewed dbt package paths without changing Git state.
+def export(
+    revision: str,
+    output: Path,
+) -> None:
+    """
+    Export only the reviewed dbt package paths without changing Git state.
 
     Parameters
     ----------

@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Build and verify shared models using synthetic local fixtures.
+# Synthetic fixture loading and standalone model execution.
 #
 # Responsibilities
-# - Build and verify shared models using synthetic local fixtures.
+# - Populate a dedicated raw warehouse and execute local dbt builds.
+# - Verify the fixture output grain without live service requirements.
 #
 # Maintainer Notes
 # - Use a dedicated demo warehouse; fixture loading replaces raw.weather.
@@ -34,8 +35,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # SECTION: FUNCTIONS
 
 
-def load_fixture(path: Path) -> None:
-    """Replace the standalone synthetic raw relation.
+def load_fixture(
+    path: Path,
+) -> None:
+    """
+    Replace the standalone synthetic raw relation.
 
     Parameters
     ----------
@@ -80,8 +84,11 @@ def load_fixture(path: Path) -> None:
         )
 
 
-def build(path: Path) -> None:
-    """Build and test the shared models for the fixture partition.
+def build(
+    path: Path,
+) -> None:
+    """
+    Build and test the shared models for the fixture partition.
 
     Parameters
     ----------

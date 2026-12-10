@@ -3,10 +3,11 @@
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
-# Read-only release identity and documentation validation.
+# Read-only source-release identity and archive validation.
 #
 # Responsibilities
-# - Read-only release identity and documentation validation.
+# - Compare canonical, dbt and locked versions to a selected release.
+# - Require a versioned record and matching archive link.
 #
 # Maintainer Notes
 # - Treat pyproject.toml as canonical and keep validation offline.
@@ -32,7 +33,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # SECTION: FUNCTIONS
 
 
-def check_release(root: Path, version: str) -> None:
+def check_release(
+    root: Path,
+    version: str,
+) -> None:
     """
     Check canonical, dbt and locked versions against a selected release.
 
@@ -75,7 +79,8 @@ def check_release(root: Path, version: str) -> None:
 
 
 def main() -> None:
-    """Validate the selected release and report success.
+    """
+    Validate the selected release and report success.
 
     Raises
     ------
@@ -84,8 +89,9 @@ def main() -> None:
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', required=True)
+    parser.add_argument('--root', type=Path, default=ROOT)
     args = parser.parse_args()
-    check_release(ROOT, args.version)
+    check_release(args.root, args.version)
     print(f'PASS: source versions and release records match {args.version}')
 
 
