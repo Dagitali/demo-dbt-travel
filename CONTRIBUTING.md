@@ -1,37 +1,103 @@
+<!--
+CONTRIBUTING.md
+demo-travel-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+CONTRIBUTING guidance and repository responsibilities.
+
+Responsibilities
+- CONTRIBUTING guidance and repository responsibilities.
+
+Maintainer Notes
+- Keep behavior and documentation aligned with canonical project sources.
+-->
+
 # Contributing
 
-Use feature branches into develop, Python 3.13, single quotes, 88-character
-Python lines, NumPy public docstrings and Title Case Markdown headings.
-Run `make install check demo`. Preserve model/schema names and validate consumer
-migration tests before changing the raw/output contract. Version the package
-independently from the orchestration demos. Keep copied Make provenance intact.
-
+- [Development Workflow](#development-workflow)
+- [Source and Documentation Style](#source-and-documentation-style)
+- [Make and Upstream Configuration](#make-and-upstream-configuration)
+- [Documentation Synchronization](#documentation-synchronization)
 - [Release Policy](#release-policy)
+
+## Development Workflow
+
+Inspect Git status and preserve unrelated work.  Use feature branches and reviewed pull requests
+targeting `develop`; stacked PRs may target an earlier feature branch.  Use Conventional Commits.
+Do not merge, tag, publish packages, change visibility or repository rules without explicit
+authorization.  Do not stage or commit unrelated work or commit implicitly.
+
+Install Python 3.13 and uv, then run `make install check demo`.  `make install` syncs `uv.lock`;
+ordinary checks do not install tools or rewrite sources.  `make help` lists targets and
+`make show-venv` reports environment selection.  `make hooks` separately installs optional
+commit-message, commit and push hooks.
+
+## Source and Documentation Style
+
+Use single-quoted Python strings, 88-character Python lines, strict typing and NumPy-style public
+docstrings.  Docstring lines fit 79 characters including indentation.  Describe parameters, returns
+and propagated exceptions.  Keep tests synthetic and independent of live services.  Retain the
+source-checkout contract.
+
+Use Title Case for Markdown headings at every level, preserving product names
+and code identifiers. Use file headers with the filename, project identity,
+copyright, purpose, responsibilities and maintainer notes. Use HTML comments in
+Markdown, hash comments in Python/TOML/YAML/Make and SQL comments in dbt SQL.
+Preserve executable docstrings; do not add comments to JSON, generated `uv.lock`,
+`LICENSE`, `NOTICE` or the single-value `.python-version` file. Keep reference
+link definitions sorted by destination and prefer links to canonical guidance.
+
+Keep shared SQL, fixtures, model names and raw/output contracts comparable across
+the three orchestration demos. Consumers own profiles and orchestration metadata.
+Follow [Architecture](ARCHITECTURE.md), [Design](DESIGN.md) and the
+[testing guide](docs/TESTING.md) when choosing validation.
+
+## Make and Upstream Configuration
+
+Mirror Popo's root-variable/include/project-target layout.  Shared rules remain in `.make`; put
+`.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
+implicitly update copied files.
+
+`.make/upstream.json` records shared Make provenance; `upstream.json` records
+adopted editor, Git and GitHub configuration. Preserve the pinned source revision,
+source hashes, adopted hashes and reviewed adaptation rationale. Validate with
+`make check-upstream-manifests` before accepting copied updates.
+
+## Documentation Synchronization
+
+Update the README and `Unreleased` changelog for user-visible changes. Keep
+[configuration](docs/CONFIGURATION.md) aligned with project metadata and model
+contracts, [testing](docs/TESTING.md) with Make and pytest, and the
+[workflow map](CI-CD-WORKFLOWS.md) with `.github/`. Record completed release
+validation separately from current roadmap work. Run `make docs-markdown` and
+verify factual claims against their canonical sources.
 
 ## Release Policy
 
-`pyproject.toml` owns the project version. Keep `dbt_project.yml` and the root
-project entry in `uv.lock` aligned. This is a source-checkout project with
-`tool.uv.package = false`; release preparation does not introduce a Python wheel,
-source distribution or package-registry publication.
+`pyproject.toml` owns the project version.  Keep `dbt_project.yml` and the root project entry in
+`uv.lock` aligned.  This is a source-checkout project with `tool.uv.package = false`; release
+preparation does not introduce Python wheels, source distributions or package-registry publication.
 
-Move release changes from `Unreleased` into a dated changelog entry and add a
-versioned record to the [release archive](docs/releases/README.md). Follow Popo's
-release-record structure: scope, compatibility, support, validation, rollback
-and limitations. Use Title Case for all Markdown headings, preserving product
-names and code identifiers. Write released-form records when requested while
-keeping local results distinct from tag, hosted CI and publication evidence.
+Move agreed release changes from `Unreleased` into a dated changelog entry and add a versioned
+record to the [release archive](docs/releases/README.md).  Follow Popo's record structure:
+highlights, scope, compatibility (breaking changes and deprecations), support, validation,
+deployment/rollback and limitations.  Write released-form records when requested and preserve
+historical evidence.
 
-Run `make install`, `make check-release RELEASE_VERSION=v0.0.0` and `make demo`
-for this initial release. For subsequent versions, supply the intended version.
-Verify the project and dbt versions agree, and test consumer migration gates
-before changing their shared SQL or data contracts. The standalone tests export
-committed Git content; they do not prove that uncommitted changes are present in
-a release archive.
+Run `make install`, `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make demo`.  The
+release gate checks aligned metadata, the dated changelog, versioned release record and archive link
+alongside ordinary quality checks.  Validate affected consumers before changing shared contracts.
+Export tests read committed content; record dirty-checkout limitations honestly.
 
-Integrate through a reviewed feature PR targeting `develop`. Tagging and
-publication require separate explicit authorization. After integration, export
-from the full reviewed release commit using the README procedure and update
-consumer archives and pins together. Preserve existing tags and previously
-reviewed bundles for rollback. CI currently validates source; it does not create
-GitHub Releases or publish packages.
+Integrate through reviewed PRs.  Separately authorized annotated tags must match the canonical
+version and be reachable from the default branch.  CD validates and exports that commit, retains
+source artifacts and checksums, and never publishes on a tag push.  Optional GitHub publication
+requires separately authorized manual opt-in, the repository variable and a protected release
+environment.  See the [workflow map](CI-CD-WORKFLOWS.md#optional-publication) for exact gates; no
+hosted settings or publication are established by these files.
+
+After integration, update consumer archives and pins together.  Restore a prior reviewed bundle,
+matching pin and compatible environment for rollback.  Preserve existing tags and warehouse data.
+Version independently from orchestration demos; no fixed deprecation window, stable support period
+or backport promise is made.

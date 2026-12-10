@@ -1,11 +1,26 @@
+<!--
+README.md
+demo-travel-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+README guidance and repository responsibilities.
+
+Responsibilities
+- README guidance and repository responsibilities.
+
+Maintainer Notes
+- Keep behavior and documentation aligned with canonical project sources.
+-->
+
 # Demo Travel dbt
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.
-Version **0.0.0** is the initial release. See the [release notes](docs/releases/v0.0.0.md)
-and [release archive](docs/releases/README.md) for scope and validation.
+Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0** is
+the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
+[release archive](docs/releases/README.md) for scope and validation.
 
-All fixtures are synthetic; metrics describe weather exposure, not actual flight
-delays or corporate travel costs. Python 3.13 and uv are required.
+All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
+travel costs.  Python 3.13 and uv are required.
 
 - [Quick Start](#quick-start)
 - [Consumer Contract](#consumer-contract)
@@ -15,40 +30,38 @@ delays or corporate travel costs. Python 3.13 and uv are required.
 
 ## Quick Start
 
-Run `make install`, `make check`, then `make demo`. The fixture harness creates
-24 raw observations for two UTC dates; dbt produces 24 facts and six airport-day
-rows, with two elevated observations per airport/day. No live API is contacted.
-Set TRAVEL_WAREHOUSE to an absolute path for a different local database.
+Run `make install`, `make check`, then `make demo`.  The fixture harness creates 24 raw observations
+for two UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated observations
+per airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a
+different local database.
 
 ## Consumer Contract
 
-Consumers supply raw.weather with observation_id, station, observed_at,
-observation_date, wind_kmh, visibility_m, source_mode and loaded_at. Models retain
-stg_weather, fct_weather_risk and mart_airport_day in the configured analytics
-schema. Set partition_date for incremental builds. Replacing a partition removes
-facts that disappeared upstream. Null measurements remain explicit.
+Consumers supply raw.weather with observation_id, station, observed_at, observation_date, wind_kmh,
+visibility_m, source_mode and loaded_at.  Models retain stg_weather, fct_weather_risk and
+mart_airport_day in the configured analytics schema.  Set partition_date for incremental builds.
+Replacing a partition removes facts that disappeared upstream.  Null measurements remain explicit.
 
 ## Package Installation
 
-The three orchestration demos consume a Git-commit-pinned, SHA-256-verified
-source archive through a local dbt package installed during explicit setup.
-This keeps private CI independent of cross-repository credentials or adjacent
-clones. Release bundles retain an immutable commit pin and content checksum.
-Regenerate from a reviewed release commit and update consumers together; never
-edit installed package SQL. Models and tests are owned here. Profiles and orchestrator-specific
-source/asset mappings belong to consumers. Git package installation can replace
-the archive when cross-repository authentication is separately configured.
+The three orchestration demos consume a Git-commit-pinned, SHA-256-verified source archive through a
+local dbt package installed during explicit setup.  This keeps private CI independent of
+cross-repository credentials or adjacent clones.  Release bundles retain an immutable commit pin and
+content checksum.  Regenerate from a reviewed release commit and update consumers together; never
+edit installed package SQL.  Models and tests are owned here.  Profiles and orchestrator-specific
+source/asset mappings belong to consumers.  Git package installation can replace the archive when
+cross-repository authentication is separately configured.
 
 ## Review and License
 
-Feature PRs target develop. No merges, tags or publication are implicit.
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changelog](CHANGELOG.md)
-and [MIT license](LICENSE).
+Feature PRs target develop.  No merges, tags or publication are implicit.  See the
+[documentation index](docs/README.md), [architecture](ARCHITECTURE.md),
+[workflow map](CI-CD-WORKFLOWS.md) and [support](SUPPORT.md).  See [contributing](CONTRIBUTING.md),
+[security](SECURITY.md), [changelog](CHANGELOG.md) and [MIT license](LICENSE).
 
 ## Reproducible Consumer Export
 
-Run `.venv/bin/python scripts/export_package.py --revision COMMIT --output DIR`
-with a full reviewed commit hash and an explicit output directory. Copy the
-resulting archive to the consumer dbt directory and its pin JSON into config,
-then run make dbt-deps and the consumer gates. The exporter does not fetch,
-merge, tag or publish anything. CI verifies deterministic bytes and Git identity.
+Run `.venv/bin/python scripts/export_package.py --revision COMMIT --output DIR` with a full reviewed
+commit hash and an explicit output directory.  Copy the resulting archive to the consumer dbt
+directory and its pin JSON into config, then run make dbt-deps and the consumer gates.  The exporter
+does not fetch, merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.
