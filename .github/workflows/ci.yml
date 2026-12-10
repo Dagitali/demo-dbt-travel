@@ -8,12 +8,29 @@
 # Continuous integration across supported source environments.
 #
 # Responsibilities
-# - Execute the shared setup and local validation interface.
-# - Exercise supported platform settings with bounded read-only jobs.
+# - Validate source, workflow policy, documentation and synthetic model tests.
+# - Test source-package installation outside the checkout on supported systems.
+# - Exercise lowest and newest runtime dependencies in isolated environments.
 #
 # Maintainer Notes
-# - Keep action pins immutable and permissions scoped to individual jobs.
+# - Declare the minimum permissions per job and pin remote actions immutably.
+# - Preserve job identifiers and emitted check names; required checks may
+#   depend on them. Hosted rule changes require separate authorization.
+# - Keep ordinary CI credential-free, deployment-free and publication-free.
+# - Reuse the local setup action for installation and environment diagnostics.
+# - Keep platform and Python claims aligned with canonical metadata and tests.
+# - Source bundles read committed content; local dirty-checkout success does
+#   not establish an artifact containing uncommitted changes.
+#
+# References
+# - GitHub Actions Python guide:
+#   https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+# - GitHub Actions security hardening:
+#   https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
+# - GitHub merge queue documentation:
+#   https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-merge-queues
 
+---
 name: Continuous Integration (CI)
 run-name: >-
   ${{

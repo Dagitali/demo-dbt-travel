@@ -8,12 +8,27 @@
 # Validated tagged-source delivery and optional GitHub publication.
 #
 # Responsibilities
-# - Verify immutable tag identity and export the validated source commit.
-# - Keep publication opt-in and isolated from tagged project code.
+# - Validate an existing annotated version tag on the default branch history.
+# - Export once, test that source bundle and attach checksums and a runtime SBOM.
+# - Optionally create a GitHub Release from those validated artifacts.
 #
 # Maintainer Notes
-# - Keep action pins immutable and permissions scoped to individual jobs.
+# - Tag pushes validate only. Publication requires manual opt-in from the
+#   default branch, ENABLE_RELEASE_PUBLISHING=true and the release environment.
+# - Configure required environment reviewers before enabling publication;
+#   workflow declarations do not establish hosted protections.
+# - Publication does not create tags, replace releases or publish to an index.
+# - Historical releases are never marked latest automatically.
+# - Only publication has contents:write; no tagged code runs in that job.
+# - Preserve immutable action pins and recheck the tag object before publishing.
+#
+# References
+# - GitHub release CLI:
+#   https://cli.github.com/manual/gh_release_create
+# - CycloneDX Python tooling:
+#   https://cyclonedx-bom-tool.readthedocs.io/en/latest/usage.html
 
+---
 name: Continuous Delivery (CD)
 run-name: 'CD: validate ${{ inputs.release_tag || github.ref_name }}'
 on:

@@ -14,7 +14,21 @@
 #
 # Maintainer Notes
 # - Callers check out source before invoking this composite action.
+# - Keep remote actions pinned to full commit SHAs.
+# - Boolean-like inputs are strings and must be compared explicitly.
+# - Keep paths, version files and Make commands caller-selectable.
+# - Setup-only callers skip installed-environment diagnostics; no implicit
+#   package-installation or Python-distribution contract is imposed.
+#
+# References
+# - uv setup action:
+#   https://github.com/astral-sh/setup-uv
+# - GitHub composite actions:
+#   https://docs.github.com/en/actions/sharing-automations/creating-actions/creating-a-composite-action
+# - GitHub Actions metadata syntax:
+#   https://docs.github.com/en/actions/sharing-automations/creating-actions/metadata-syntax-for-github-actions
 
+---
 name: Set up Python project
 description: Set up uv and optionally install a locked source-checkout environment
 inputs:

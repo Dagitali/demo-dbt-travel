@@ -14,7 +14,20 @@
 # - Keep Python modernization, linting and formatting in the canonical Ruff
 #   configuration rather than duplicating tool environments here.
 # - Scope test-name checks to the configured Python suite, not dbt SQL tests.
+# - Keep hook revisions compatible with the canonical Python target.
+# - Some hygiene hooks rewrite files; review and stage their intended results.
+# - Prefer targeted exclusions for generated or preserved formats over broad
+#   disables. Repository policy belongs in tool configuration and Make.
+# - A working-tree pass does not prove a consistent staged snapshot: hooks
+#   hide unstaged tracked edits before repository-wide checks.
+#
+# References
+# - Pre-commit documentation:
+#   https://pre-commit.com
+# - Supported hooks:
+#   https://pre-commit.com/hooks.html
 
+---
 default_install_hook_types: [commit-msg, pre-commit, pre-push]
 default_language_version:
   python: python3

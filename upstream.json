@@ -72,9 +72,9 @@
       "path": ".pre-commit-config.yaml",
       "upstreamPath": ".pre-commit-config.yaml",
       "upstreamSha256": "4c5ef0d32d7f62185d0fcd3fa4a55b61220b279af15d4d8a573bb17ef990b994",
-      "sha256": "59d85d01ed2f2044d9fc1ba638c8896b48dc764270d1aabc0a10034e8ab413fa",
+      "sha256": "1e502b763463b18f9f72abd640cc180b57f424abfc786f282e061e316600a830",
       "customization": {
-        "reason": "Adopt shared hygiene, symlink, text and test-name checks with immutable hygiene hooks; scope Python test names to qa and delegate canonical Ruff policy to Make without duplicate tool environments or a live credential requirement.",
+        "reason": "Adopt shared hygiene, symlink, text and test-name checks with immutable hygiene hooks; scope Python test names to qa and delegate canonical Ruff policy to Make without duplicate tool environments or a live credential requirement. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -84,9 +84,9 @@
       "path": ".github/actions/setup-python-project/action.yml",
       "upstreamPath": ".github/actions/setup-python-project/action.yml",
       "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
-      "sha256": "2283f45f164b0609b22d09b1f18f49a8854ac451a5a7a99763bc5fe9ac382263",
+      "sha256": "95e9fb38494c205fe9e82205550502035a54800fa3e62a7c7c1688186c6749d2",
       "customization": {
-        "reason": "Use caller-selectable uv, version files, project roots, optional Make setup and multiline dependency cache inputs; report the installed interpreter and packages through the shared Make interface only when installation is selected.",
+        "reason": "Use caller-selectable uv, version files, project roots, optional Make setup and multiline dependency cache inputs; report the installed interpreter and packages through the shared Make interface only when installation is selected. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -96,9 +96,9 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "bfede0632c5cd0c8855be279a2c23ed86d36226c7e24b1c8223562731ea37fb5",
+      "sha256": "4914e65eda2c31f5d19dad68f60db55cf60c3dc31cab495795469f895552d563",
       "customization": {
-        "reason": "Retain locked Linux/macOS source checks and configurable isolated dependency-boundary jobs; adopt Popo event-context run names and cache both runtime metadata and minimum constraints without changing job identifiers.",
+        "reason": "Retain locked Linux/macOS source checks and configurable isolated dependency-boundary jobs; adopt Popo event-context run names and cache both runtime metadata and minimum constraints without changing job identifiers. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -108,9 +108,9 @@
       "path": ".github/workflows/cd.yml",
       "upstreamPath": ".github/workflows/cd.yml",
       "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
-      "sha256": "ae19e8ed92d5552c11c99e4ff14299ca0608de4a3820fae17f527f7024b961f5",
+      "sha256": "c28f587e7858c7207672ec5b62fd467c6c98c741af1507984e71909e2aa52bd5",
       "customization": {
-        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime.",
+        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
