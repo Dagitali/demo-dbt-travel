@@ -120,9 +120,9 @@
       "path": ".github/workflows/security.yml",
       "upstreamPath": ".github/workflows/security.yml",
       "upstreamSha256": "c5b560ee6621d4ed0fd64b3f1f3106e5b6de44777fcb9d627ff0ddfd4813ba46",
-      "sha256": "bdb651edd39d3398cb2ca803229052d9346ba0bbd4b33937bf8c8f2529a76cc9",
+      "sha256": "b00b40530ea1c6c95b75ba3be2574a815aee244cccd2dff90fd853f457df0a18",
       "customization": {
-        "reason": "Use setup without installing development tools and resolve audit Python from the project version file.",
+        "reason": "Retain manual locked runtime auditing and isolated tools; dispatch configurable Make setup and audit commands and adopt Popo artifact-name, report-path, retention and run-context settings without suppressing failures or applying fixes.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

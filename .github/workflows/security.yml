@@ -13,11 +13,26 @@
 #
 # Maintainer Notes
 # - Keep action pins immutable and permissions scoped to individual jobs.
+# - Keep audit tools separate from the runtime requirements being inspected.
+# - Advisory queries send dependency names and versions to public services;
+#   no cloud credentials are required. Never apply automatic fixes.
+# - Retain machine-readable findings even when the audit fails.
+#
+# References
+# - pip-audit usage and security model:
+#   https://github.com/pypa/pip-audit
+# - GitHub Actions workflow syntax reference:
+#   https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
 
 name: Security checks
+run-name: Security checks from ${{ github.ref_name }}
 on:
   workflow_dispatch:
 permissions: {}
+env:
+  ARTIFACT_RETENTION_DAYS: '14'
+  AUDIT_ARTIFACT_NAME: runtime-dependency-audit
+  AUDIT_FILENAME: reports/audit.json
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -38,20 +53,14 @@ jobs:
         with:
           install: 'false'
       - name: Export runtime requirements and install isolated auditor
-        shell: bash
-        run: |
-          set -euo pipefail
-          uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file "$RUNNER_TEMP/runtime-requirements.txt"
-          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/audit-tools" uv sync --locked --only-group audit --no-default-groups
+        run: make audit-setup
       - name: Audit dependencies without automatic fixes
-        run: >-
-          "$RUNNER_TEMP/audit-tools/bin/python" -m pip_audit --requirement "$RUNNER_TEMP/runtime-requirements.txt"
-          --no-deps --disable-pip --strict --format json --output audit.json
+        run: make audit
       - name: Upload findings even on failure
-        if: ${{ always() && hashFiles('audit.json') != '' }}
+        if: ${{ always() && hashFiles(env.AUDIT_FILENAME) != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: runtime-dependency-audit
-          path: audit.json
+          name: ${{ env.AUDIT_ARTIFACT_NAME }}
+          path: ${{ env.AUDIT_FILENAME }}
           if-no-files-found: error
-          retention-days: 14
+          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
