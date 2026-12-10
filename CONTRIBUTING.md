@@ -85,7 +85,9 @@ Use the [intentional-difference register](DESIGN.md#intentional-differences-from
 comparing Popo updates.  Prefer caller-selected commands or native policy settings for reusable
 behavior; preserve the documented runtime, source-package and consumer boundaries.
 
-`.make/source.mk` contains locally authored configurable source-export and release rules.
+`.make/source.mk` contains locally authored configurable source-export and release rules.  The root
+selects checkout, repository identity, package paths and output names for the source exporter; keep
+default consumer bytes and pin fields compatible when generalizing its interface.
 `.make/evidence.mk` separates isolated inventory setup from report generation.
 `.make/dependencies.mk` separates compatibility setup from checks of an existing environment.  The
 root selects commands and paths; copied Popo fragments retain reviewed, checksum-recorded

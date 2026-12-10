@@ -90,6 +90,12 @@ explicit output directory.  The direct CLI remains available as `scripts/export_
 pin JSON into config, then run `make dbt-deps` and the consumer gates.  The exporter does not fetch,
 merge, tag or publish anything.  CI verifies deterministic bytes and Git identity.
 
+Export tooling also accepts another checkout, repository identity, package prefix, output names and
+an explicit path selection through root Make variables or CLI options.  Defaults preserve the
+existing consumer bundle and pin format.  See the
+[source-export configuration](docs/CONFIGURATION.md#source-export-configuration) before overriding
+them; custom bundles need their own consumer validation.
+
 ## Runtime Inventory
 
 For optional vulnerability auditing, run `make audit-setup`, then `make audit` explicitly.  These

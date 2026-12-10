@@ -73,7 +73,10 @@ weather or cloud requirements.  No fixed release cadence or maintenance window i
 
 Keep generic rules in `.make` and project commands in the root Makefile.  Locally authored
 `.make/source.mk` accepts command overrides; only copied fragments belong in the upstream manifest.
-Shared setup accepts caller settings and version files, PR policy uses configured routing rules, and
-release records use version headings with arbitrary project display names.  Preserve copied hashes
-and record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
+The source exporter accepts caller-selected Git roots, repository identity, package paths and output
+names; its defaults retain existing archive bytes and consumer pin fields.  Custom selections stay
+the caller's consumer contract rather than becoming shared hardcoded project names.  Shared setup
+accepts caller settings and version files, PR policy uses configured routing rules, and release
+records use version headings with arbitrary project display names.  Preserve copied hashes and
+record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
 document consumer effects and keep subsequent work in `Unreleased` until a new release is agreed.

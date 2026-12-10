@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Generalize source exports with caller-selected checkouts, repository identity, package prefixes,
+  paths and artifact names through Make and CLI inputs.  Preserve default archive bytes, committed
+  source selection and existing consumer pin fields.
 - Align CI/CD, setup-action and hook header guidance with Popo, including permissions, publication,
   diagnostics and staged-snapshot boundaries; record intentional differences through reusable
   configuration and source-package contracts.
