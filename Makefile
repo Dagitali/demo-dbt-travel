@@ -52,6 +52,17 @@ RUNTIME_SETUP_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(abspath $(RUNTIME_ENV_DIR))" 
 SBOM_SETUP_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(abspath $(SBOM_ENV_DIR))" $(UV) sync --locked --only-group sbom --no-default-groups
 SBOM_GENERATE_COMMAND ?= "$(SBOM_PYTHON)" -m cyclonedx_py environment "$(abspath $(RUNTIME_PYTHON))" --output-format JSON --validate --output-file "$(SBOM_OUTPUT)"
 
+### Dependency Compatibility ###
+
+DEPENDENCY_PYTHON ?= $(DEPENDENCY_ENV_DIR)/$(if $(filter Windows_NT,$(OS)),Scripts/python.exe,bin/python)
+DEPENDENCY_REQUIREMENTS ?= requirements/lowest.txt
+DEPENDENCY_INPUTS ?= --requirements pyproject.toml --group dev
+DEPENDENCY_INSTALL_COMMAND ?= $(UV) pip install --python "$(DEPENDENCY_PYTHON)" $(DEPENDENCY_INPUTS) --upgrade
+DEPENDENCY_LOWEST_COMMAND ?= $(DEPENDENCY_INSTALL_COMMAND) --constraint "$(DEPENDENCY_REQUIREMENTS)"
+DEPENDENCY_NEWEST_COMMAND ?= $(DEPENDENCY_INSTALL_COMMAND)
+DEPENDENCY_VERIFY_COMMAND ?= $(UV) --no-cache pip check --python "$(DEPENDENCY_PYTHON)"
+DEPENDENCY_REPORT_COMMAND ?= $(UV) --no-cache pip list --python "$(DEPENDENCY_PYTHON)"
+
 ### Project Commands ###
 
 ARTIFACT_DIR ?=
@@ -61,7 +72,7 @@ TEST_ARGS ?=
 DEMO_COMMAND ?= $(PYTHON) scripts/demo.py
 RELEASE_METADATA_COMMAND ?= $(PYTHON) scripts/check_release.py
 
-include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk .make/evidence.mk
+include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk .make/evidence.mk .make/dependencies.mk
 
 # !SECTION
 
