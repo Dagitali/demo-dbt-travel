@@ -60,9 +60,9 @@
       "path": ".gitignore",
       "upstreamPath": ".gitignore",
       "upstreamSha256": "fd45726958343b66138cc1069846ad0cd42613abee266f68e5785f4f7ca4a5d4",
-      "sha256": "53d70cf3d8a3492da6fd959733edd7192d04d207dd7a21d6c94026bda20f953c",
+      "sha256": "482f9b91be56bb17b3b72b005b97856a800aa32984410217690533e778af86d7",
       "customization": {
-        "reason": "Adopt Popo general OS, editor and Python exclusions plus source-package outputs.",
+        "reason": "Retain generic Popo exclusions and project outputs; ignore generated inventory reports under reports/.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -96,9 +96,9 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "b5d4561c1d7e426f921511223df38f4e5dc5cf128a3aa96a0472b95624af4430",
+      "sha256": "d6da0d973a697fc008f3217f5b70911a6b1d3cdf2a12c872e44174ff5523af9c",
       "customization": {
-        "reason": "Validate the supported Python 3.13 source workflow on Linux and macOS without Python distribution jobs.",
+        "reason": "Validate the locked source checkout and disposable dbt package installation on supported Linux and macOS runners.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -108,9 +108,9 @@
       "path": ".github/workflows/cd.yml",
       "upstreamPath": ".github/workflows/cd.yml",
       "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
-      "sha256": "5ded9c216903b7d10b5f8de7855825f5d9e05b754d4fa09fbaee5ada14f993d8",
+      "sha256": "ae19e8ed92d5552c11c99e4ff14299ca0608de4a3820fae17f527f7024b961f5",
       "customization": {
-        "reason": "Preserve tag and publication gates while exporting through configurable Make targets and generic artifact paths.",
+        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -159,6 +159,30 @@
       "sha256": "51d605cefa5b58b89ae1396a8008bc257e632eaae5bbe203ef54a21aed4391d5",
       "customization": {
         "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/deployment-test.yml",
+      "upstreamPath": ".github/workflows/deployment-test.yml",
+      "upstreamSha256": "19aaec4b6842de2a95c8e1d5e83f04fea68165bd307e820110547043f9e4fb4b",
+      "sha256": "64e78585c6aaab0ce4b2ead2c944ce445881cc7c0847aafa519425c6732d17b0",
+      "customization": {
+        "reason": "Adapt disposable installation validation to local dbt source bundles and the supported platform matrix.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": ".github/workflows/sbom.yml",
+      "upstreamPath": ".github/workflows/sbom.yml",
+      "upstreamSha256": "d5847730017ff82853a436f164b769b995d3c5ad712a47c07154eff87d1a9c94",
+      "sha256": "b301fb4cfe21abf9ecf43cd3b13fa98cdce9928790ee8ff9dc413b0764c3d8ed",
+      "customization": {
+        "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

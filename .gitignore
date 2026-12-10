@@ -473,3 +473,6 @@ dbt_packages/
 # Operating-system, editor, coverage and explicit export output.
 *.swp
 audit.json
+
+# Generated evidence reports.
+reports/

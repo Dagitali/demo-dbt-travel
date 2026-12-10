@@ -73,11 +73,22 @@ jobs:
       - name: Set up project
         uses: ./.github/actions/setup-python-project
       - name: Validate release source and demo
-        run: make check-release demo RELEASE_VERSION="$RELEASE_TAG"
+        run: make check demo docs-markdown release-changelog release-metadata RELEASE_VERSION="$RELEASE_TAG"
       - name: Export the validated commit
         run: |
           set -euo pipefail
           make dist SOURCE_REVISION="$(git rev-parse HEAD)"
+      - name: Test the exact source artifacts selected for delivery
+        run: make test-installation ARTIFACT_DIR="$SOURCE_DIST_DIR"
+      - name: Inventory the locked runtime separately from generation tools
+        run: >-
+          make sbom-setup sbom
+          RUNTIME_ENV_DIR="$RUNNER_TEMP/release-runtime"
+          SBOM_ENV_DIR="$RUNNER_TEMP/release-tools"
+          SBOM_OUTPUT="$SOURCE_DIST_DIR/python-sbom.json"
+      - name: Generate artifact checksums
+        run: |
+          set -euo pipefail
           (cd "$SOURCE_DIST_DIR" && sha256sum -- ./*.tar.gz ./*.json > SHA256SUMS)
       - name: Upload validated source artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -49,3 +49,5 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate source and synthetic demo
         run: make check demo
+      - name: Test disposable source installation
+        run: make test-installation
