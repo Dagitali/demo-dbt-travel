@@ -66,6 +66,8 @@ checks = [
   "check-docs",
   "check-python-source",
   "check-required-files",
+  "check-file-headers",
+  "check-automation-contracts",
   "check-python-policy",
   "check-github-actions-pins",
   "check-repository-safety",
@@ -130,3 +132,122 @@ parameter-docs = true
 return-docs = true
 raises-docs = true
 documentation-width = 79
+
+# Reuse Popo's native validators; discovery and preservation remain local policy.
+[tool.popo.automation]
+workflow-globs = [".github/workflows/*.yml"]
+action-globs = [".github/actions/*/action.yml"]
+yaml-globs = [".github/dependabot.yml", ".github/release.yml", ".pre-commit-config.yaml"]
+
+[tool.popo.headers]
+project = "demo-travel-dbt"
+notice = "Copyright © 2026 Dagitali LLC. All rights reserved."
+
+[[tool.popo.headers.rules]]
+patterns = [".make/*.mk"]
+format = "hash"
+prefix = "{filename}\n.make\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["scripts/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/scripts\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["models/*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/models\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["qa/e2e/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/qa/e2e\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["qa/*.py"]
+format = "hash"
+prefix = "{filename}\n{project}/qa\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/actions/setup-python-project/action.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/.github/actions/setup-python-project\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/workflows/*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}/.github/workflows\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["docs/releases/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/docs/releases\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["docs/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/docs\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = [".make/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/.make\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = [".github/*.md"]
+format = "html"
+prefix = "{filename}\n{project}/.github\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["*.md"]
+format = "html"
+prefix = "{filename}\n{project}\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+
+[[tool.popo.headers.rules]]
+patterns = ["Makefile", ".editorconfig", ".gitattributes", ".gitignore", ".pre-commit-config.yaml", "*.toml", "*.yml"]
+format = "hash"
+prefix = "{filename}\n{project}\n\n{notice}\n\n"
+required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
+preamble-prefixes = ["# yaml-language-server:"]
+
+[[tool.popo.headers.rules]]
+patterns = ["models/*.sql"]
+format = "raw"
+prefix = "-- {filename}\n-- {project}/models\n--\n-- {notice}\n--\n-- "
+required-text = ["\n-- Responsibilities\n-- - ", "\n-- Maintainer Notes\n-- - "]
+
+[[tool.popo.headers.rules]]
+patterns = ["tests/*.sql"]
+format = "raw"
+prefix = "-- {filename}\n-- {project}/tests\n--\n-- {notice}\n--\n-- "
+required-text = ["\n-- Responsibilities\n-- - ", "\n-- Maintainer Notes\n-- - "]
+
+[[tool.popo.headers.exceptions]]
+patterns = ["*.json", "uv.lock", ".python-version"]
+reason = "Strict data, generated lock metadata and version selectors retain their consumer-required formats."
+
+[[tool.popo.headers.exceptions]]
+patterns = ["LICENSE", "NOTICE"]
+reason = "License and attribution documents preserve their authoritative plain-text formats."
+
+[[tool.popo.headers.exceptions]]
+patterns = [".github/instructions/*.md"]
+reason = "Copied instructions preserve YAML frontmatter and are verified byte-for-byte through upstream.json."

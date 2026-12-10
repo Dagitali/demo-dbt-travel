@@ -28,6 +28,10 @@ PRE_COMMIT_CHECK_TARGETS ?= self-check
 
 ##@ Quality
 
+.PHONY: automation-contracts
+automation-contracts: ## Validate configured workflow and local action interfaces
+	@$(PROJECT_TOOLS_COMMAND) check-automation-contracts
+
 .PHONY: check-pre-commit
 check-pre-commit: $(PRE_COMMIT_CHECK_TARGETS) ## Run configured local pre-commit checks
 	@test -n "$(strip $(PRE_COMMIT_CHECK_TARGETS))" || (echo "PRE_COMMIT_CHECK_TARGETS must select repository checks" >&2; exit 2)
@@ -35,6 +39,10 @@ check-pre-commit: $(PRE_COMMIT_CHECK_TARGETS) ## Run configured local pre-commit
 .PHONY: check-upstream-manifests
 check-upstream-manifests: ## Validate configured upstream provenance and copied bytes
 	@$(PROJECT_TOOLS_COMMAND) check-upstream-manifests
+
+.PHONY: file-headers
+file-headers: ## Validate configured source comment headers
+	@$(PROJECT_TOOLS_COMMAND) check-file-headers
 
 .PHONY: github-actions-pins
 github-actions-pins: ## Verify remote GitHub Actions use immutable commits

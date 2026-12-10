@@ -30,7 +30,13 @@
       "path": "policy.mk",
       "upstreamPath": ".make/policy.mk",
       "upstreamSha256": "64f7950709592b81763b6fef753309fdf20052894ed87fd3e3ed7544ef158d15",
-      "sha256": "64f7950709592b81763b6fef753309fdf20052894ed87fd3e3ed7544ef158d15"
+      "sha256": "12ce99735e4825506e8af769472b3dc09f73160d9cd527c7794d2b3ddd1d4136",
+      "customization": {
+        "reason": "Expose native file-header and automation-contract checks through the caller-selected PROJECT_TOOLS_COMMAND while preserving read-only behavior.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
     }
   ]
 }
