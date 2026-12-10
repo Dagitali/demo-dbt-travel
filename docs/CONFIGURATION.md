@@ -18,6 +18,7 @@ Maintainer Notes
 
 - [Runtime and Environment](#runtime-and-environment)
 - [Contributor Command Overrides](#contributor-command-overrides)
+- [Repository Policy](#repository-policy)
 - [Warehouse and Partition](#warehouse-and-partition)
 - [Raw and Output Contract](#raw-and-output-contract)
 - [Consumer Pins and Releases](#consumer-pins-and-releases)
@@ -53,6 +54,26 @@ SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=/absolute/output` exports reviewed s
 uses the same `dist` target.  Checks never install tools; `dist` never deletes existing output or
 publishes artifacts.  The metadata checker also accepts `--root` for validation of another source
 checkout.
+
+## Repository Policy
+
+`tool.popo.profiles.guardrails` selects native validators without duplicating their implementation.
+`tool.popo.headers` supplies project/notice values and ordered root-relative rules for hash, HTML
+and SQL comment headers.  Templates use `{filename}`, `{project}` and `{notice}`; directory-specific
+rules precede broad file formats.  Each maintained source must match a rule or an explicit
+preservation exception.  JSON, generated lock metadata, version selectors and licensing formats
+retain their existing byte/consumer contracts.  Frontmatter instructions remain protected by
+upstream checksums.
+
+`tool.popo.automation` discovers workflow files, composite action metadata and auxiliary YAML.  Its
+native checker verifies parsed references, local action targets and caller inputs.  The same profile
+also checks immutable remote pins and copied-file provenance.  These checks inspect configuration
+and never run workflow shell code, install tools, stage files or refresh hashes.
+
+Run `make file-headers automation-contracts` for focused validation.  A pass establishes declared
+structure and interface consistency; verify actual local execution and hosted behavior separately.
+The [shared Engineering guide](engineering.md) links planning and operational procedures; local
+configuration and commands remain authoritative here.
 
 ## Warehouse and Partition
 

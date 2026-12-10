@@ -27,6 +27,7 @@ Maintainer Notes
 - [Configuration](CONFIGURATION.md): runtime settings and raw-data contract.
 - [Testing](TESTING.md): local checks, artifact evidence and limitations.
 - [CI/CD](../CI-CD-WORKFLOWS.md): workflows, permissions and guarded delivery.
+- [Shared Engineering](engineering.md): canonical development, release and recovery procedures.
 - [Contributing](../CONTRIBUTING.md): development and release policy.
 - [Support](../SUPPORT.md), [Security](../SECURITY.md) and
   [Code of Conduct](../CODE_OF_CONDUCT.md): help and participation.

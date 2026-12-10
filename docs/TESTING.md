@@ -26,6 +26,7 @@ Maintainer Notes
 | Change | Validation |
 | --- | --- |
 | Python or contributor configuration | `make lint typecheck test self-check` |
+| Header or automation policy | `make file-headers automation-contracts` and `make test TEST_ARGS="-k policy"` |
 | Documentation | `make docs-markdown release-records` and verify claims against sources |
 | Models or raw/output contract | `make test demo` and affected consumer migration suites |
 | Copied configuration | `make check-upstream-manifests` |
@@ -56,6 +57,11 @@ It never publishes or mutates checkout tags.
 source-installation test explicitly; `make test-full` runs both default and installation suites.
 `qa/conftest.py` supplies `--artifact-dir` and builds a temporary committed export only when no
 artifact directory was supplied.  `make check-release` includes this installation boundary.
+
+`qa/test_policy_contracts.py` exercises the public Popo CLI with isolated consumer configuration.
+It accepts a fictional project identity and preserved strict data, rejects broken header identity,
+purpose and maintenance sections, and validates local action inputs/targets without running their
+shell commands.  Successful validation leaves the fixture bytes unchanged.
 
 ## Artifact Evidence
 
