@@ -26,7 +26,8 @@ Maintainer Notes
 The root Makefile selects variables, includes shared rules, then defines project commands.
 `common.mk` composes checks and builds, `python.mk` handles explicit environment setup and Python
 tooling, and `policy.mk` exposes Popo checks.  Locally authored `source.mk` provides configurable
-lock checks, source exports and release-record gates.  Each phony target has an adjacent `.PHONY`
+lock checks, source exports and release-record gates.  Locally authored `evidence.mk` provides
+explicit isolated inventory setup and report generation.  Each phony target has an adjacent `.PHONY`
 declaration.
 
 ## Environment Selection
@@ -53,9 +54,9 @@ publishes anything.
 
 `upstream.json` in this directory records the three copied Popo fragments, their immutable source
 revision, source/adopted hashes and reviewed adaptations.  Root `upstream.json` separately records
-adopted editor, Git and GitHub configuration.  The authored `source.mk` is maintained here through
-normal code review; it is not represented as an upstream copy.  Policy explicitly lists the copied
-Make paths, so their provenance checks remain mandatory.
+adopted editor, Git and GitHub configuration.  The authored `source.mk` and `evidence.mk` are
+maintained here through normal code review; they are not represented as upstream copies.  Policy
+explicitly lists the copied Make paths, so their provenance checks remain mandatory.
 
 Format and review copied files before recording adopted hashes.  Preserve their upstream source
 hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
