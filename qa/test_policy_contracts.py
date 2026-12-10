@@ -79,6 +79,30 @@ def header_consumer_fixture(tmp_path: Path) -> Path:
 # SECTION: TESTS
 
 
+@pytest.mark.parametrize('pin', ['1.2', '1.1', '1.3'])
+def test_dependency_policy_requires_the_declared_runtime_minimum(
+    tmp_path: Path,
+    pin: str,
+) -> None:
+    """
+    Check canonical minimum constraints without resolving or installing
+    packages.
+    """
+    metadata = tmp_path / 'pyproject.toml'
+    metadata.write_text(
+        '[project]\nname = "example-source"\n'
+        'dependencies = ["example-lib>=1.2,<2"]\n'
+        '[tool.popo.dependencies]\nmetadata = "pyproject.toml"\n'
+        'requirements = "lowest.txt"\nmode = "minimum-constraints"\n'
+    )
+    constraints = tmp_path / 'lowest.txt'
+    constraints.write_text(f'example-lib=={pin}\n')
+    before = constraints.read_bytes()
+    result = _check(tmp_path, 'check-dependency-boundaries')
+    assert (result.returncode == 0) == (pin == '1.2'), result.stdout + result.stderr
+    assert constraints.read_bytes() == before
+
+
 def test_header_policy_accepts_another_project_without_writing_files(
     header_consumer: Path,
 ) -> None:
@@ -120,7 +144,9 @@ def test_automation_contracts_validate_local_calls_without_execution(
     tmp_path: Path,
     problem: str,
 ) -> None:
-    """Reject undeclared inputs and missing actions without running shell code."""
+    """
+    Reject undeclared inputs and missing actions without running shell code.
+    """
     (tmp_path / 'pyproject.toml').write_text(
         '[tool.popo.automation]\nworkflow-globs = [".github/workflows/*.yml"]\n'
         'action-globs = [".github/actions/*/action.yml"]\n'

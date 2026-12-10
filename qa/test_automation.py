@@ -47,11 +47,44 @@ ROUTING = PR['jobs']['guard']['steps'][0]['run']
 
 
 @pytest.mark.parametrize(
+    'problem',
+    ['selection', 'development', 'active'],
+)
+def test_dependency_environment_validation_is_read_only(
+    tmp_path: Path,
+    problem: str,
+) -> None:
+    """Reject invalid boundaries and environment reuse before any installation."""
+    development = tmp_path / 'development'
+    selected = development if problem == 'development' else tmp_path / 'dependencies'
+    active = selected if problem == 'active' else tmp_path / 'active'
+    boundary = 'unsupported' if problem == 'selection' else 'lowest'
+    result = subprocess.run(
+        [
+            'make',
+            'dependency-environment',
+            f'DEPENDENCY_BOUNDARY={boundary}',
+            f'DEPENDENCY_ENV_DIR={selected}',
+            f'VENV_DIR={development}',
+        ],
+        cwd=ROOT,
+        env={**os.environ, 'VIRTUAL_ENV': str(active)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert 'must be lowest or newest' in result.stderr or 'environment' in result.stderr
+    assert not selected.exists()
+
+
+@pytest.mark.parametrize(
     'collision',
     ['development', 'tools', 'active'],
 )
 def test_inventory_setup_rejects_environment_reuse(
-    tmp_path: Path, collision: str
+    tmp_path: Path,
+    collision: str,
 ) -> None:
     """Keep inventory generation separate from runtime and contributor tools."""
     development = tmp_path / 'development'
@@ -188,7 +221,8 @@ def test_setup_rejects_invalid_inputs(
 
 @pytest.mark.parametrize('override', ['', '3.14'])
 def test_setup_resolves_version_file_or_explicit_override(
-    tmp_path: Path, override: str
+    tmp_path: Path,
+    override: str,
 ) -> None:
     """Use the selected project version file unless a caller overrides it."""
     (tmp_path / 'custom-python-version').write_text('3.13\n')
@@ -210,3 +244,6 @@ def test_setup_resolves_version_file_or_explicit_override(
     )
     assert result.returncode == 0, result.stderr
     assert output.read_text() == f'python-version={override or "3.13"}\n'
+
+
+# !SECTION
