@@ -9,6 +9,7 @@
 #
 # Responsibilities
 # - Validate source, workflow policy, documentation and synthetic model tests.
+# - Report Python script branch coverage separately from consumer SQL checks.
 # - Test source-package installation outside the checkout on supported systems.
 # - Exercise lowest and newest runtime dependencies in isolated environments.
 #
@@ -76,6 +77,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate source and synthetic demo
         run: make check demo
+      - name: Report Python branch coverage
+        run: make test-coverage
       - name: Test disposable source installation
         run: make test-installation
 

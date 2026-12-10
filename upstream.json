@@ -96,9 +96,9 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "4914e65eda2c31f5d19dad68f60db55cf60c3dc31cab495795469f895552d563",
+      "sha256": "e7be304040b0a9206cec214953f6ef651b05d11c56cdeb03414e8d08bae3cb55",
       "customization": {
-        "reason": "Retain locked Linux/macOS source checks and configurable isolated dependency-boundary jobs; adopt Popo event-context run names and cache both runtime metadata and minimum constraints without changing job identifiers. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration.",
+        "reason": "Retain locked Linux/macOS source checks, stable job identifiers and isolated dependency-boundary jobs. Adopt Popo branch-coverage reporting through an explicit configurable Make target with source-checkout scope, without a percentage gate or report publication.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
