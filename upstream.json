@@ -96,9 +96,9 @@
       "path": ".github/workflows/ci.yml",
       "upstreamPath": ".github/workflows/ci.yml",
       "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
-      "sha256": "d6da0d973a697fc008f3217f5b70911a6b1d3cdf2a12c872e44174ff5523af9c",
+      "sha256": "059a1462b5f2eb89949533272cf5c38e3b426c2ec942956db09104b18fe9b1f5",
       "customization": {
-        "reason": "Validate the locked source checkout and disposable dbt package installation on supported Linux and macOS runners.",
+        "reason": "Retain locked Linux/macOS source validation and add isolated minimum/newest runtime compatibility jobs through caller-configurable Make commands.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"
@@ -183,6 +183,18 @@
       "sha256": "ffef75c96b56120c8b493c72ad2f2a21214be9b7173f4be482fb0d4d027ea31d",
       "customization": {
         "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project. Use the common workflow-directory header identity.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": "requirements/lowest.txt",
+      "upstreamPath": "requirements/lowest.txt",
+      "upstreamSha256": "38dffc75a28b4ae59fd0b70f81d6d69268d77915424ec41b42a497bdce5b0a9f",
+      "sha256": "7c2c6564af22852244d75670b3be8f1f8b8afc322d3a3162dedc2746df88c491",
+      "customization": {
+        "reason": "Mirror this source project's two direct runtime lower bounds from canonical metadata and use the configured requirements-directory header identity.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-10",
         "reviewBy": "2027-03-10"

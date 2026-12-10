@@ -51,3 +51,31 @@ jobs:
         run: make check demo
       - name: Test disposable source installation
         run: make test-installation
+
+  test-dependency-boundaries:
+    name: Dependency compatibility (${{ matrix.dependency-boundary }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        dependency-boundary: [lowest, newest]
+    env:
+      DEPENDENCY_BOUNDARY: ${{ matrix.dependency-boundary }}
+    steps:
+      - name: Check out source and export history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python without the locked project environment
+        uses: ./.github/actions/setup-python-project
+        with:
+          install: 'false'
+          cache-dependency-path: pyproject.toml
+      - name: Install the selected dependency boundary explicitly
+        run: make dependency-setup
+      - name: Verify compatibility and disposable installation
+        run: make test-dependencies
