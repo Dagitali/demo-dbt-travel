@@ -30,6 +30,8 @@ Maintainer Notes
 | Models or raw/output contract | `make test demo` and affected consumer migration suites |
 | Copied configuration | `make check-upstream-manifests` |
 | Workflow | `make github-actions-pins self-check` and `actionlint` when available |
+| Export or consumer installation | `make test-installation`; supply `ARTIFACT_DIR` for existing artifacts |
+| Inventory tooling | `make sbom-setup sbom` and inspect runtime/tool separation |
 | Release | `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make demo` |
 
 Run `make install` explicitly before checks.  `make check` runs the configured quality gate without
@@ -50,12 +52,23 @@ setup input validation and PR routing scripts without installing tools or contac
 covering valid tags, lightweight tags, invalid versions and commits outside default-branch history.
 It never publishes or mutates checkout tags.
 
+`qa/e2e/` is opt-in and excluded from default discovery.  `make test-installation` selects its
+source-installation test explicitly; `make test-full` runs both default and installation suites.
+`qa/conftest.py` supplies `--artifact-dir` and builds a temporary committed export only when no
+artifact directory was supplied.  `make check-release` includes this installation boundary.
+
 ## Artifact Evidence
 
 Exports read committed Git content.  Running export tests against a dirty checkout does not validate
 uncommitted SQL or configuration in an archive.  After reviewed integration, export the full commit,
 inspect the archive and update consumers with its matching pin; run each consumer's own gates.  No
 Python wheel or source distribution is part of this project's installation contract.
+
+Use `make test-installation ARTIFACT_DIR=DIR` to validate the exact selected bundle.  The test
+rejects missing artifact directories and checks identity and content before installing the package
+into a temporary dbt consumer.  Its warehouse and profile are independent of the checkout.  `make
+check-release` builds committed source on demand; it cannot establish uncommitted model changes in
+an archive.  CD selects the checked-out tag, exports once and tests that same artifact directory.
 
 ## Evidence Limits
 
