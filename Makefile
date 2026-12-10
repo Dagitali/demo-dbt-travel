@@ -63,6 +63,13 @@ DEPENDENCY_NEWEST_COMMAND ?= $(DEPENDENCY_INSTALL_COMMAND)
 DEPENDENCY_VERIFY_COMMAND ?= $(UV) --no-cache pip check --python "$(DEPENDENCY_PYTHON)"
 DEPENDENCY_REPORT_COMMAND ?= $(UV) --no-cache pip list --python "$(DEPENDENCY_PYTHON)"
 
+### Dependency Audit ###
+
+AUDIT_PYTHON ?= $(AUDIT_ENV_DIR)/$(if $(filter Windows_NT,$(OS)),Scripts/python.exe,bin/python)
+AUDIT_EXPORT_COMMAND ?= $(UV) export --locked --no-dev --no-default-groups --no-emit-project --format requirements-txt --output-file "$(AUDIT_REQUIREMENTS)"
+AUDIT_SETUP_COMMAND ?= UV_PROJECT_ENVIRONMENT="$(abspath $(AUDIT_ENV_DIR))" $(UV) sync --locked --only-group audit --no-default-groups
+AUDIT_RUN_COMMAND ?= "$(AUDIT_PYTHON)" -m pip_audit --requirement "$(AUDIT_REQUIREMENTS)" --no-deps --disable-pip --strict --format json --output "$(AUDIT_FILENAME)"
+
 ### Project Commands ###
 
 ARTIFACT_DIR ?=
@@ -72,7 +79,7 @@ TEST_ARGS ?=
 DEMO_COMMAND ?= $(PYTHON) scripts/demo.py
 RELEASE_METADATA_COMMAND ?= $(PYTHON) scripts/check_release.py
 
-include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk .make/evidence.mk .make/dependencies.mk
+include .make/common.mk .make/python.mk .make/policy.mk .make/source.mk .make/evidence.mk .make/dependencies.mk .make/audit.mk
 
 # !SECTION
 
