@@ -85,6 +85,10 @@ merge, tag or publish anything.  CI verifies deterministic bytes and Git identit
 
 ## Runtime Inventory
 
+For optional vulnerability auditing, run `make audit-setup`, then `make audit` explicitly.  These
+commands use isolated tools and public advisory services; see the
+[dependency audit guide](CI-CD-WORKFLOWS.md#dependency-audit) for report paths and overrides.
+
 Run `make sbom-setup` to prepare separate locked runtime and inventory-tool environments, then `make
 sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
 separate from offline source checks.  See the

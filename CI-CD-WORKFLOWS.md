@@ -146,6 +146,22 @@ services, requires no cloud credentials, retains JSON findings even on failure a
 a failing result or apply fixes.  This is separate from offline source checks and is not a source
 security review or an SBOM attestation.
 
+The same explicit local interface is available through `make audit-setup`, followed by `make audit`.
+Setup exports runtime requirements to `build/audit/runtime-requirements.txt` and installs only the
+locked `audit` group in `build/audit-tools`.  It excludes development/default groups and this source
+project from the runtime export.  The tool environment must be distinct from the contributor and
+active environments and pass the shared Python reuse checks.  `make audit` requires the prepared
+requirements and tools; it never installs packages, refreshes the export or applies fixes.  Advisory
+queries need network access even after setup.
+
+The root Makefile selects export, installation and audit commands; `.make/audit.mk` dispatches those
+commands without assuming a package name or installer.  Paths and commands are caller overrides; the
+[configuration reference](docs/CONFIGURATION.md#contributor-command-overrides) lists them.  Findings
+default to `reports/audit.json`.  A failed audit preserves its report and failing exit status.  The
+manual workflow follows Popo's `AUDIT_FILENAME`, `AUDIT_ARTIFACT_NAME` and `ARTIFACT_RETENTION_DAYS`
+settings, uploading findings when present even if the audit failed.  Its default artifact is
+`runtime-dependency-audit`, retained for 14 days; it does not publish a release.
+
 ## Runtime Inventory
 
 The SBOM workflow follows Popo's isolated-runtime pattern through configurable Make commands.  `make

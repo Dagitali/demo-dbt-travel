@@ -29,6 +29,9 @@ compatibility, validation and recovery details.
 
 ### Changed
 
+- Generalize optional dependency-audit preparation and execution through caller-configurable Make
+  rules; align manual workflow artifact settings and audit documentation with Popo while retaining
+  isolated locked tooling, explicit advisory queries and failing findings.
 - Align shared hygiene hooks and CI event-context names with Popo.  Generalize setup caching to
   newline-separated dependency paths/globs and include minimum constraints in compatibility cache
   inputs; document consistent partial staging for copied files and policy configuration.

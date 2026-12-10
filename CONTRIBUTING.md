@@ -82,6 +82,11 @@ implicitly update copied files.
 root selects commands and paths; copied Popo fragments retain reviewed, checksum-recorded
 adaptations.
 
+`.make/audit.mk` exposes explicit dependency-audit preparation and execution.  `make audit-setup`
+exports locked runtime requirements and installs isolated audit tools; `make audit` separately
+queries advisory services and retains failing findings.  Neither belongs to ordinary offline checks.
+Use [the audit guide](CI-CD-WORKFLOWS.md#dependency-audit) for paths, overrides and evidence limits.
+
 `.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
 and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
 reviewed adaptation rationale.  Validate with `make check-upstream-manifests` before accepting
