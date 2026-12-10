@@ -105,6 +105,11 @@ covered by the synthetic warehouse and dbt contract suites.
 
 ## Artifact Evidence
 
+Release metadata fixtures accept equivalent Python project-name spellings, including normalized lock
+names and unrelated dependencies.  They reject missing or duplicate normalized roots and verify that
+validation leaves all metadata and record files unchanged.  These identity checks use the same
+normalization convention as Popo's dependency policy.
+
 Exporter fixtures also exercise a separate committed Git checkout with custom repository identity,
 package prefix, include paths and output names.  They preserve its dirty working tree, reject
 invalid names and selections before writing outputs, and compare default archive bytes with the
