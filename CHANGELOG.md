@@ -33,13 +33,10 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
-- Separate README entry points, capabilities and release status using Popo's navigation pattern;
-  generalize support reporting and roadmap evidence without changing consumer contracts.
-- Align agent ownership and completion guidance, testing layers and native policy explanation with
-  Popo; link shared interface and release templates while retaining source-package-specific gates.
-- Align maintained Markdown navigation, contribution and security guidance, release-archive
-  structure and reference conventions with Popo while preserving dbt-specific contracts and
-  historical evidence.
+- Align maintained Markdown navigation, ownership, community guidance and release structure with
+  Popo; reuse shared Engineering procedures and reference conventions while preserving
+  source-package contracts and historical evidence.  Replace duplicated Make guidance with links to
+  owning guides.
 - Consolidate release-history validation behind a shared project-neutral checker, retaining the dbt
   version adapter and standard-library-only PR gate.
 - Expose Popo workflow linting through `make actionlint` without implicit tool installation.

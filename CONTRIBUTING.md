@@ -46,6 +46,9 @@ release-affecting work.
 
 ### Development Setup
 
+Use the shared [onboarding procedure] for session planning and review.  This section owns the
+checkout-specific setup commands and environment selection.
+
 Install Python 3.13 and uv, then run `make install check demo`.  `make install` syncs `uv.lock`;
 ordinary checks do not install tools or rewrite sources.  `make help` lists targets and `make
 show-venv` reports environment selection.  `make hooks` separately installs optional commit-message,
@@ -56,6 +59,9 @@ and installed packages.  This read-only command complements `show-venv` path dia
 installs tools.  Review diagnostic output before sharing it outside the repository.
 
 ## Protected Branches and PR Routing
+
+Use [shared branch protection] and [required-check transitions] for the review baseline and hosted
+change procedure.  Local branch routes and declared checks remain authoritative here.
 
 Inspect Git status and preserve unrelated work.  Use feature branches and reviewed pull requests
 targeting `develop`; stacked PRs may target an earlier feature branch.  Use Conventional Commits.
@@ -197,6 +203,9 @@ work.  Run `make docs-markdown` and verify factual claims against their canonica
 
 ## Release Policy
 
+The [release playbook] owns shared preparation and closeout procedures.  This policy owns source
+identity, required validation, consumer compatibility and publication gates.
+
 `pyproject.toml` owns the project version.  Keep `dbt_project.yml` and the root project entry in
 `uv.lock` aligned.  This is a source-checkout project with `tool.uv.package = false`; release
 preparation does not introduce Python wheels, source distributions or package-registry publication.
@@ -254,3 +263,7 @@ public issues and pull requests.
 [coverage guide]: docs/TESTING.md#python-coverage-reporting
 [shared Engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
+[onboarding procedure]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[shared branch protection]: https://github.com/Dagitali/engineering/blob/main/governance/branch-protection.md
+[release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[required-check transitions]: https://github.com/Dagitali/engineering/blob/main/runbooks/update-required-checks.md
