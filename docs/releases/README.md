@@ -53,10 +53,11 @@ hosted job success, publication or downstream adoption.
 
 ### Release Operations
 
-The [release policy] owns preparation and delivery safeguards.  The current workflow validates
-annotated source tags and makes GitHub publication an explicit opt-in; the [workflow map] owns the
-exact branch and permission gates.  Preserve existing tags and use follow-up releases for fixes.
-Workflow declarations and Markdown changes do not establish publication or hosted enforcement.
+The [release policy] owns validation and delivery safeguards; the [release playbook] owns shared
+preparation and closeout procedures.  The current workflow validates annotated source tags and makes
+GitHub publication an explicit opt-in; the [workflow map] owns the exact branch and permission
+gates.  Preserve existing tags and use follow-up releases for fixes.  Workflow declarations and
+Markdown changes do not establish publication or hosted enforcement.
 
 ## Maintaining the Archive
 
@@ -77,4 +78,5 @@ earlier tagged tree.  Record tagging and publication only when separately author
 [changelog]: ../../CHANGELOG.md
 [workflow map]: ../../CI-CD-WORKFLOWS.md#tagged-source-delivery
 [release policy]: ../../CONTRIBUTING.md#release-policy
+[release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
 [release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
