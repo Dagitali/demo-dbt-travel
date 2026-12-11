@@ -131,8 +131,7 @@ an archive.  CD selects the checked-out tag, exports once and tests that same ar
 For hook-only failures, compare `git diff --cached` with `git diff`: commit hooks hide unstaged
 tracked edits, while repository scans can still see untracked files.  Check the named manifest entry
 and its copied file in the same snapshot.  A header-classification failure can likewise mean that
-the required configuration rule was left unstaged.  See the
-[contributor staging guidance](../CONTRIBUTING.md#make-and-upstream-configuration).
+the required configuration rule was left unstaged.  See the [contributor staging guidance].
 
 `make dependency-setup DEPENDENCY_BOUNDARY=lowest` and the equivalent `newest` command explicitly
 resolve separate environments.  `make test-dependencies` uses an already-prepared selection and
@@ -144,3 +143,5 @@ Record exact command results, failures and skipped checks.  Local macOS success 
 hosted Linux or macOS jobs, tagged delivery, consumer migration or publication.  Manual advisory
 audits need network access and are separate from offline regression tests.  Do not weaken policies
 to conceal a failure.
+
+[contributor staging guidance]: ../CONTRIBUTING.md#make-and-upstream-configuration
