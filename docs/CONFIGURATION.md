@@ -14,7 +14,7 @@ Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
 -->
 
-# Configuration
+# Configuration Reference
 
 - [Runtime and Environment](#runtime-and-environment)
 - [Contributor Command Overrides](#contributor-command-overrides)

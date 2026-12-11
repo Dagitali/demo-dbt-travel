@@ -20,6 +20,7 @@ Maintainer Notes
 - [Start Here](#start-here)
 - [Validate Documentation](#validate-documentation)
 - [Guides](#guides)
+- [Topic Indexes](#topic-indexes)
 - [Related Repository Documents](#related-repository-documents)
 - [Canonical Sources](#canonical-sources)
 
@@ -76,6 +77,12 @@ Documentation and configured workflows do not establish a tag, publication or co
 - [Workflow map]: triggers, setup, permissions, compatibility checks and guarded source delivery.
 - [engineering guidance]: shared procedures and locally owned policy boundaries.
 - [release archive]: versioned compatibility, validation and recovery records.
+
+## Topic Indexes
+
+- The [release archive] groups version-specific compatibility, validation and recovery records.
+- [engineering guidance] indexes shared planning, agent collaboration, release and incident-response
+  procedures and identifies the local guides that own this repository's policy.
 
 ## Related Repository Documents
 
