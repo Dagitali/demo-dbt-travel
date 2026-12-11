@@ -83,6 +83,13 @@ orchestration demos.  Consumers own profiles and orchestration metadata.  Follow
 
 ## Make and Upstream Configuration
 
+Run `make actionlint` after workflow changes with `actionlint` installed explicitly.  This target
+uses Popo's public CLI; it does not install tools or run hosted workflows.
+
+Release history is validated by the standard-library-only `scripts/check_release_records.py`.  The
+dbt metadata adapter reuses that checker so dated history, headings and archive links share one
+implementation.  The PR gate remains usable without installing the project or importing Popo.
+
 Dependency updates must include a regenerated `uv.lock` and pass `make lock-check`.  The local
 repository hook performs the same offline consistency check.  Review dependency-update PRs for both
 metadata and lock changes; minimum fixtures mirror canonical lower bounds rather than the newest

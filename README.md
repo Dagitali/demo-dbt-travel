@@ -88,7 +88,8 @@ multiple dependency-cache inputs for reuse in nested source checkouts; see the
 
 Reusable development and recovery procedures are linked from the
 [shared Engineering guide][engineering guidance].  Header and automation contracts run through the
-same configured Popo profile in local hooks and CI.
+same configured Popo profile in local hooks and CI.  Run `make actionlint` after workflow changes
+with `actionlint` installed explicitly; see the [contributing guide].
 
 Feature PRs target develop.  No merges, tags or publication are implicit.  See the
 [documentation index], [architecture], [workflow map] and [support][support guide].  See

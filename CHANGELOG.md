@@ -33,7 +33,9 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
-No unreleased changes.
+- Consolidate release-history validation behind a shared project-neutral checker, retaining the dbt
+  version adapter and standard-library-only PR gate.
+- Expose Popo workflow linting through `make actionlint` without implicit tool installation.
 
 ## [0.1.4] - 2026-12-11
 
