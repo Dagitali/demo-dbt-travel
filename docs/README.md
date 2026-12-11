@@ -39,7 +39,8 @@ and release policy; [Support] owns help and maintenance expectations.
 
 | Need | Document |
 | --- | --- |
-| Run the standalone demo | [Project overview] |
+| Choose a starting point | [Getting started] |
+| Run the standalone demo | [Quickstart] |
 | Set up contributor tools | [development workflow] |
 | Configure inputs or override commands | [Configuration reference] |
 | Understand ownership and data flow | [Architecture] and [Design] |
@@ -120,6 +121,8 @@ authoritative.
 [documentation conventions]: ../CONTRIBUTING.md#source-and-documentation-style
 [Design]: ../DESIGN.md
 [Project overview]: ../README.md
+[Getting started]: ../README.md#getting-started
+[Quickstart]: ../README.md#quick-start
 [consumer export procedure]: ../README.md#reproducible-consumer-export
 [Roadmap]: ../ROADMAP.md
 [security policy]: ../SECURITY.md
