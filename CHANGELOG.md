@@ -33,6 +33,8 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
+- Use native Popo Python boundaries for the standalone release-history helper and cover both YAML
+  workflow/action suffixes consistently in automation, safety, headers and provenance policy.
 - Align maintained Markdown navigation, ownership, community guidance and release structure with
   Popo; reuse shared Engineering procedures and reference conventions while preserving
   source-package contracts and historical evidence.  Replace duplicated Make guidance with links to

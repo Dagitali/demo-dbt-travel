@@ -115,6 +115,9 @@ artifact evidence.
 
 ## Configuration
 
+Native guardrails cover both YAML workflow/action suffixes and the reusable release-history helper's
+import boundary.  The [configuration reference] owns the policy details.
+
 `pyproject.toml` owns project identity, dependency ranges and native tool policy; `uv.lock` selects
 the contributor environment.  The [configuration reference] documents runtime inputs, command
 overrides and source-export options.  Runtime minimums are checked with `make dependency-policy`;
