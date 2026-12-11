@@ -192,9 +192,9 @@
       "path": "requirements/lowest.txt",
       "upstreamPath": "requirements/lowest.txt",
       "upstreamSha256": "38dffc75a28b4ae59fd0b70f81d6d69268d77915424ec41b42a497bdce5b0a9f",
-      "sha256": "2c73991be9f9edd819eebc4f8a32a0b14a6314fd801bbb51a7fca14d637dabde",
+      "sha256": "e173c8ecbbe212025465f17015cc793b86bc3ba77c7f84b0b6f1d49659ac51ca",
       "customization": {
-        "reason": "Mirror this source project's two direct runtime lower bounds from canonical metadata and use the configured requirements-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "reason": "Mirror this source project's two direct runtime lower bounds from canonical metadata and use the configured requirements-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source. Align the intended dbt-duckdb==1.11.1 minimum fixture with the canonical >=1.11.1,<2 supported range for v0.1.3.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-11",
         "reviewBy": "2027-03-11"
