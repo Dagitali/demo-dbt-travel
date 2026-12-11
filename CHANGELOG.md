@@ -20,8 +20,10 @@ Versioned changes are summarized here; the [release archive][release notes archi
 compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
-- [\[0.1.3\] - 2026-12-11](#013---2026-12-11)
+- [\[0.1.4\] - 2026-12-11](#014---2026-12-11)
   - [Fixed](#fixed)
+- [\[0.1.3\] - 2026-12-11](#013---2026-12-11)
+  - [Fixed](#fixed-1)
   - [Changed](#changed)
 - [\[0.1.2\] - 2026-12-11](#012---2026-12-11)
 - [\[0.1.1\] - 2026-12-11](#011---2026-12-11)
@@ -32,6 +34,13 @@ compatibility, validation and recovery details.
 ## Unreleased
 
 No unreleased changes.
+
+## [0.1.4] - 2026-12-11
+
+### Fixed
+
+- Validate CD release tags against the configured release branch (`main` by default), independently
+  of the default development branch, and report annotation or ancestry failures explicitly.
 
 ## [0.1.3] - 2026-12-11
 
