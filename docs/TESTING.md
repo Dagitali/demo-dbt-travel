@@ -91,7 +91,8 @@ shell commands.  Successful validation leaves the fixture bytes unchanged.
 The release adapter and generic history checker share one implementation of version normalization,
 dated records and archive consistency.  Regression tests cover both adapter behavior and standalone
 or module entry points.  The PR history checker also runs with site packages disabled, preserving
-its standard-library-only setup boundary.
+its standard-library-only setup boundary.  Native boundary-policy fixtures also reject third-party
+and adapter imports without executing them; YAML policy fixtures exercise both supported suffixes.
 
 ## Python Coverage Reporting
 

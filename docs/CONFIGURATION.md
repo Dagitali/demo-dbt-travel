@@ -126,9 +126,22 @@ retain their existing byte/consumer contracts.  Frontmatter instructions remain 
 upstream checksums.
 
 `tool.popo.automation` discovers workflow files, composite action metadata and auxiliary YAML.  Its
-native checker verifies parsed references, local action targets and caller inputs.  The same profile
-also checks immutable remote pins and copied-file provenance.  These checks inspect configuration
-and never run workflow shell code, install tools, stage files or refresh hashes.
+native checker verifies parsed references, local action targets and caller inputs.  Workflow and
+action discovery, workflow safety and provenance coverage recognize both `.yml` and `.yaml`.  Shared
+`*.y*ml` discovery globs cover either suffix without requiring files of both suffixes to exist.
+These are globs, not regular expressions: `*` can match more than the optional `a`.  Header rules
+use explicit `.yml`/`.yaml` pairs for precise classification and preserve each file's configured
+directory identity.
+
+The same profile checks immutable remote pins and copied-file provenance.  These checks inspect
+configuration without running workflow shell code, installing tools, staging files or refreshing
+hashes.
+
+`tool.popo.python-boundaries` uses Popo's native AST inspection to keep the release-history helper
+within an explicit standard-library import allowlist.  Third-party or dbt adapter dependencies fail
+without executing imports.  Review the allowlist when adding dependencies, including another
+standard library module.  Keep the separate site-packages-disabled CLI test: static import
+inspection does not resolve dynamic imports or establish runtime isolation.
 
 `tool.popo.dependencies` checks that `requirements/lowest.txt` pins the direct runtime lower bounds
 from canonical metadata.  The fixture mirrors the declared spelling, such as `duckdb==2.0.1`.  It is
