@@ -12,7 +12,7 @@
 # - Never mutate checkout tags, contact GitHub or invoke publication.
 
 """
-Test annotated-tag and default-branch ancestry gates from the CD workflow.
+Test annotated-tag and release-branch ancestry gates from the CD workflow.
 """
 
 import os
@@ -41,14 +41,16 @@ TAG_SCRIPT = next(
 
 
 @pytest.mark.parametrize(
-    'case', ['valid', 'lightweight', 'invalid-version', 'unreachable']
+    'case',
+    ['valid', 'lightweight', 'invalid-version', 'unreachable', 'development-only'],
 )
-def test_cd_selects_only_annotated_release_on_default_history(
+def test_cd_selects_only_annotated_release_on_release_history(
     tmp_path: Path, case: str
 ) -> None:
     """
-    Verify tag selection only accepts annotated releases on default history.
+    Verify tag selection only accepts annotated releases on release history.
     """
+    assert WORKFLOW['env']['RELEASE_BRANCH'] == "${{ vars.RELEASE_BRANCH || 'main' }}"
     env = {
         **os.environ,
         'GIT_CONFIG_NOSYSTEM': '1',
@@ -57,7 +59,8 @@ def test_cd_selects_only_annotated_release_on_default_history(
         'GIT_AUTHOR_EMAIL': 'fixture@example.invalid',
         'GIT_COMMITTER_NAME': 'Fixture',
         'GIT_COMMITTER_EMAIL': 'fixture@example.invalid',
-        'DEFAULT_BRANCH': 'main',
+        'DEFAULT_BRANCH': 'develop',
+        'RELEASE_BRANCH': 'main',
         'RELEASE_TAG': 'v00.0.0' if case == 'invalid-version' else 'v0.0.0',
         'GITHUB_OUTPUT': str(tmp_path / 'outputs'),
     }
@@ -71,6 +74,11 @@ def test_cd_selects_only_annotated_release_on_default_history(
     git('commit', '--allow-empty', '-m', 'Fixture root')
     original = git('rev-parse', 'HEAD').strip()
     git('update-ref', 'refs/remotes/origin/main', original)
+    git('update-ref', 'refs/remotes/origin/develop', original)
+    if case == 'development-only':
+        git('checkout', '-b', 'develop')
+        git('commit', '--allow-empty', '-m', 'Development only')
+        git('update-ref', 'refs/remotes/origin/develop', 'HEAD')
     if case == 'unreachable':
         git('checkout', '--orphan', 'unrelated')
         git('commit', '--allow-empty', '-m', 'Unrelated root')
@@ -103,6 +111,10 @@ def test_cd_selects_only_annotated_release_on_default_history(
     else:
         assert result.returncode != 0
         assert not (tmp_path / 'outputs').exists()
+        if case in {'unreachable', 'development-only'}:
+            assert 'release branch main' in result.stderr
+        elif case == 'lightweight':
+            assert 'must be annotated' in result.stderr
 
 
 # !SECTION
