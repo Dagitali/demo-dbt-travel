@@ -33,6 +33,8 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
+- Separate README entry points, capabilities and release status using Popo's navigation pattern;
+  generalize support reporting and roadmap evidence without changing consumer contracts.
 - Align agent ownership and completion guidance, testing layers and native policy explanation with
   Popo; link shared interface and release templates while retaining source-package-specific gates.
 - Align maintained Markdown navigation, contribution and security guidance, release-archive

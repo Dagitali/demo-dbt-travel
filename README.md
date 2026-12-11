@@ -16,14 +16,15 @@ Maintainer Notes
 
 # Demo dbt Travel
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.1.4**
-(2026-12-11) repairs CD release-tag validation when the default branch is used for development.  See
-the [release notes] and [release archive] for scope and validation.
+Standalone DuckDB/dbt airport weather exposure analytics and a reusable source package.
 
 All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
 travel costs.  The source package is a building block for demos of data engineering and data science
 stacks, including how transformation, orchestration and analysis tools work together.
 
+- [Getting Started](#getting-started)
+- [At a Glance](#at-a-glance)
+- [Release Status](#release-status)
 - [Requirements](#requirements)
 - [Quick Start](#quick-start)
 - [Consumer Contract](#consumer-contract)
@@ -36,6 +37,32 @@ stacks, including how transformation, orchestration and analysis tools work toge
 - [Documentation](#documentation)
 - [Reproducible Consumer Export](#reproducible-consumer-export)
 - [Runtime Inventory](#runtime-inventory)
+
+## Getting Started
+
+- Check [Requirements](#requirements) and run the [Quick Start](#quick-start) for the synthetic demo.
+- Review the [Consumer Contract](#consumer-contract) before supplying another data source.
+- Use [Package Installation](#package-installation) and [Reproducible Consumer Export](#reproducible-consumer-export)
+  to integrate the source package with an orchestration or analysis stack.
+- Follow [Development](#development) and the [contributing guide] to change the project itself.
+- Use the [documentation index] for configuration, testing and maintenance guidance.
+
+## At a Glance
+
+- Transform consumer-provided observations into staging, weather-exposure facts and airport-day aggregates.
+- Exercise incremental replay, upstream corrections and deletions with synthetic offline fixtures.
+- Export reviewed commits as deterministic source bundles with matching revision and checksum pins.
+- Reuse Make and Popo interfaces across local checks, hooks and CI, with separate consumer installation tests.
+
+## Release Status
+
+Version **0.1.4** (2026-12-11) repairs CD release-tag validation when the default branch is used for
+development. The [release notes] and [release archive] record version-specific scope and validation.
+
+This project is pre-1.0. Review the [changelog] before updating a consumer pin and the [support guide]
+for maintenance expectations. The [release policy] distinguishes prepared source, validated artifacts,
+annotated tagging and optional GitHub publication; release documentation alone does not establish
+hosted success or publication.
 
 ## Requirements
 
@@ -159,6 +186,7 @@ separate from offline source checks.  See the [workflow guide].
 [Code of Conduct]: CODE_OF_CONDUCT.md
 [contributing guide]: CONTRIBUTING.md
 [staging guidance]: CONTRIBUTING.md#make-and-upstream-configuration
+[release policy]: CONTRIBUTING.md#release-policy
 [design comparison]: DESIGN.md#intentional-differences-from-popo
 [MIT License]: LICENSE
 [NOTICE]: NOTICE
