@@ -83,6 +83,11 @@ orchestration demos.  Consumers own profiles and orchestration metadata.  Follow
 
 ## Make and Upstream Configuration
 
+Dependency updates must include a regenerated `uv.lock` and pass `make lock-check`.  The local
+repository hook performs the same offline consistency check.  Review dependency-update PRs for both
+metadata and lock changes; minimum fixtures mirror canonical lower bounds rather than the newest
+installed version.  Copied fixture updates also require matching provenance.
+
 `pyproject.toml` owns dependency ranges; `requirements/lowest.txt` mirrors each direct runtime lower
 bound for compatibility testing.  Update both together and run `make dependency-policy`.  This
 read-only native Popo check is part of the same guardrails profile used by hooks and CI.  `uv.lock`

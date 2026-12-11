@@ -26,7 +26,7 @@ Maintainer Notes
 
 ## Runtime and Environment
 
-Python `>=3.13,<3.14`, DuckDB `>=2.0.1,<3` and dbt-duckdb `>=1.9,<2` are declared in
+Python `>=3.13,<3.14`, DuckDB `>=2.0.1,<3` and dbt-duckdb `>=1.11.1,<2` are declared in
 `pyproject.toml`.  Install the locked contributor environment with `make install`.  `make show-venv`
 reports interpreter selection; active environments take priority for checks, otherwise Make selects
 `.venv`.  Setup is explicit and does not replace an incompatible environment.  `make hooks`
