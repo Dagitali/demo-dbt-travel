@@ -16,8 +16,9 @@ Maintainer Notes
 
 # Demo dbt Travel
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0** is
-the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
+Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0**
+(2026-12-11) is the initial release, including source delivery, disposable installation tests and
+shared contributor/CI tooling.  See the [release notes](docs/releases/v0.0.0.md) and
 [release archive](docs/releases/README.md) for scope and validation.
 
 All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
