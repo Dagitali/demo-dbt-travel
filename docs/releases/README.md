@@ -19,6 +19,7 @@ Maintainer Notes
 Release records describe scope, compatibility, validation and recovery.  See the [changelog] for
 concise history and the [release policy] for preparation steps.
 
+- [v0.1.4](v0.1.4.md) — 2026-12-11: Release-branch tag validation and explicit CD gate diagnostics.
 - [v0.1.3](v0.1.3.md) — 2026-12-11: Locked setup, minimum-constraint/provenance and release-version repairs.
 - [v0.1.2](v0.1.2.md) — 2026-12-11: Historical SBOM declaration update; records its stale-lock limitation.
 - [v0.1.1](v0.1.1.md) — 2026-12-11: Historical fixture-only update; records the supported-minimum mismatch.
