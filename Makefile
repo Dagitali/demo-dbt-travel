@@ -46,6 +46,7 @@ COVERAGE_COMMAND ?= COVERAGE_FILE="$(if $(or $(filter /%,$(firstword $(COVERAGE_
 
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
 RELEASE_CHANGELOG_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-release-changelog
+ACTIONLINT_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-actionlint
 RELEASE_RECORDS_COMMAND ?= $(PYTHON) scripts/check_release_records.py
 SOURCE_ROOT ?= .
 SOURCE_REPOSITORY ?= https://github.com/Dagitali/demo-dbt-travel
@@ -105,6 +106,10 @@ install: dev ## Install the locked tooling environment
 
 .PHONY: check-pre-push
 check-pre-push: check ## Run the local pre-push quality gate
+
+.PHONY: actionlint
+actionlint: ## Validate workflows with Popo and an explicitly installed actionlint
+	$(ACTIONLINT_COMMAND)
 
 .PHONY: guardrails
 guardrails: self-check ## Alias for configured repository policy
