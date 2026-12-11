@@ -60,6 +60,9 @@ Workflow declarations and Markdown changes do not establish publication or hoste
 
 ## Maintaining the Archive
 
+Use the shared [release notes template] for record structure, adapting artifact and compatibility
+sections to this source package rather than introducing Python-distribution requirements.
+
 Keep entries newest first within each version series.  Use the main sections Highlights, Change
 Scope, Compatibility and Configuration, Support Boundary, Validation, Deployment and Rollback, and
 Known Limitations and Follow-Up, matching Popo's record structure.  Include Breaking Changes and
@@ -74,3 +77,4 @@ earlier tagged tree.  Record tagging and publication only when separately author
 [changelog]: ../../CHANGELOG.md
 [workflow map]: ../../CI-CD-WORKFLOWS.md#tagged-source-delivery
 [release policy]: ../../CONTRIBUTING.md#release-policy
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
