@@ -41,14 +41,17 @@ and release policy; [Support] owns help and maintenance expectations.
 | --- | --- |
 | Choose a starting point | [Getting started] |
 | Run the standalone demo | [Quickstart] |
-| Set up contributor tools | [development workflow] |
+| Set up contributor tools | [Developer onboarding] and [development setup] |
 | Configure inputs or override commands | [Configuration reference] |
 | Understand ownership and data flow | [Architecture] and [Design] |
 | Assess affected sources and validation | [change-impact map] |
 | Select focused tests and interpret results | [Testing] |
 | Export a committed source bundle | [consumer export procedure] |
 | Validate the selected bundle in a consumer | [installation guide] |
-| Plan implementation or diagnose CI failures | [engineering guidance] |
+| Coordinate implementation and review | [Change management] and [engineering guidance] |
+| Substantiate a technical claim | [Evidence inventory template] |
+| Work with an automated agent | [agent instructions], [agent workflow] and [task templates] |
+| Diagnose CI failures | [engineering guidance] |
 | Prepare a release | [release policy] and [release archive] |
 | Inspect changes and future scope | [Changelog] and [Roadmap] |
 | Get help or report a sensitive issue | [Support] and [security policy] |
@@ -116,7 +119,7 @@ authoritative.
 [installation guide]: ../CI-CD-WORKFLOWS.md#disposable-installation
 [Code of Conduct]: ../CODE_OF_CONDUCT.md
 [Contributing]: ../CONTRIBUTING.md
-[development workflow]: ../CONTRIBUTING.md#development-workflow
+[development setup]: ../CONTRIBUTING.md#development-setup
 [release policy]: ../CONTRIBUTING.md#release-policy
 [documentation conventions]: ../CONTRIBUTING.md#source-and-documentation-style
 [Design]: ../DESIGN.md
@@ -130,4 +133,9 @@ authoritative.
 [Configuration reference]: CONFIGURATION.md
 [Testing]: TESTING.md
 [engineering guidance]: engineering.md
+[agent workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[Developer onboarding]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[Change management]: https://github.com/Dagitali/engineering/blob/main/playbooks/change-management.md
+[task templates]: https://github.com/Dagitali/engineering/blob/main/templates/development-task.md
+[Evidence inventory template]: https://github.com/Dagitali/engineering/blob/main/templates/evidence-inventory.md
 [release archive]: releases/README.md

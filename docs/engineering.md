@@ -28,8 +28,11 @@ Use the shared sources directly; keep implementation-specific commands and evide
 
 | Need | Canonical Guidance | Local Inputs |
 | --- | --- | --- |
+| Set up a contributor session | [Developer onboarding] | [Development setup], selected environment and local quality gates |
+| Coordinate implementation and review | [Change management] | [Change-impact map], affected interfaces and validation evidence |
 | Scope and verify implementation | [Agent-assisted workflow] | Source, tests, [agent instructions] and accepted task scope |
 | Review an interface change | [Interface evolution] | Accepted inputs, defaults, compatibility and consumer migration |
+| Substantiate a technical claim | [Evidence inventory template] | Source revision, selected artifact and [Testing] results |
 | Prepare and close out a release | [Release playbook] | [Release policy], source bundle, inventory and versioned records |
 | Diagnose repository or CI failures | [Incident response] | Exact revision, failing command, staged snapshot and diagnostics |
 | Coordinate required-check changes | [Required-check transition] | Observed hosted check names and separately authorized rule changes |
@@ -72,7 +75,9 @@ external systems.
 
 [agent instructions]: ../AGENTS.md
 [Architecture]: ../ARCHITECTURE.md
+[Change-impact map]: ../ARCHITECTURE.md#change-impact-and-sources-of-truth
 [Contributing]: ../CONTRIBUTING.md
+[Development setup]: ../CONTRIBUTING.md#development-setup
 [Release policy]: ../CONTRIBUTING.md#release-policy
 [Design]: ../DESIGN.md
 [security policy]: ../SECURITY.md
@@ -80,8 +85,11 @@ external systems.
 [Configuration]: CONFIGURATION.md
 [Testing]: TESTING.md
 [Agent-assisted workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[Developer onboarding]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
 [Interface evolution]: https://github.com/Dagitali/engineering/blob/main/interfaces/evolution-checklist.md
+[Change management]: https://github.com/Dagitali/engineering/blob/main/playbooks/change-management.md
 [Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
 [Incident response]: https://github.com/Dagitali/engineering/blob/main/runbooks/repository-ci-incident.md
 [Required-check transition]: https://github.com/Dagitali/engineering/blob/main/runbooks/update-required-checks.md
+[Evidence inventory template]: https://github.com/Dagitali/engineering/blob/main/templates/evidence-inventory.md
 [release archive]: releases/README.md
