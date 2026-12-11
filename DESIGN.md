@@ -44,9 +44,8 @@ establish their compatibility independently.
 
 Popo supplies the reference conventions for documentation, file headers, editor settings, Make
 composition, hook entry points, dependency review, CI and guarded release publication.
-[Upstream provenance](upstream.json) identifies copied configuration; `.make/upstream.json`
-independently records shared Make fragments.  Checks do not update these copies or install
-dependencies implicitly.
+[Upstream provenance] identifies copied configuration; `.make/upstream.json` independently records
+shared Make fragments.  Checks do not update these copies or install dependencies implicitly.
 
 ## Intentional Differences From Popo
 
@@ -64,10 +63,10 @@ by the consumer contract rather than importing another project's package or supp
 | Publication | Separate validation from optional guarded publication | Source archives and runtime inventory; no package-index publication |
 | Provenance | Preserve immutable source hashes and reviewed adaptations | Copied files appear in upstream manifests; authored Make modules remain locally maintained |
 
-The [configuration guide](docs/CONFIGURATION.md) owns inputs and overrides; the
-[workflow map](CI-CD-WORKFLOWS.md) owns triggers, permissions and evidence limits.  Popo's adjacent
-checkout is a comparison source, not a runtime dependency.  Tests use synthetic data without live
-weather or cloud requirements.  No fixed release cadence or maintenance window is promised.
+The [configuration guide][configuration reference] owns inputs and overrides; the [workflow map]
+owns triggers, permissions and evidence limits.  Popo's adjacent checkout is a comparison source,
+not a runtime dependency.  Tests use synthetic data without live weather or cloud requirements.  No
+fixed release cadence or maintenance window is promised.
 
 ## Change Review
 
@@ -80,3 +79,7 @@ accepts caller settings and version files, PR policy uses configured routing rul
 records use version headings with arbitrary project display names.  Preserve copied hashes and
 record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
 document consumer effects and keep subsequent work in `Unreleased` until a new release is agreed.
+
+[workflow map]: CI-CD-WORKFLOWS.md
+[configuration reference]: docs/CONFIGURATION.md
+[Upstream provenance]: upstream.json

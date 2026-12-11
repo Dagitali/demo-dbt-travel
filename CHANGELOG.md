@@ -16,7 +16,7 @@ Maintainer Notes
 
 # Changelog
 
-Versioned changes are summarized here; the [release archive](docs/releases/README.md) contains
+Versioned changes are summarized here; the [release archive][release notes archive] contains
 compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
@@ -26,7 +26,8 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
-No unreleased changes.
+- Expand document-local Markdown reference links, reuse Popo reference labels where targets match,
+  and sort footer definitions by exact destination and then label.
 
 ## [0.0.0] - 2026-12-11
 
@@ -68,3 +69,5 @@ No unreleased changes.
   `>=1.9,<2`; the lockfile selects the contributor environment.
 - Aligned project URLs, license/notice metadata, file headers and shared tooling conventions with
   Popo while retaining source-checkout execution and dbt archives as the delivery contract.
+
+[release notes archive]: docs/releases/README.md

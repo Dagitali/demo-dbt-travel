@@ -34,7 +34,10 @@ before any future public visibility change.
 
 ## Dependency Checks
 
-The manual [security workflow](.github/workflows/security.yml) audits locked runtime requirements
-against advisory services and retains findings without suppressing failure.  It is separate from
-offline tests and does not establish source security, deployed-service security or remediation.  See
-the [workflow map](CI-CD-WORKFLOWS.md#dependency-audit) for network and tool boundaries.
+The manual [security workflow] audits locked runtime requirements against advisory services and
+retains findings without suppressing failure.  It is separate from offline tests and does not
+establish source security, deployed-service security or remediation.  See the [workflow map] for
+network and tool boundaries.
+
+[security workflow]: .github/workflows/security.yml
+[workflow map]: CI-CD-WORKFLOWS.md#dependency-audit

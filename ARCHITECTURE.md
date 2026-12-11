@@ -22,8 +22,9 @@ Maintainer Notes
 - [Sources of Truth](#sources-of-truth)
 
 This repository owns the shared `travel_analytics` dbt package and an offline DuckDB fixture
-harness.  Consumers own orchestration, credentials and warehouse profiles.  [Design](DESIGN.md)
-explains the choices; [configuration](docs/CONFIGURATION.md) describes the execution inputs.
+harness.  Consumers own orchestration, credentials and warehouse profiles.
+[Design][design guidance] explains the choices; [configuration][configuration reference] describes
+the execution inputs.
 
 ## System Context
 
@@ -70,5 +71,9 @@ provenance proof.
 
 `pyproject.toml` owns runtime requirements, the project version and tool policy.  `uv.lock` owns the
 resolved contributor environment.  `dbt_project.yml` identifies the dbt package; its version must
-match the canonical project version.  [CI/CD](CI-CD-WORKFLOWS.md) documents workflow behavior and
-evidence limits.
+match the canonical project version.  [CI/CD][workflow map] documents workflow behavior and evidence
+limits.
+
+[workflow map]: CI-CD-WORKFLOWS.md
+[design guidance]: DESIGN.md
+[configuration reference]: docs/CONFIGURATION.md

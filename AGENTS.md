@@ -29,12 +29,12 @@ canonical.  Keep the source layout, offline fixtures and source-checkout executi
 Consumers own orchestration, credentials and warehouse profiles.  Preserve shared model names and
 data contracts across the three demos; validate their migration suites before changing contracts.
 
-Use the [architecture](ARCHITECTURE.md) and [design](DESIGN.md) to orient changes.  Do not import
-Popo's Python-distribution contract into this dbt source package.
+Use the [architecture] and [design] to orient changes.  Do not import Popo's Python-distribution
+contract into this dbt source package.
 
 ## Development Policy
 
-Follow [Contributing](CONTRIBUTING.md) for Python style and NumPy public docstrings.  Keep tests
+Follow [Contributing][contributing guide] for Python style and NumPy public docstrings.  Keep tests
 free of live service requirements and use disposable fixture warehouses.  Do not weaken policies to
 conceal failures.  Keep shared SQL and fixtures comparable across consumers; explain intentional
 differences.
@@ -63,14 +63,18 @@ and permissions bounded.  Do not dispatch hosted workflows or enable publication
 
 ## Validation and Completion
 
-Run relevant checks and report exact results and limitations.  Use the
-[testing guide](docs/TESTING.md) for focused checks and run `make check` before completion when
-practical.  Documentation changes require `make docs-markdown`; copied updates require
-`make check-upstream-manifests`.  Workflow changes also require immutable-pin validation and
-`actionlint` when available.
+Run relevant checks and report exact results and limitations.  Use the [testing guide] for focused
+checks and run `make check` before completion when practical.  Documentation changes require
+`make docs-markdown`; copied updates require `make check-upstream-manifests`.  Workflow changes also
+require immutable-pin validation and `actionlint` when available.
 
 For release preparation, run `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH` and `make
 demo`.  Source exports read committed content; dirty-checkout checks do not establish an artifact
 containing uncommitted changes.  Report hosted checks, consumer migrations and publication
 separately from local results.  Explain files changed, preserved boundaries, failures and skipped
 checks in the final response.
+
+[architecture]: ARCHITECTURE.md
+[contributing guide]: CONTRIBUTING.md
+[design]: DESIGN.md
+[testing guide]: docs/TESTING.md

@@ -35,27 +35,27 @@ or configured repository protections.
 
 | Workflow | Trigger | Work | Permissions |
 | --- | --- | --- | --- |
-| [PR Gates](.github/workflows/pr.yml) | PR and merge group | Optional target-branch rules and release-history validation | Routing: none; records: contents read |
-| [CI](.github/workflows/ci.yml) | PR, main/develop push, merge group, manual | Locked setup, quality gate and synthetic demo on Linux and macOS with Python 3.13 | Contents read |
-| [CD](.github/workflows/cd.yml) | Version tag push or manual existing tag | Validate annotated tag and source, export bundle, upload artifacts; optionally publish | Build: contents read; publication: contents write |
-| [SBOM](.github/workflows/sbom.yml) | Main-branch dependency/tooling changes or manual | Inventory the locked runtime in an isolated environment | Contents read |
-| [Installation](.github/workflows/deployment-test.yml) | Manual | Install and build an exported local package on Linux and macOS | Contents read |
-| [Security](.github/workflows/security.yml) | Manual | Audit locked runtime requirements and retain findings | Contents read |
+| [PR Gates] | PR and merge group | Optional target-branch rules and release-history validation | Routing: none; records: contents read |
+| [CI] | PR, main/develop push, merge group, manual | Locked setup, quality gate and synthetic demo on Linux and macOS with Python 3.13 | Contents read |
+| [CD] | Version tag push or manual existing tag | Validate annotated tag and source, export bundle, upload artifacts; optionally publish | Build: contents read; publication: contents write |
+| [SBOM] | Main-branch dependency/tooling changes or manual | Inventory the locked runtime in an isolated environment | Contents read |
+| [Installation] | Manual | Install and build an exported local package on Linux and macOS | Contents read |
+| [Security] | Manual | Audit locked runtime requirements and retain findings | Contents read |
 
 ## Shared Setup and Quality Gates
 
-The [setup action](.github/actions/setup-python-project/action.yml) installs the pinned uv version,
-resolves Python from `.python-version` unless the caller overrides it, and runs `make install` by
-default.  Its inputs also select a different version file, uv version, project directory, dependency
-cache paths or Make setup target.  `cache-dependency-path` accepts newline-separated paths or globs;
-every entry is relative to `working-directory`.  Blank lines are ignored and an empty list is
-rejected before tool setup.  `install: 'false'` skips project installation; PR record checks and
-auditing use this mode.  No shared action assumes a fixed Python version or a `.venv/bin/python`
-path.  CI runs `make check demo` and `make test-installation`.  `make check` includes offline lock
-consistency, Ruff lint and formatting, mypy, Popo guardrails and pytest.  The shared profile now
-includes native file-header and automation-contract checks, covering local action interfaces as well
-as workflow sources.  Setup can use the network; tests use synthetic fixtures and local Git data
-without live services.  No CI job requires cloud credentials.
+The [setup action][Python setup action] installs the pinned uv version, resolves Python from
+`.python-version` unless the caller overrides it, and runs `make install` by default.  Its inputs
+also select a different version file, uv version, project directory, dependency cache paths or Make
+setup target.  `cache-dependency-path` accepts newline-separated paths or globs; every entry is
+relative to `working-directory`.  Blank lines are ignored and an empty list is rejected before tool
+setup.  `install: 'false'` skips project installation; PR record checks and auditing use this mode.
+No shared action assumes a fixed Python version or a `.venv/bin/python` path.  CI runs
+`make check demo` and `make test-installation`.  `make check` includes offline lock consistency,
+Ruff lint and formatting, mypy, Popo guardrails and pytest.  The shared profile now includes native
+file-header and automation-contract checks, covering local action interfaces as well as workflow
+sources.  Setup can use the network; tests use synthetic fixtures and local Git data without live
+services.  No CI job requires cloud credentials.
 
 After installation, shared setup runs `make report-environment` to report the selected Python
 version and installed packages, complementing uv/version and path diagnostics.  `install: 'false'`
@@ -66,14 +66,14 @@ caller-selected reporting command.  Reporting never installs tools or changes th
 Remote actions use full commit pins and jobs have bounded timeouts.  Ordinary checks never install
 tools.  CI run names identify PR source/target branches, merge queues, pushes or manual dispatches
 using Popo's shared event context.  Job identifiers remain stable.  CI cancels superseded runs; CD
-preserves in-progress release validation.  [Dependabot](.github/dependabot.yml) routes routine
+preserves in-progress release validation.  [Dependabot] routes routine
 dependency updates to `develop`; security updates follow GitHub's default-branch behavior.  These
 declarations neither configure branch protection nor create labels.
 
 Each locked platform job also runs `make test-coverage` separately from the ordinary quality gate.
 It reports Python script statement/branch coverage and generates JSON in the runner workspace,
 without a percentage threshold or artifact upload.  Collection includes child interpreters but does
-not measure dbt SQL coverage.  See the [coverage guide](docs/TESTING.md#python-coverage-reporting)
+not measure dbt SQL coverage.  See the [coverage guide]
 for configurable outputs and evidence limits.
 
 ## Dependency Compatibility
@@ -105,7 +105,7 @@ dependencies resolve compatibly within their declarations; this does not establi
 minimum or every allowed combination.  Newest is the resolver's selection when setup runs, not a
 permanent version promise.  Locked Linux/macOS validation remains separate.  The added jobs do not
 configure hosted required-check rules; verify emitted names and enforcement through the
-[shared required-check procedure](docs/engineering.md).
+[shared required-check procedure].
 
 ## Pull Request Policy
 
@@ -147,7 +147,7 @@ reviewers and branch restrictions.  Those hosted settings are not created by wor
 The publication job downloads validated artifacts, checks their checksums and rechecks the remote
 tag object before creating a release.  It runs no tagged project code, does not replace an existing
 release and does not mark it latest.  GitHub generates notes using
-[release-note categories](.github/release.yml); reconcile those notes with the reviewed version
+[release-note categories]; reconcile those notes with the reviewed version
 record.  No publication or hosted configuration change is authorized by documenting this mechanism.
 
 ## Dependency Audit
@@ -168,11 +168,11 @@ queries need network access even after setup.
 
 The root Makefile selects export, installation and audit commands; `.make/audit.mk` dispatches those
 commands without assuming a package name or installer.  Paths and commands are caller overrides; the
-[configuration reference](docs/CONFIGURATION.md#contributor-command-overrides) lists them.  Findings
-default to `reports/audit.json`.  A failed audit preserves its report and failing exit status.  The
-manual workflow follows Popo's `AUDIT_FILENAME`, `AUDIT_ARTIFACT_NAME` and `ARTIFACT_RETENTION_DAYS`
-settings, uploading findings when present even if the audit failed.  Its default artifact is
-`runtime-dependency-audit`, retained for 14 days; it does not publish a release.
+[configuration reference] lists them.  Findings default to `reports/audit.json`.  A failed audit
+preserves its report and failing exit status.  The manual workflow follows Popo's `AUDIT_FILENAME`,
+`AUDIT_ARTIFACT_NAME` and `ARTIFACT_RETENTION_DAYS` settings, uploading findings when present even
+if the audit failed.  Its default artifact is `runtime-dependency-audit`, retained for 14 days; it
+does not publish a release.
 
 ## Runtime Inventory
 
@@ -209,12 +209,27 @@ orchestration demos' own migration suites.
 
 ## Local Validation and Recovery
 
-Use the [shared incident response and required-check procedures](docs/engineering.md) to coordinate
-diagnosis and separately authorized hosted changes.  Existing CI job names and triggers are retained
-when extending the local guardrails profile.
+Use the [shared incident response and required-check procedures][shared required-check procedure] to
+coordinate diagnosis and separately authorized hosted changes.  Existing CI job names and triggers
+are retained when extending the local guardrails profile.
 
 Run `make install check demo` and, for a release,
 `make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH`.  `actionlint` validates workflow syntax
-when installed separately.  The [testing guide](docs/TESTING.md) describes artifact evidence.
+when installed separately.  The [testing guide] describes artifact evidence.
 Preserve tags; restore a prior reviewed consumer bundle and matching pin for rollback.  See the
-[release policy](CONTRIBUTING.md#release-policy).
+[release policy].
+
+[Python setup action]: .github/actions/setup-python-project/action.yml
+[Dependabot]: .github/dependabot.yml
+[release-note categories]: .github/release.yml
+[CD]: .github/workflows/cd.yml
+[CI]: .github/workflows/ci.yml
+[Installation]: .github/workflows/deployment-test.yml
+[PR gates]: .github/workflows/pr.yml
+[SBOM]: .github/workflows/sbom.yml
+[Security]: .github/workflows/security.yml
+[release policy]: CONTRIBUTING.md#release-policy
+[configuration reference]: docs/CONFIGURATION.md#contributor-command-overrides
+[testing guide]: docs/TESTING.md
+[coverage guide]: docs/TESTING.md#python-coverage-reporting
+[shared required-check procedure]: docs/engineering.md
