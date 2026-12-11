@@ -1,6 +1,6 @@
 <!--
 copilot-instructions.md
-demo-travel-dbt/.github
+demo-dbt-travel/.github
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

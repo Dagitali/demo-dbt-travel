@@ -1,6 +1,6 @@
 <!--
 README.md
-demo-travel-dbt/.make
+demo-dbt-travel/.make
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

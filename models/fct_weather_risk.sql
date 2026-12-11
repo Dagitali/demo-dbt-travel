@@ -1,5 +1,5 @@
 -- fct_weather_risk.sql
--- demo-travel-dbt/models
+-- demo-dbt-travel/models
 --
 -- Copyright © 2026 Dagitali LLC. All rights reserved.
 --

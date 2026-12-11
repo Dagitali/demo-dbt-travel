@@ -454,7 +454,7 @@ wheels = [
 ]
 
 [[package]]
-name = "demo-travel-dbt"
+name = "demo-dbt-travel"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

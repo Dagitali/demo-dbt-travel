@@ -1,6 +1,6 @@
 <!--
 CONFIGURATION.md
-demo-travel-dbt/docs
+demo-dbt-travel/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
@@ -86,7 +86,7 @@ These defaults retain the existing dbt consumer contract:
 | Make Variable | CLI Option | Default |
 | --- | --- | --- |
 | `SOURCE_ROOT` | `--root` | Current checkout (`.` in Make; script checkout for direct CLI use) |
-| `SOURCE_REPOSITORY` | `--repository` | `https://github.com/Dagitali/demo-travel-dbt` |
+| `SOURCE_REPOSITORY` | `--repository` | `https://github.com/Dagitali/demo-dbt-travel` |
 | `SOURCE_PREFIX` | `--prefix` | `travel_analytics` |
 | `SOURCE_ARCHIVE_NAME` | `--archive-name` | `travel-analytics.tar.gz` |
 | `SOURCE_PIN_NAME` | `--pin-name` | `dbt-package.json` |

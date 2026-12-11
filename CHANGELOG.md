@@ -1,6 +1,6 @@
 <!--
 CHANGELOG.md
-demo-travel-dbt
+demo-dbt-travel
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
@@ -28,6 +28,10 @@ compatibility, validation and recovery details.
 ## Unreleased
 
 ### Changed
+
+- Rename the repository and checkout project from `demo-travel-dbt` to `demo-dbt-travel` to follow
+  `demo-<technology>-<domain>`.  Preserve the `travel_analytics` dbt package, model contracts, archive
+  filenames and release version.
 
 - Generalize release metadata identity matching with standard Python project-name normalization,
   following Popo's dependency policy.  Accept equivalent case/separator spellings while rejecting

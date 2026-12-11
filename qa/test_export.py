@@ -1,5 +1,5 @@
 # test_export.py
-# demo-travel-dbt/qa
+# demo-dbt-travel/qa
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
@@ -76,7 +76,7 @@ def test_export_is_deterministic_and_pinned(
     assert content == gzip.compress(original, compresslevel=6, mtime=0)
     pin = json.loads((outputs[0] / 'dbt-package.json').read_text())
     assert pin['revision'] == revision
-    assert pin['repository'] == 'https://github.com/Dagitali/demo-travel-dbt'
+    assert pin['repository'] == 'https://github.com/Dagitali/demo-dbt-travel'
     assert pin['sha256'] == hashlib.sha256(content).hexdigest()
     with tarfile.open(fileobj=io.BytesIO(gzip.decompress(content))) as archive:
         assert archive.pax_headers is not None

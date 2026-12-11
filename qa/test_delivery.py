@@ -1,5 +1,5 @@
 # test_delivery.py
-# demo-travel-dbt/qa
+# demo-dbt-travel/qa
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #

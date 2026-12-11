@@ -1,6 +1,6 @@
 <!--
 CI-CD-WORKFLOWS.md
-demo-travel-dbt
+demo-dbt-travel
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

@@ -1,5 +1,5 @@
 # check_release.py
-# demo-travel-dbt/scripts
+# demo-dbt-travel/scripts
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #

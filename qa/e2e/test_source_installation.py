@@ -1,5 +1,5 @@
 # test_source_installation.py
-# demo-travel-dbt/qa/e2e
+# demo-dbt-travel/qa/e2e
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #

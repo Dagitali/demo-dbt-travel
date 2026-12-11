@@ -1,5 +1,5 @@
 # test_policy_contracts.py
-# demo-travel-dbt/qa
+# demo-dbt-travel/qa
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
@@ -27,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NOTICE = 'Copyright Example Contributors'
 HEADER_POLICY = (ROOT / 'pyproject.toml').read_text()
 HEADER_POLICY = HEADER_POLICY.replace(
-    'project = "demo-travel-dbt"', 'project = "Example Source"'
+    'project = "demo-dbt-travel"', 'project = "Example Source"'
 )
 HEADER_POLICY = HEADER_POLICY.replace(
-    'name = "demo-travel-dbt"', 'name = "example-source"'
+    'name = "demo-dbt-travel"', 'name = "example-source"'
 )
-HEADER_POLICY = HEADER_POLICY.replace('# demo-travel-dbt\n', '# Example Source\n', 1)
+HEADER_POLICY = HEADER_POLICY.replace('# demo-dbt-travel\n', '# Example Source\n', 1)
 HEADER_POLICY = HEADER_POLICY.replace(
     'Copyright © 2026 Dagitali LLC. All rights reserved.', NOTICE
 )

@@ -1,6 +1,6 @@
 <!--
 README.md
-demo-travel-dbt/docs/releases
+demo-dbt-travel/docs/releases
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

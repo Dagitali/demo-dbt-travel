@@ -1,6 +1,6 @@
 <!--
 README.md
-demo-travel-dbt
+demo-dbt-travel
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
@@ -14,7 +14,7 @@ Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
 -->
 
-# Demo Travel dbt
+# Demo dbt Travel
 
 Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0** is
 the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
@@ -31,6 +31,9 @@ travel costs.  Python 3.13, DuckDB `>=2.0.1,<3` and uv are required.
 - [Runtime Inventory](#runtime-inventory)
 
 ## Quick Start
+
+The repository and checkout project use `demo-dbt-travel`; the reusable dbt package remains
+`travel_analytics`.  Existing reviewed archives and commit pins retain their immutable identities.
 
 Run `make install`, `make check`, then `make demo`.  Run `make test-installation` to verify an
 exported package in a disposable consumer.  The fixture harness creates 24 raw observations for two
