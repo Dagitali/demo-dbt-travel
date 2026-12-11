@@ -26,6 +26,8 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
+- Align documentation navigation, support guidance and roadmap readiness with Popo's structure;
+  clarify shared/local ownership and link canonical procedures instead of duplicating checklists.
 - Expand document-local Markdown reference links, reuse Popo reference labels where targets match,
   and sort footer definitions by exact destination and then label.
 

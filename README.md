@@ -67,6 +67,9 @@ cross-repository authentication is separately configured.
 
 ## Review and License
 
+Use the [documentation index] for task-based navigation, document ownership and validation guidance.
+The [support guide] describes supported interfaces and reproducible reporting.
+
 Canonical project links, license/notice metadata and native pytest settings live in
 `pyproject.toml`.  The [testing guide] describes the configured source-checkout suite and separate
 artifact-installation checks.
@@ -134,7 +137,7 @@ separate from offline source checks.  See the [workflow guide].
 [support guide]: SUPPORT.md
 [release identity checks]: docs/CONFIGURATION.md#consumer-pins-and-releases
 [source-export configuration]: docs/CONFIGURATION.md#source-export-configuration
-[Documentation index]: docs/README.md
+[documentation index]: docs/README.md
 [testing guide]: docs/TESTING.md
 [coverage guide]: docs/TESTING.md#python-coverage-reporting
 [engineering guidance]: docs/engineering.md
