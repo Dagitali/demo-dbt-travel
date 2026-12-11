@@ -33,6 +33,9 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
+- Align maintained Markdown navigation, contribution and security guidance, release-archive
+  structure and reference conventions with Popo while preserving dbt-specific contracts and
+  historical evidence.
 - Consolidate release-history validation behind a shared project-neutral checker, retaining the dbt
   version adapter and standard-library-only PR gate.
 - Expose Popo workflow linting through `make actionlint` without implicit tool installation.

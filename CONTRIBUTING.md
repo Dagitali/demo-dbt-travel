@@ -14,20 +14,37 @@ Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
 -->
 
-# Contributing
+# Contributing Guidelines
 
+Contributions to source code, tests, documentation and automation are welcome through issues and
+pull requests.  Contributions are distributed under this project's [MIT License].
+
+- [Ways to Contribute](#ways-to-contribute)
 - [Development Workflow](#development-workflow)
+  - [Development Setup](#development-setup)
+- [Protected Branches and PR Routing](#protected-branches-and-pr-routing)
+- [Local Quality Gates](#local-quality-gates)
+- [Testing](#testing)
 - [Source and Documentation Style](#source-and-documentation-style)
 - [Make and Upstream Configuration](#make-and-upstream-configuration)
-- [Documentation Synchronization](#documentation-synchronization)
+- [Documentation](#documentation)
+  - [Documentation Synchronization](#documentation-synchronization)
 - [Release Policy](#release-policy)
+- [Community Standards](#community-standards)
+
+## Ways to Contribute
+
+Useful contributions include reproducible bug reports, focused proposals, tests for public behavior,
+documentation improvements and changes that simplify reuse.  Explain the consumer need, expected
+behavior and compatibility effects before undertaking a substantial change.
 
 ## Development Workflow
 
-Inspect Git status and preserve unrelated work.  Use feature branches and reviewed pull requests
-targeting `develop`; stacked PRs may target an earlier feature branch.  Use Conventional Commits.
-Do not merge, tag, publish packages, change visibility or repository rules without explicit
-authorization.  Do not stage or commit unrelated work or commit implicitly.
+Keep changes focused, include appropriate tests and documentation, and update the [changelog] for
+user-visible behavior.  Use the [testing guide] to select checks and the [release policy] for
+release-affecting work.
+
+### Development Setup
 
 Install Python 3.13 and uv, then run `make install check demo`.  `make install` syncs `uv.lock`;
 ordinary checks do not install tools or rewrite sources.  `make help` lists targets and `make
@@ -37,6 +54,20 @@ commit and push hooks.
 Run `make report-environment` after installation to capture the actual selected interpreter version
 and installed packages.  This read-only command complements `show-venv` path diagnostics and never
 installs tools.  Review diagnostic output before sharing it outside the repository.
+
+## Protected Branches and PR Routing
+
+Inspect Git status and preserve unrelated work.  Use feature branches and reviewed pull requests
+targeting `develop`; stacked PRs may target an earlier feature branch.  Use Conventional Commits.
+Do not merge, tag, publish packages, change visibility or repository rules without explicit
+authorization.  Do not stage or commit unrelated work or commit implicitly.
+
+The [workflow map] documents `PR_TARGET_RULES`, release-record checks and exact hosted job
+boundaries.  Repository files do not establish that branch protections or required checks are
+enabled.  Preserve emitted check names when changing automation and verify hosted enforcement
+separately.
+
+## Local Quality Gates
 
 The hygiene hooks follow Popo's shared syntax, byte-order, line-ending, symlink, permalink and
 test-name checks.  Test-name checks select `qa/`; `tests/` remains the dbt SQL suite.  Ruff settings
@@ -50,6 +81,13 @@ coverage from dbt SQL behavior.  See the [coverage guide].
 Native `[tool.pytest]` configuration and the development pytest range live in `pyproject.toml`.
 Keep shared runner defaults separate from this repository's `qa/` discovery and explicitly selected
 installation suite.  Use the [testing guide] for those boundaries.
+
+## Testing
+
+Use focused tests while iterating and run `make check` before review.  Export or source-delivery
+changes also require `make test-installation` against the selected artifact.  The [testing guide]
+owns default discovery, separate installation checks, coverage scope and evidence limits.  Keep
+fixtures synthetic; consumer migration results belong to their owning repositories.
 
 ## Source and Documentation Style
 
@@ -77,8 +115,8 @@ guardrails profile and run through existing hooks and CI without adding an insta
 Strict data, generated locks, licensing documents and byte-verified frontmatter instructions have
 explicit preservation scopes; adding a file format requires a rule or a documented exception.
 
-Keep shared SQL, fixtures, model names and raw/output contracts comparable across the three
-orchestration demos.  Consumers own profiles and orchestration metadata.  Follow [Architecture],
+Keep shared SQL, fixtures, model names and raw/output contracts comparable across downstream
+consumers.  Consumers own profiles and orchestration metadata.  Follow [Architecture],
 [Design][design guidance] and the [testing guide] when choosing validation.
 
 ## Make and Upstream Configuration
@@ -139,7 +177,13 @@ files can remain visible to repository-wide checks even while tracked edits are 
 `git diff --cached` and `git diff` to review both snapshots; partial staging should preserve these
 dependencies.  Stage only the files or hunks needed for the intended change.
 
-## Documentation Synchronization
+## Documentation
+
+Describe public behavior and decision-relevant constraints.  Prefer repository-relative reference
+links and canonical shared procedures over copied instructions.  Keep public guidance independent of
+adjacent checkouts, private notes and generated reports.
+
+### Documentation Synchronization
 
 Use [shared Engineering guidance] for development planning, release preparation, CI incident
 diagnosis and required-check transitions.  Keep this project's commands, consumer contracts, branch
@@ -187,12 +231,24 @@ matching pin and compatible environment for rollback.  Preserve existing tags an
 Version independently from orchestration demos; no fixed deprecation window, stable support period
 or backport promise is made.
 
+## Community Standards
+
+Follow the [Code of Conduct] in project spaces.  Use the [support guide] for reproducible help
+requests and the [security policy] for sensitive findings; keep private data and credentials out of
+public issues and pull requests.
+
 [architecture]: ARCHITECTURE.md
+[changelog]: CHANGELOG.md
 [workflow map]: CI-CD-WORKFLOWS.md
 [the audit guide]: CI-CD-WORKFLOWS.md#dependency-audit
 [optional publication]: CI-CD-WORKFLOWS.md#optional-publication
+[Code of Conduct]: CODE_OF_CONDUCT.md
+[release policy]: CONTRIBUTING.md#release-policy
 [design guidance]: DESIGN.md
 [intentional-difference register]: DESIGN.md#intentional-differences-from-popo
+[MIT License]: LICENSE
+[security policy]: SECURITY.md
+[support guide]: SUPPORT.md
 [configuration]: docs/CONFIGURATION.md
 [testing guide]: docs/TESTING.md
 [coverage guide]: docs/TESTING.md#python-coverage-reporting

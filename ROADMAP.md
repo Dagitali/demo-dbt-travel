@@ -29,10 +29,10 @@ priorities here.
 ## Current Foundations
 
 Shared dbt weather models, synthetic correction/deletion replay, deterministic source exports and
-locked Python tooling form the v0.0.0 baseline.  Shared guardrails, disposable consumer
-installation, dependency-boundary checks, Python coverage and isolated audit/inventory interfaces
-support it.  [Architecture] describes ownership and execution; [Design] records reusable conventions
-and intentional consumer boundaries.
+locked Python tooling form the maintained source-package foundation.  Shared guardrails, disposable
+consumer installation, dependency-boundary checks, Python coverage and isolated audit/inventory
+interfaces support it.  [Architecture] describes ownership and execution; [Design] records reusable
+conventions and intentional consumer boundaries.
 
 ## Near-Term Review
 
