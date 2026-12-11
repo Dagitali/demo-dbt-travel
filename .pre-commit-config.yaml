@@ -1,0 +1,87 @@
+# .pre-commit-config.yaml
+# demo-dbt-travel
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Optional local hygiene, policy and pre-push quality hooks.
+#
+# Responsibilities
+# - Catch syntax, text-formatting and repository-hygiene issues before review.
+# - Delegate project policy and pre-push validation to shared Make interfaces.
+#
+# Maintainer Notes
+# - Install hooks explicitly and delegate project checks to Make.
+# - Keep Python modernization, linting and formatting in the canonical Ruff
+#   configuration rather than duplicating tool environments here.
+# - Scope test-name checks to the configured Python suite, not dbt SQL tests.
+# - Keep hook revisions compatible with the canonical Python target.
+# - Some hygiene hooks rewrite files; review and stage their intended results.
+# - Prefer targeted exclusions for generated or preserved formats over broad
+#   disables. Repository policy belongs in tool configuration and Make.
+# - A working-tree pass does not prove a consistent staged snapshot: hooks
+#   hide unstaged tracked edits before repository-wide checks.
+#
+# References
+# - Pre-commit documentation:
+#   https://pre-commit.com
+# - Supported hooks:
+#   https://pre-commit.com/hooks.html
+
+---
+default_install_hook_types: [commit-msg, pre-commit, pre-push]
+default_language_version:
+  python: python3
+default_stages: [pre-commit]
+minimum_pre_commit_version: '4.0.0'
+repos:
+  - repo: meta
+    hooks:
+      - id: check-hooks-apply
+      - id: check-useless-excludes
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.20.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-builtin-literals
+      - id: check-case-conflict
+      - id: check-docstring-first
+      - id: check-json
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+      - id: check-shebang-scripts-are-executable
+      - id: check-toml
+      - id: check-vcs-permalinks
+      - id: check-yaml
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+      - id: name-tests-test
+        args: [--pytest-test-first]
+        files: ^qa/.*\.py$
+      - id: trailing-whitespace
+      - id: no-commit-to-branch
+        args: [--branch, develop, --branch, main]
+  - repo: local
+    hooks:
+      - id: make-check-pre-commit
+        name: Run repository checks
+        entry: make check-pre-commit
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: make-check-pre-push
+        name: Run pre-push checks
+        entry: make check-pre-push
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

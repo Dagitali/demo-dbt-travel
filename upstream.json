@@ -1,0 +1,204 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dagitali/engineering/main/schemas/upstream-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "upstream": {
+    "repository": "https://github.com/Dagitali/popo",
+    "state": "pinned",
+    "tag": null,
+    "revision": "75ab492f2012e5b9068ecbd82e37f51bf7bd0cad"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "upstreamPath": ".gitattributes",
+      "upstreamSha256": "085f9920e26df08af1cdfd24b750f3fea6ea21ca266720cab1a815e95d9b85d3",
+      "sha256": "5817fe541dc9ce83acce4d0172dc964cf2351e68bbe0b8be7fad4240f42fb4f4",
+      "customization": {
+        "reason": "Retain Popo text normalization and adapt project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".editorconfig",
+      "upstreamPath": ".editorconfig",
+      "upstreamSha256": "d088cb78cf726596cabb7f1c6205ef611c6fcc4e82f890c32282d4ee9195a96d",
+      "sha256": "6f2bae1c8cdb2c00637eb43a96cad2b52738f9c7ed1e1a320d3559a4b94017bf",
+      "customization": {
+        "reason": "Adopt Popo language-neutral editor defaults with project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "upstreamPath": ".github/dependabot.yml",
+      "upstreamSha256": "1597d5eaf30941d961c64fcc1555ff1e2d94f5399c5e7706a0d1786f95d40150",
+      "sha256": "d4eabdaebf77b54a57b461471ae1ed2771fe7cdd80e102e4ae7ea8a8647394e3",
+      "customization": {
+        "reason": "Adopt Popo dependency review routing and release-note grouping with project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/release.yml",
+      "upstreamPath": ".github/release.yml",
+      "upstreamSha256": "4c9cc13309269e4672b936960d83d92932d76b6a10fa40179881024f60c11484",
+      "sha256": "3f14f0d4362ac9b79d2a83086f5555beb3c76dadec509e60150f639a5b22130d",
+      "customization": {
+        "reason": "Adopt Popo dependency review routing and release-note grouping with project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".gitignore",
+      "upstreamPath": ".gitignore",
+      "upstreamSha256": "fd45726958343b66138cc1069846ad0cd42613abee266f68e5785f4f7ca4a5d4",
+      "sha256": "d61702ab303dc49c5d2ed2f8f8804f17cb76b3b33b1c3f7b2a4c3f5b56ae0fd0",
+      "customization": {
+        "reason": "Retain generic Popo exclusions and project outputs; ignore generated inventory reports under reports/. Keep the leading comment block contiguous and use the configured directory identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "upstreamPath": ".pre-commit-config.yaml",
+      "upstreamSha256": "4c5ef0d32d7f62185d0fcd3fa4a55b61220b279af15d4d8a573bb17ef990b994",
+      "sha256": "b1d7db4814fd075d2d4ff2d92a60c6eba9575d179a16106057bad98861a7ab78",
+      "customization": {
+        "reason": "Adopt shared hygiene, symlink, text and test-name checks with immutable hygiene hooks; scope Python test names to qa and delegate canonical Ruff policy to Make without duplicate tool environments or a live credential requirement. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/actions/setup-python-project/action.yml",
+      "upstreamPath": ".github/actions/setup-python-project/action.yml",
+      "upstreamSha256": "c70be83c87a93e10255f79f58bd81ec34aeb1f2b962d442cbbfe119c6b74b2a4",
+      "sha256": "6b57e1c81d2df75087fc632936f42afc5d2a4a5dc1409686733aea4c32e3139f",
+      "customization": {
+        "reason": "Use caller-selectable uv, version files, project roots, optional Make setup and multiline dependency cache inputs; report the installed interpreter and packages through the shared Make interface only when installation is selected. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "upstreamPath": ".github/workflows/ci.yml",
+      "upstreamSha256": "fbdfba02b9e607de023c618b9857bfbd5cf8a83f3930411a90b6d286b19147eb",
+      "sha256": "dc9d4b3ee03e4e48fd97334fb4558d148c6ce21d8f43b4246c8f518becde48b3",
+      "customization": {
+        "reason": "Retain locked Linux/macOS source checks, stable job identifiers and isolated dependency-boundary jobs. Adopt Popo branch-coverage reporting through an explicit configurable Make target with source-checkout scope, without a percentage gate or report publication. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/cd.yml",
+      "upstreamPath": ".github/workflows/cd.yml",
+      "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
+      "sha256": "92bb2a07de8710c1b03b95142eb5d7b56e1d928641ff059ae3ea5f1278d8478b",
+      "customization": {
+        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "upstreamPath": ".github/workflows/security.yml",
+      "upstreamSha256": "c5b560ee6621d4ed0fd64b3f1f3106e5b6de44777fcb9d627ff0ddfd4813ba46",
+      "sha256": "dd16b67fc3fb597415141e7dd2689843fa7858e546b30006bbffdf9158728560",
+      "customization": {
+        "reason": "Retain manual locked runtime auditing and isolated tools; dispatch configurable Make setup and audit commands and adopt Popo artifact-name, report-path, retention and run-context settings without suppressing failures or applying fixes. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "upstreamPath": ".github/copilot-instructions.md",
+      "upstreamSha256": "3c785746d796e2bcb18852dc31660fcdbd837a8580b663e90114d913bbb6b5da",
+      "sha256": "be634b5ed2ccc321bcdc4a55f611ecee957eaa0eeba6e9f82502413b123e05c4",
+      "customization": {
+        "reason": "Adopt generic policy pointers and portable diagram guidance with project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/instructions/mermaid.instructions.md",
+      "upstreamPath": ".github/instructions/mermaid.instructions.md",
+      "upstreamSha256": "a2cd20dbd4600784c3bb5af9a63d31b6f91cf85e0f5e58655b7763b4e804f7df",
+      "sha256": "22f5f75242bb1a0f9a1f58fc1964bd2a6c079332b084b9c636240ace9b475cc8",
+      "customization": {
+        "reason": "Adopt portable, optional diagram guidance with project identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/pr.yml",
+      "upstreamPath": ".github/workflows/pr.yml",
+      "upstreamSha256": "c57e59377f98fc5d587adc14c2923aaa9b633a3b1a5f73055a2a98624597c927",
+      "sha256": "773b7964c38f0bac37f157a88696265eee5038cbf7b871f0bb5fc22a74e23bb2",
+      "customization": {
+        "reason": "Preserve optional routing rules and use a standard-library release-record checker with arbitrary project names. Use the common workflow-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/deployment-test.yml",
+      "upstreamPath": ".github/workflows/deployment-test.yml",
+      "upstreamSha256": "19aaec4b6842de2a95c8e1d5e83f04fea68165bd307e820110547043f9e4fb4b",
+      "sha256": "d0825a263e7a1a9ffadc772e13512f0f30f4e9e3693d5a5a30b89f7c6bc55dc3",
+      "customization": {
+        "reason": "Adapt disposable installation validation to local dbt source bundles and the supported platform matrix. Use the common workflow-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": ".github/workflows/sbom.yml",
+      "upstreamPath": ".github/workflows/sbom.yml",
+      "upstreamSha256": "d5847730017ff82853a436f164b769b995d3c5ad712a47c07154eff87d1a9c94",
+      "sha256": "07fdf0386387bd364020ff5f33e0e47edfe980edd5d05b1c0755168a056f1507",
+      "customization": {
+        "reason": "Inventory locked runtime dependencies using configurable Make targets and a separately locked generator group, without installing the source project. Use the common workflow-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    },
+    {
+      "path": "requirements/lowest.txt",
+      "upstreamPath": "requirements/lowest.txt",
+      "upstreamSha256": "38dffc75a28b4ae59fd0b70f81d6d69268d77915424ec41b42a497bdce5b0a9f",
+      "sha256": "2c73991be9f9edd819eebc4f8a32a0b14a6314fd801bbb51a7fca14d637dabde",
+      "customization": {
+        "reason": "Mirror this source project's two direct runtime lower bounds from canonical metadata and use the configured requirements-directory header identity. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-11",
+        "reviewBy": "2027-03-11"
+      }
+    }
+  ]
+}

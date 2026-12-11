@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# deployment-test.yml
+# demo-dbt-travel/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Manually test source-package installation in disposable dbt consumers.
+#
+# Responsibilities
+# - Export committed source or accept an explicitly supplied local artifact.
+# - Exercise installed dbt models outside the checkout on supported platforms.
+#
+# Maintainer Notes
+# - Manual only; no publishing, registry-name assumptions or cloud access.
+# - Tests create temporary virtual environments; hosted runners dispose of them.
+# - This validates local dbt package consumption, not a production service.
+# - Existing consumer repositories retain their own migration checks.
+#
+# References
+# - GitHub manual workflows:
+#   https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-running-a-workflow
+
+---
+name: Test disposable package installation
+
+run-name: Test disposable package installation from ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-test:
+    name: Install source on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # Pinned v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
+
+      - name: Build and test disposable installations
+        run: make test-installation

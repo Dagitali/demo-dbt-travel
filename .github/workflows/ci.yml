@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+#
+# ci.yml
+# demo-dbt-travel/.github/workflows
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Continuous integration across supported source environments.
+#
+# Responsibilities
+# - Validate source, workflow policy, documentation and synthetic model tests.
+# - Report Python script branch coverage separately from consumer SQL checks.
+# - Test source-package installation outside the checkout on supported systems.
+# - Exercise lowest and newest runtime dependencies in isolated environments.
+#
+# Maintainer Notes
+# - Declare the minimum permissions per job and pin remote actions immutably.
+# - Preserve job identifiers and emitted check names; required checks may
+#   depend on them. Hosted rule changes require separate authorization.
+# - Keep ordinary CI credential-free, deployment-free and publication-free.
+# - Reuse the local setup action for installation and environment diagnostics.
+# - Keep platform and Python claims aligned with canonical metadata and tests.
+# - Source bundles read committed content; local dirty-checkout success does
+#   not establish an artifact containing uncommitted changes.
+#
+# References
+# - GitHub Actions Python guide:
+#   https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+# - GitHub Actions security hardening:
+#   https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
+# - GitHub merge queue documentation:
+#   https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-merge-queues
+
+---
+name: Continuous Integration (CI)
+run-name: >-
+  ${{
+    github.event_name == 'pull_request' &&
+    format('CI: {0} -> {1}', github.head_ref, github.base_ref) ||
+    github.event_name == 'merge_group' &&
+    format('CI: merge queue for {0}', github.ref_name) ||
+    github.event_name == 'push' &&
+    format('CI: push on {0}', github.ref_name) ||
+    'CI: manual dispatch'
+  }}
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  standalone:
+    name: Standalone (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.13']
+    steps:
+      - name: Check out source and export history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up project
+        uses: ./.github/actions/setup-python-project
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate source and synthetic demo
+        run: make check demo
+      - name: Report Python branch coverage
+        run: make test-coverage
+      - name: Test disposable source installation
+        run: make test-installation
+
+  test-dependency-boundaries:
+    name: Dependency compatibility (${{ matrix.dependency-boundary }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        dependency-boundary: [lowest, newest]
+    env:
+      DEPENDENCY_BOUNDARY: ${{ matrix.dependency-boundary }}
+    steps:
+      - name: Check out source and export history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python without the locked project environment
+        uses: ./.github/actions/setup-python-project
+        with:
+          install: 'false'
+          cache-dependency-path: |
+            pyproject.toml
+            requirements/lowest.txt
+      - name: Install the selected dependency boundary explicitly
+        run: make dependency-setup
+      - name: Verify compatibility and disposable installation
+        run: make test-dependencies

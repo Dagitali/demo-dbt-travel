@@ -1,0 +1,21 @@
+# profiles.yml
+# demo-dbt-travel
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Standalone synthetic DuckDB connection profile.
+#
+# Responsibilities
+# - Standalone synthetic DuckDB connection profile.
+#
+# Maintainer Notes
+# - Consumers own separate profiles; never add credentials.
+
+travel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('TRAVEL_WAREHOUSE', '../data/travel.duckdb') }}"
+      schema: analytics
+      threads: 1

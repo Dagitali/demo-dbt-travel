@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dagitali/engineering/main/schemas/upstream-manifest-v2.schema.json",
+  "schemaVersion": 2,
+  "upstream": {
+    "repository": "https://github.com/Dagitali/popo",
+    "state": "pinned",
+    "tag": null,
+    "revision": "8723b2a1d32aee380e1f378ce2629e0c2a3f0c1e"
+  },
+  "files": [
+    {
+      "path": "common.mk",
+      "upstreamPath": ".make/common.mk",
+      "upstreamSha256": "0f4ebea3e7212417c3252273f0a5b9b95a64fd376d86a901168cd149b7750306",
+      "sha256": "0f4ebea3e7212417c3252273f0a5b9b95a64fd376d86a901168cd149b7750306"
+    },
+    {
+      "path": "python.mk",
+      "upstreamPath": ".make/python.mk",
+      "upstreamSha256": "0ab6dd26ab3418564b8203de26e201d5918b0b085b3e7784baa7e1303985cca0",
+      "sha256": "f1f332bc437e6dee0d2b45fce63be26f472e63a035fcd5f7b3a70749a303cef8",
+      "customization": {
+        "reason": "Expose caller-selected install, check, hook, environment-report and coverage commands. Preserve uv setup and interpreter reuse; coverage reporting prepares configurable output directories without installation or a percentage threshold.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    },
+    {
+      "path": "policy.mk",
+      "upstreamPath": ".make/policy.mk",
+      "upstreamSha256": "64f7950709592b81763b6fef753309fdf20052894ed87fd3e3ed7544ef158d15",
+      "sha256": "4fc039b329de2e4cc280006ffb32ea3ef3c81de616fdf946f001b3bfeb59c0de",
+      "customization": {
+        "reason": "Expose native file-header, automation-contract and dependency-boundary checks through caller-selected PROJECT_TOOLS_COMMAND while preserving read-only behavior.",
+        "owner": "Dagitali maintainers",
+        "reviewedOn": "2026-12-10",
+        "reviewBy": "2027-03-10"
+      }
+    }
+  ]
+}

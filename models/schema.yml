@@ -1,0 +1,48 @@
+# schema.yml
+# demo-dbt-travel/models
+#
+# Copyright © 2026 Dagitali LLC. All rights reserved.
+#
+# Raw source and model contracts for shared weather analytics.
+#
+# Responsibilities
+# - Raw source and model contracts for shared weather analytics.
+#
+# Maintainer Notes
+# - Keep data contracts comparable across orchestration demos.
+
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: weather
+        columns:
+          - name: observation_id
+            data_tests: [unique, not_null]
+          - name: station
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [KBOS, KJFK, KEWR]
+models:
+  - name: stg_weather
+    description: Validated NWS observations; wind km/h, visibility meters, UTC dates.
+    columns:
+      - name: observation_id
+        data_tests: [unique, not_null]
+  - name: fct_weather_risk
+    description: Observation grain weather exposure proxy with explicit unknown measurements.
+    columns:
+      - name: observation_id
+        data_tests: [unique, not_null]
+      - name: weather_risk
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [normal, elevated, unknown]
+  - name: mart_airport_day
+    description: Airport UTC day screening metrics, not flight delay or expense facts.
+    columns:
+      - name: observations
+        data_tests: [not_null]
