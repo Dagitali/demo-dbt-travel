@@ -29,6 +29,7 @@ Use the shared sources directly; keep implementation-specific commands and evide
 | Need | Canonical Guidance | Local Inputs |
 | --- | --- | --- |
 | Scope and verify implementation | [Agent-assisted workflow] | Source, tests, [agent instructions] and accepted task scope |
+| Review an interface change | [Interface evolution] | Accepted inputs, defaults, compatibility and consumer migration |
 | Prepare and close out a release | [Release playbook] | [Release policy], source bundle, inventory and versioned records |
 | Diagnose repository or CI failures | [Incident response] | Exact revision, failing command, staged snapshot and diagnostics |
 | Coordinate required-check changes | [Required-check transition] | Observed hosted check names and separately authorized rule changes |
@@ -79,6 +80,7 @@ external systems.
 [Configuration]: CONFIGURATION.md
 [Testing]: TESTING.md
 [Agent-assisted workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[Interface evolution]: https://github.com/Dagitali/engineering/blob/main/interfaces/evolution-checklist.md
 [Release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
 [Incident response]: https://github.com/Dagitali/engineering/blob/main/runbooks/repository-ci-incident.md
 [Required-check transition]: https://github.com/Dagitali/engineering/blob/main/runbooks/update-required-checks.md

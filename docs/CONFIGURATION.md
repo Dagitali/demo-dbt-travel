@@ -20,6 +20,7 @@ Maintainer Notes
 - [Contributor Command Overrides](#contributor-command-overrides)
 - [Source Export Configuration](#source-export-configuration)
 - [Repository Policy](#repository-policy)
+- [Output and Explanation](#output-and-explanation)
 - [Warehouse and Partition](#warehouse-and-partition)
 - [Raw and Output Contract](#raw-and-output-contract)
 - [Consumer Pins and Releases](#consumer-pins-and-releases)
@@ -64,6 +65,7 @@ for a local environment or another source-package consumer.
 | `DEPENDENCY_VERIFY_COMMAND`, `DEPENDENCY_REPORT_COMMAND`, `DEPENDENCY_CHECK_TARGETS` | Read-only compatibility verification and test composition |
 | `DEMO_COMMAND` | Project-specific fixture verification |
 | `LOCK_CHECK_COMMAND` | Read-only dependency-lock validation |
+| `ACTIONLINT_COMMAND` | Native Popo wrapper for explicitly installed workflow linting |
 | `CHECK_TARGETS`, `CHECK_RELEASE_TARGETS` | Contributor and release check composition |
 | `SOURCE_REVISION`, `SOURCE_DIST_DIR` | Explicit immutable export commit and output directory |
 | `SOURCE_ROOT`, `SOURCE_REPOSITORY` | Source checkout and repository identity recorded in the pin |
@@ -137,6 +139,24 @@ establishes declared structure and interface consistency; verify actual local ex
 behavior separately.  The [shared Engineering guide] links planning and operational procedures;
 local configuration and commands remain authoritative here.
 
+## Output and Explanation
+
+After explicit `make install`, inspect the selected native policy from the checkout:
+
+```console
+uv run --no-sync python -m popo explain --profile guardrails
+uv run --no-sync python -m popo check-all --profile guardrails --format json
+```
+
+`explain` reports check selection without running the checks. Native JSON output reports check
+identifiers, diagnostics and pass/fail results. These commands inspect existing source and policy;
+they do not install tools, repair files or establish hosted enforcement. The [testing guide] owns
+command selection and evidence limits.
+
+The Make interface also runs local release-history and dbt metadata checks. The configured native
+profile does not implicitly replace them. Keep native validation separate from these source-package
+contracts and from report generation or advisory queries.
+
 ## Warehouse and Partition
 
 `TRAVEL_WAREHOUSE` selects the standalone DuckDB path.  Prefer an absolute path; the harness default
@@ -173,5 +193,6 @@ spelling; dbt identifiers and archive/pin names retain their explicit values.  S
 [name normalization specification].  See [release policy] for delivery safeguards.
 
 [release policy]: ../CONTRIBUTING.md#release-policy
+[testing guide]: TESTING.md
 [shared Engineering guide]: engineering.md
 [name normalization specification]: https://packaging.python.org/en/latest/specifications/name-normalization/
