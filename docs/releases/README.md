@@ -16,9 +16,8 @@ Maintainer Notes
 
 # Release Notes Archive
 
-Release records describe scope, compatibility, validation and recovery.  See the
-[changelog](../../CHANGELOG.md) for concise history and the
-[release policy](../../CONTRIBUTING.md#release-policy) for preparation steps.
+Release records describe scope, compatibility, validation and recovery.  See the [changelog] for
+concise history and the [release policy] for preparation steps.
 
 - [v0.0.0](v0.0.0.md) — 2026-12-11: Initial `demo-dbt-travel` release with shared dbt models,
   deterministic source delivery, isolated consumer tests and configurable contributor/CI tooling.
@@ -39,3 +38,6 @@ Keep entries newest first.  Add `vMAJOR.MINOR.PATCH.md` with each dated changelo
 exact validation results and limitations.  Preserve records after actual release integration; later
 checks do not repair an earlier tagged tree.  Record tagging and publication only when separately
 authorized and verified.
+
+[changelog]: ../../CHANGELOG.md
+[release policy]: ../../CONTRIBUTING.md#release-policy
