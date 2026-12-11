@@ -16,6 +16,10 @@ Maintainer Notes
 
 # Make Include Architecture
 
+The [Makefile] selects project defaults, loads reusable includes and defines project targets.  This
+index describes ownership; maintained configuration and contributor guides own detailed setup,
+overrides and provenance procedures.
+
 - [Rule Ownership](#rule-ownership)
 - [Environment Selection](#environment-selection)
 - [Command Overrides](#command-overrides)
@@ -23,59 +27,36 @@ Maintainer Notes
 
 ## Rule Ownership
 
-The root Makefile selects variables, includes shared rules, then defines project commands.
-`common.mk` composes checks and builds, `python.mk` handles explicit environment setup and Python
-tooling, and `policy.mk` exposes caller-selected Popo checks, including `file-headers` and
-`automation-contracts`.  Locally authored `source.mk` provides configurable lock checks, source
-exports and release-record gates.  Locally authored `evidence.mk` provides explicit isolated
-inventory setup and report generation.  `dependencies.mk` separates compatibility setup from tests;
-`audit.mk` separates runtime requirements export and auditor installation from advisory queries.
-Each phony target has an adjacent `.PHONY` declaration.
+| Include | Responsibility |
+| --- | --- |
+| `common.mk` | Check/build composition and the common contributor interface |
+| `python.mk` | Explicit Python environment setup, reporting and quality tools |
+| `policy.mk` | Caller-selected Popo policy commands |
+| `source.mk` | Lock validation, committed-source export and release-record gates |
+| `evidence.mk` | Separate runtime/inventory setup and report generation |
+| `dependencies.mk` | Explicit dependency-boundary setup and prepared-environment checks |
+| `audit.mk` | Separate runtime export, audit-tool preparation and advisory queries |
 
 ## Environment Selection
 
-`PY` bootstraps Python using uv and the project's version file.  `PYTHON` selects an active
-environment when present, otherwise the managed `VENV_DIR` interpreter.  That selection remains
-valid when setup creates the environment during the same Make invocation.  The fixture harness
-invokes dbt beside its interpreter.  Setup is explicit; ordinary checks never sync environments or
-rewrite sources.
-
-`make report-environment` reports the selected Python version and dispatches
-`ENVIRONMENT_REPORT_COMMAND` without setup.  The shared default uses pip; this checkout selects uv
-to list packages without requiring pip inside the managed environment.  `show-venv` remains usable
-before installation because it only describes path selection.
-
-`make test-coverage` separately dispatches `COVERAGE_COMMAND` and prepares the caller-selected data
-and report directories.  The root owns source scope, subprocess collection and report formats;
-shared rules neither install tools nor impose a coverage threshold.  Ordinary checks retain their
-existing composition.
+The [runtime settings] own interpreter selection and explicit installation.  Shared rules reuse
+caller-selected environments; ordinary validation uses prepared tools.  The [testing guide] owns
+coverage and installation evidence, including subprocess and committed-source boundaries.
 
 ## Command Overrides
 
-Caller-selected commands keep these rules reusable without assuming package names, export filenames
-or test layouts.  The root selects `LOCK_CHECK_COMMAND`, `DIST_BUILD_COMMAND`,
-`RELEASE_CHANGELOG_COMMAND`, `RELEASE_RECORDS_COMMAND`, `CHECK_RELEASE_TARGETS` and the project
-test/demo commands.  See the [configuration reference].
-
-`make dist SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=DIR` exports into an explicit directory.
-`make build` delegates to `dist`.  Neither target deletes unrelated artifacts, installs tools or
-publishes anything.
-
-`SOURCE_ROOT`, `SOURCE_REPOSITORY`, `SOURCE_PREFIX`, `SOURCE_ARCHIVE_NAME`, `SOURCE_PIN_NAME` and
-`SOURCE_PATHS` configure the source exporter without changing shared rules.  The normal defaults
-preserve the dbt bundle contract; custom layouts require their own consumer validation.
+The [configuration reference] lists supported variables, defaults and source-export inputs.  Select
+project commands in the root [Makefile] before including reusable rules.  Keep package names,
+artifact layouts, test discovery and report formats in caller configuration.
 
 ## Provenance
 
-`upstream.json` in this directory records the three copied Popo fragments, their immutable source
-revision, source/adopted hashes and reviewed adaptations.  Root `upstream.json` separately records
-adopted editor, Git and GitHub configuration.  The authored `source.mk`, `evidence.mk`,
-`dependencies.mk` and `audit.mk` are maintained here through normal code review; they are not
-represented as upstream copies.  Policy explicitly lists the copied Make paths, so their checks
-remain mandatory.
+The [provenance policy] owns copied-file review and synchronization.  `.make/upstream.json` records
+copied fragments; the root manifest records other adopted configuration.  Authored includes remain
+under local review.  Preserve immutable source hashes and validate adopted bytes after changes.
 
-Format and review copied files before recording adopted hashes.  Preserve their upstream source
-hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
-checksum; no check refreshes hashes automatically.
-
+[provenance policy]: ../CONTRIBUTING.md#make-and-upstream-configuration
+[Makefile]: ../Makefile
 [configuration reference]: ../docs/CONFIGURATION.md#contributor-command-overrides
+[runtime settings]: ../docs/CONFIGURATION.md#runtime-and-environment
+[testing guide]: ../docs/TESTING.md
