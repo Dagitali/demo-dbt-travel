@@ -54,7 +54,7 @@ dev = [
   "popo @ git+https://github.com/Dagitali/popo.git@969c013ec74effc3313a8e5bb08cb29e24bfc653",
   "types-pyyaml>=6.0.12.20261206",
 ]
-sbom = ["cyclonedx-bom==7.2.2"]
+sbom = ["cyclonedx-bom==9.0.2"]
 
 [tool.coverage.report]
 show_missing = true
