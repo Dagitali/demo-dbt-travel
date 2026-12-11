@@ -134,8 +134,8 @@ a constraint, not a second runtime requirements source and not the ordinary cont
 
 Run `make dependency-policy file-headers automation-contracts` for focused validation.  A pass
 establishes declared structure and interface consistency; verify actual local execution and hosted
-behavior separately.  The [shared Engineering guide](engineering.md) links planning and operational
-procedures; local configuration and commands remain authoritative here.
+behavior separately.  The [shared Engineering guide] links planning and operational procedures;
+local configuration and commands remain authoritative here.
 
 ## Warehouse and Partition
 
@@ -170,5 +170,8 @@ The checker compares Python project names using standard normalization: case dif
 `.`, `_` or `-` are equivalent.  Exactly one lock entry must match that identity.  Missing roots,
 duplicate equivalent roots and version drift fail validation.  Metadata files retain their original
 spelling; dbt identifiers and archive/pin names retain their explicit values.  See the
-[name normalization specification](https://packaging.python.org/en/latest/specifications/name-normalization/).
-See [release policy](../CONTRIBUTING.md#release-policy) for delivery safeguards.
+[name normalization specification].  See [release policy] for delivery safeguards.
+
+[release policy]: ../CONTRIBUTING.md#release-policy
+[shared Engineering guide]: engineering.md
+[name normalization specification]: https://packaging.python.org/en/latest/specifications/name-normalization/

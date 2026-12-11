@@ -16,18 +16,71 @@ Maintainer Notes
 
 # Design
 
-- [Source Package and Consumer Ownership](#source-package-and-consumer-ownership)
+This document records the reusable constraints and compatibility choices of the dbt source package.
+[Architecture] describes the resulting components, execution flow and change-impact boundaries.
+
+- [Goals and Non-Goals](#goals-and-non-goals)
+- [Public Interface](#public-interface)
+  - [Source Package and Consumer Ownership](#source-package-and-consumer-ownership)
+- [Configuration Strategy](#configuration-strategy)
+  - [Contributor and Automation Conventions](#contributor-and-automation-conventions)
 - [Incremental Correctness](#incremental-correctness)
-- [Contributor and Automation Conventions](#contributor-and-automation-conventions)
+- [Testing and Change Safety](#testing-and-change-safety)
 - [Intentional Differences From Popo](#intentional-differences-from-popo)
-- [Change Review](#change-review)
+- [Decision Recording and Evolution](#decision-recording-and-evolution)
+  - [Change Review](#change-review)
 
-## Source Package and Consumer Ownership
+## Goals and Non-Goals
 
-The reusable deliverable is a dbt source bundle.  Python scripts run from the checkout;
-`tool.uv.package = false` intentionally avoids a Python installation contract.  Consumer archives
-remain pinned to a full reviewed Git commit and verified by SHA-256, allowing explicit setup without
-adjacent clones or shared cross-repository credentials.
+Provide reusable dbt models, deterministic source delivery and comparable synthetic fixtures across
+consumers.  Keep data ownership and consumer policy explicit.  Shared contributor tooling should be
+configurable through native policy or caller-selected commands.
+
+Live weather acquisition, orchestration services, credential management, warehouse operations and
+new publication destinations require their own scope decisions.  A Python wheel or source
+distribution is outside this source package's delivery contract.
+
+## Public Interface
+
+The documented raw columns, model names, dbt variables, source-export options and pin fields are
+compatibility considerations.  Review accepted inputs, defaults, output contents and failure
+behavior together when changing them.  A stricter validator can affect consumers even when command
+names remain unchanged.  Python helpers execute from the checkout; they do not establish an
+installed library API.
+
+### Source Package and Consumer Ownership
+
+The deliverable is a dbt source bundle.  `tool.uv.package = false` preserves source-checkout
+execution.  Archives identify a full reviewed Git commit and SHA-256, allowing explicit installation
+without an adjacent clone or cross-repository credentials.  Consumers own profiles, orchestration,
+installation policy and migration verification.
+
+The default exporter preserves existing archive names, package prefix and pin fields.  Optional
+checkout, identity, path and output-name settings support other consumers.  The
+[configuration reference] owns their inputs and limits; custom layouts require their own consumer
+validation.
+
+## Configuration Strategy
+
+Treat `pyproject.toml` as canonical for identity, dependencies, Python tooling and native Popo
+policy; `uv.lock` selects the contributor environment.  Keep the static version aligned with dbt and
+the locked root identity.  Dependency minimum fixtures mirror canonical runtime lower bounds.
+
+The root Makefile selects project defaults before loading reusable rules. Shared rules dispatch
+caller-selected commands, keep setup explicit and preserve ordinary checks without implicit
+installation or source repair. Preserve intentional domain choices: source archives, warehouse
+profiles, test discovery and report scope remain explicit project/consumer inputs.
+
+### Contributor and Automation Conventions
+
+Popo supplies the reference conventions for documentation, headers, editor/Git settings, Make
+composition, hooks, dependency review and guarded release publication.  Native validators keep the
+implementation reusable while local settings select this repository's policy.
+
+[Upstream provenance] records adopted configuration; `.make/upstream.json` separately records copied
+Make fragments.  Preserve immutable source revisions and source hashes, then record reviewed local
+adaptations.  Locally authored modules stay under normal review rather than being represented as
+upstream copies.  The [workflow map] owns declared hosted behavior.
 
 ## Incremental Correctness
 
@@ -37,16 +90,19 @@ deletions.  Null measurements remain explicit; weather screening indicates expos
 actual flight disruption.
 
 Model names, raw columns and SQL contracts are shared with three orchestration demos.  Validate
-migration suites in those repositories when changing the contract.  This repository's tests do not
-establish their compatibility independently.
+migration suites in those repositories when changing the contract.  Standalone tests do not
+establish each consumer's compatibility independently.
 
-## Contributor and Automation Conventions
+## Testing and Change Safety
 
-Popo supplies the reference conventions for documentation, file headers, editor settings, Make
-composition, hook entry points, dependency review, CI and guarded release publication.
-[Upstream provenance](upstream.json) identifies copied configuration; `.make/upstream.json`
-independently records shared Make fragments.  Checks do not update these copies or install
-dependencies implicitly.
+Keep regression tests synthetic and independent of credentials and live services.  Cover successful,
+invalid and boundary inputs, plus preservation of source bytes where a command is read-only.  Use
+focused checks while iterating and the ordinary quality gate before completion.
+
+Source delivery changes also need deterministic exports and exact-artifact installation outside the
+checkout.  Code coverage is diagnostic and applies to checkout scripts.  Documentation uses Markdown
+link/anchor validation and source-backed claims.  The [testing guide] owns command selection;
+[release policy] owns versioned release evidence and recovery.
 
 ## Intentional Differences From Popo
 
@@ -64,19 +120,32 @@ by the consumer contract rather than importing another project's package or supp
 | Publication | Separate validation from optional guarded publication | Source archives and runtime inventory; no package-index publication |
 | Provenance | Preserve immutable source hashes and reviewed adaptations | Copied files appear in upstream manifests; authored Make modules remain locally maintained |
 
-The [configuration guide](docs/CONFIGURATION.md) owns inputs and overrides; the
-[workflow map](CI-CD-WORKFLOWS.md) owns triggers, permissions and evidence limits.  Popo's adjacent
-checkout is a comparison source, not a runtime dependency.  Tests use synthetic data without live
-weather or cloud requirements.  No fixed release cadence or maintenance window is promised.
+The [configuration reference] owns inputs and overrides; the [workflow map] owns triggers,
+permissions and evidence limits.  An adjacent Popo checkout is a comparison source, not a runtime
+dependency.  No fixed release cadence or maintenance window is promised.
 
-## Change Review
+## Decision Recording and Evolution
 
-Keep generic rules in `.make` and project commands in the root Makefile.  Locally authored
-`.make/source.mk` accepts command overrides; only copied fragments belong in the upstream manifest.
-The source exporter accepts caller-selected Git roots, repository identity, package paths and output
-names; its defaults retain existing archive bytes and consumer pin fields.  Custom selections stay
-the caller's consumer contract rather than becoming shared hardcoded project names.  Shared setup
-accepts caller settings and version files, PR policy uses configured routing rules, and release
-records use version headings with arbitrary project display names.  Preserve copied hashes and
-record reviewed adaptations when syncing configuration.  Add focused tests for changed behavior,
-document consumer effects and keep subsequent work in `Unreleased` until a new release is agreed.
+Record accepted interface decisions in the owning maintained guide and changelog.  Keep reusable
+procedures linked through [engineering guidance]; keep version-specific evidence in the release
+archive.  Document intentional compatibility changes and migration requirements with their release.
+
+### Change Review
+
+Establish the consumer need, accepted inputs and defaults before extending an interface.  Prefer
+optional settings where they preserve existing behavior.  Cover valid, invalid and boundary cases;
+update the owning configuration, tests and documentation together.  Preserve source/data contracts,
+immutable pins and explicit setup boundaries.
+
+The [contributing guide] owns review and synchronization policy.  Keep subsequent user-visible work
+under `Unreleased` until a new release is agreed.  This design records rationale; it does not create
+another release or operational checklist.
+
+[Architecture]: ARCHITECTURE.md
+[workflow map]: CI-CD-WORKFLOWS.md
+[contributing guide]: CONTRIBUTING.md
+[release policy]: CONTRIBUTING.md#release-policy
+[configuration reference]: docs/CONFIGURATION.md
+[testing guide]: docs/TESTING.md
+[engineering guidance]: docs/engineering.md
+[Upstream provenance]: upstream.json

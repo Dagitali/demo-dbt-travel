@@ -16,9 +16,10 @@ Maintainer Notes
 
 # Demo dbt Travel
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0** is
-the initial release.  See the [release notes](docs/releases/v0.0.0.md) and
-[release archive](docs/releases/README.md) for scope and validation.
+Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.0.0**
+(2026-12-11) is the initial release, including source delivery, disposable installation tests and
+shared contributor/CI tooling.  See the [release notes] and [release archive] for scope and
+validation.
 
 All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
 travel costs.  Python 3.13, DuckDB `>=2.0.1,<3` and uv are required.
@@ -45,7 +46,7 @@ After installation, `make report-environment` reports the selected Python versio
 packages for reproducible diagnostics.  `make show-venv` describes environment paths before setup.
 
 Run `make test-coverage` separately for Python script branch coverage and a JSON report.  See the
-[coverage guide](docs/TESTING.md#python-coverage-reporting) for scope, output paths and limitations.
+[coverage guide] for scope, output paths and limitations.
 
 ## Consumer Contract
 
@@ -66,37 +67,39 @@ cross-repository authentication is separately configured.
 
 ## Review and License
 
+Use the [documentation index] for task-based navigation, document ownership and validation guidance.
+The [support guide] describes supported interfaces and reproducible reporting.
+
 Canonical project links, license/notice metadata and native pytest settings live in
-`pyproject.toml`.  The [testing guide](docs/TESTING.md) describes the configured source-checkout
-suite and separate artifact-installation checks.
+`pyproject.toml`.  The [testing guide] describes the configured source-checkout suite and separate
+artifact-installation checks.
 
 Shared repository conventions follow Popo; the
-[design comparison](DESIGN.md#intentional-differences-from-popo) records the runtime, packaging and
+[design comparison] records the runtime, packaging and
 consumer differences that remain intentional.
 
 Runtime minimums are checked against `pyproject.toml` with `make dependency-policy`.  The
-[dependency compatibility guide](CI-CD-WORKFLOWS.md#dependency-compatibility) describes isolated
+[dependency compatibility guide] describes isolated
 minimum/newest validation alongside the locked contributor environment.
 
 Optional hooks share Popo's general repository hygiene checks.  Contributor automation accepts
 multiple dependency-cache inputs for reuse in nested source checkouts; see the
-[setup interface](CI-CD-WORKFLOWS.md#shared-setup-and-quality-gates) and
-[staging guidance](CONTRIBUTING.md#make-and-upstream-configuration).
+[setup interface] and
+[staging guidance].
 
 Reusable development and recovery procedures are linked from the
-[shared Engineering guide](docs/engineering.md).  Header and automation contracts run through the
+[shared Engineering guide][engineering guidance].  Header and automation contracts run through the
 same configured Popo profile in local hooks and CI.
 
 Feature PRs target develop.  No merges, tags or publication are implicit.  See the
-[documentation index](docs/README.md), [architecture](ARCHITECTURE.md),
-[workflow map](CI-CD-WORKFLOWS.md) and [support](SUPPORT.md).  See [contributing](CONTRIBUTING.md),
-[security](SECURITY.md), [changelog](CHANGELOG.md) and [MIT license](LICENSE).
+[documentation index], [architecture], [workflow map] and [support][support guide].  See
+[contributing][contributing guide], [security][security policy], [changelog] and [MIT license].
 
 ## Reproducible Consumer Export
 
 Release validation accepts equivalent Python project-name spellings in canonical metadata and the
 lockfile, following Popo's normalization convention.  It requires a unique matching root and aligned
-versions; see [release identity checks](docs/CONFIGURATION.md#consumer-pins-and-releases).
+versions; see [release identity checks].
 
 Run `make dist SOURCE_REVISION=COMMIT SOURCE_DIST_DIR=DIR` with a full reviewed commit hash and an
 explicit output directory.  The direct CLI remains available as `scripts/export_package.py
@@ -106,17 +109,37 @@ merge, tag or publish anything.  CI verifies deterministic bytes and Git identit
 
 Export tooling also accepts another checkout, repository identity, package prefix, output names and
 an explicit path selection through root Make variables or CLI options.  Defaults preserve the
-existing consumer bundle and pin format.  See the
-[source-export configuration](docs/CONFIGURATION.md#source-export-configuration) before overriding
+existing consumer bundle and pin format.  See the [source-export configuration] before overriding
 them; custom bundles need their own consumer validation.
 
 ## Runtime Inventory
 
 For optional vulnerability auditing, run `make audit-setup`, then `make audit` explicitly.  These
-commands use isolated tools and public advisory services; see the
-[dependency audit guide](CI-CD-WORKFLOWS.md#dependency-audit) for report paths and overrides.
+commands use isolated tools and public advisory services; see the [dependency audit guide] for
+report paths and overrides.
 
 Run `make sbom-setup` to prepare separate locked runtime and inventory-tool environments, then `make
 sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
-separate from offline source checks.  See the
-[workflow guide](CI-CD-WORKFLOWS.md#runtime-inventory).
+separate from offline source checks.  See the [workflow guide].
+
+[Architecture]: ARCHITECTURE.md
+[changelog]: CHANGELOG.md
+[Workflow map]: CI-CD-WORKFLOWS.md
+[dependency audit guide]: CI-CD-WORKFLOWS.md#dependency-audit
+[dependency compatibility guide]: CI-CD-WORKFLOWS.md#dependency-compatibility
+[workflow guide]: CI-CD-WORKFLOWS.md#runtime-inventory
+[setup interface]: CI-CD-WORKFLOWS.md#shared-setup-and-quality-gates
+[contributing guide]: CONTRIBUTING.md
+[staging guidance]: CONTRIBUTING.md#make-and-upstream-configuration
+[design comparison]: DESIGN.md#intentional-differences-from-popo
+[MIT License]: LICENSE
+[security policy]: SECURITY.md
+[support guide]: SUPPORT.md
+[release identity checks]: docs/CONFIGURATION.md#consumer-pins-and-releases
+[source-export configuration]: docs/CONFIGURATION.md#source-export-configuration
+[documentation index]: docs/README.md
+[testing guide]: docs/TESTING.md
+[coverage guide]: docs/TESTING.md#python-coverage-reporting
+[engineering guidance]: docs/engineering.md
+[release archive]: docs/releases/README.md
+[release notes]: docs/releases/v0.0.0.md

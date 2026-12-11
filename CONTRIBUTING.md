@@ -45,12 +45,11 @@ in `pyproject.toml` select Python linting and formatting through Make.
 Use `make test-coverage` for a separate Python script coverage report after installing the locked
 tools.  Root Make variables select the command and output paths; the shared target does not set a
 percentage policy.  Keep source scope in canonical tool configuration and distinguish script
-coverage from dbt SQL behavior.  See the
-[coverage guide](docs/TESTING.md#python-coverage-reporting).
+coverage from dbt SQL behavior.  See the [coverage guide].
 
 Native `[tool.pytest]` configuration and the development pytest range live in `pyproject.toml`.
 Keep shared runner defaults separate from this repository's `qa/` discovery and explicitly selected
-installation suite.  Use the [testing guide](docs/TESTING.md) for those boundaries.
+installation suite.  Use the [testing guide] for those boundaries.
 
 ## Source and Documentation Style
 
@@ -65,7 +64,11 @@ Use file headers with the filename, project identity, copyright, purpose, respon
 maintainer notes.  Use HTML comments in Markdown, hash comments in Python/TOML/YAML/Make and SQL
 comments in dbt SQL.  Preserve executable docstrings; do not add comments to JSON, generated
 `uv.lock`, `LICENSE`, `NOTICE` or the single-value `.python-version` file.  Keep reference link
-definitions sorted by destination and prefer links to canonical guidance.
+definitions together at the bottom of each document and prefer links to canonical guidance.  Sort
+definitions lexicographically by destination URL or path exactly as written (case-sensitive), then
+by label as a tie-breaker, following Popo.  Preserve destination casing, fragments and encoding.
+Reuse Popo's reference labels for equivalent targets where feasible.  Keep table-of-contents anchors
+inline; retain inline syntax where a documented machine-readable contract requires it.
 
 `make file-headers` checks filename, directory/project identity, notice, purpose and maintenance
 sections with Popo's native templates.  `make automation-contracts` validates workflow YAML, local
@@ -74,10 +77,9 @@ guardrails profile and run through existing hooks and CI without adding an insta
 Strict data, generated locks, licensing documents and byte-verified frontmatter instructions have
 explicit preservation scopes; adding a file format requires a rule or a documented exception.
 
-Keep shared SQL, fixtures, model names and raw/output contracts comparable across
-the three orchestration demos. Consumers own profiles and orchestration metadata.
-Follow [Architecture](ARCHITECTURE.md), [Design](DESIGN.md) and the
-[testing guide](docs/TESTING.md) when choosing validation.
+Keep shared SQL, fixtures, model names and raw/output contracts comparable across the three
+orchestration demos.  Consumers own profiles and orchestration metadata.  Follow [Architecture],
+[Design][design guidance] and the [testing guide] when choosing validation.
 
 ## Make and Upstream Configuration
 
@@ -91,9 +93,9 @@ Mirror Popo's root-variable/include/project-target layout.  Shared rules remain 
 `.PHONY` immediately above each phony target.  Keep setup explicit and checks read-only.  Do not
 implicitly update copied files.
 
-Use the [intentional-difference register](DESIGN.md#intentional-differences-from-popo) when
-comparing Popo updates.  Prefer caller-selected commands or native policy settings for reusable
-behavior; preserve the documented runtime, source-package and consumer boundaries.
+Use the [intentional-difference register] when comparing Popo updates.  Prefer caller-selected
+commands or native policy settings for reusable behavior; preserve the documented runtime,
+source-package and consumer boundaries.
 
 `.make/source.mk` contains locally authored configurable source-export and release rules.  The root
 selects checkout, repository identity, package paths and output names for the source exporter; keep
@@ -106,7 +108,7 @@ adaptations.
 `.make/audit.mk` exposes explicit dependency-audit preparation and execution.  `make audit-setup`
 exports locked runtime requirements and installs isolated audit tools; `make audit` separately
 queries advisory services and retains failing findings.  Neither belongs to ordinary offline checks.
-Use [the audit guide](CI-CD-WORKFLOWS.md#dependency-audit) for paths, overrides and evidence limits.
+Use [the audit guide] for paths, overrides and evidence limits.
 
 `.make/upstream.json` records shared Make provenance; `upstream.json` records adopted editor, Git
 and GitHub configuration.  Preserve the pinned source revision, source hashes, adopted hashes and
@@ -127,17 +129,15 @@ dependencies.  Stage only the files or hunks needed for the intended change.
 
 ## Documentation Synchronization
 
-Use [shared Engineering guidance](docs/engineering.md) for development planning, release
-preparation, CI incident diagnosis and required-check transitions.  Keep this project's commands,
-consumer contracts, branch routes and publication decisions in local policy; link shared procedures
-instead of maintaining duplicate checklists.
+Use [shared Engineering guidance] for development planning, release preparation, CI incident
+diagnosis and required-check transitions.  Keep this project's commands, consumer contracts, branch
+routes and publication decisions in local policy; link shared procedures instead of maintaining
+duplicate checklists.
 
-Update the README and `Unreleased` changelog for user-visible changes. Keep
-[configuration](docs/CONFIGURATION.md) aligned with project metadata and model
-contracts, [testing](docs/TESTING.md) with Make and pytest, and the
-[workflow map](CI-CD-WORKFLOWS.md) with `.github/`. Record completed release
-validation separately from current roadmap work. Run `make docs-markdown` and
-verify factual claims against their canonical sources.
+Update the README and `Unreleased` changelog for user-visible changes.  Keep [configuration] aligned
+with project metadata and model contracts, [testing][testing guide] with Make and pytest, and the
+[workflow map] with `.github/`.  Record completed release validation separately from current roadmap
+work.  Run `make docs-markdown` and verify factual claims against their canonical sources.
 
 ## Release Policy
 
@@ -146,7 +146,7 @@ verify factual claims against their canonical sources.
 preparation does not introduce Python wheels, source distributions or package-registry publication.
 
 Move agreed release changes from `Unreleased` into a dated changelog entry and add a versioned
-record to the [release archive](docs/releases/README.md).  Follow Popo's record structure:
+record to the [release archive].  Follow Popo's record structure:
 highlights, scope, compatibility (breaking changes and deprecations), support, validation,
 deployment/rollback and limitations.  Write released-form records when requested and preserve
 historical evidence.
@@ -167,10 +167,22 @@ Integrate through reviewed PRs.  Separately authorized annotated tags must match
 version and be reachable from the default branch.  CD validates and exports that commit, retains
 source artifacts and checksums, and never publishes on a tag push.  Optional GitHub publication
 requires separately authorized manual opt-in, the repository variable and a protected release
-environment.  See the [workflow map](CI-CD-WORKFLOWS.md#optional-publication) for exact gates; no
-hosted settings or publication are established by these files.
+environment.  See the [workflow map][optional publication] for exact gates; no hosted settings or
+publication are established by these files.
 
 After integration, update consumer archives and pins together.  Restore a prior reviewed bundle,
 matching pin and compatible environment for rollback.  Preserve existing tags and warehouse data.
 Version independently from orchestration demos; no fixed deprecation window, stable support period
 or backport promise is made.
+
+[architecture]: ARCHITECTURE.md
+[workflow map]: CI-CD-WORKFLOWS.md
+[the audit guide]: CI-CD-WORKFLOWS.md#dependency-audit
+[optional publication]: CI-CD-WORKFLOWS.md#optional-publication
+[design guidance]: DESIGN.md
+[intentional-difference register]: DESIGN.md#intentional-differences-from-popo
+[configuration]: docs/CONFIGURATION.md
+[testing guide]: docs/TESTING.md
+[coverage guide]: docs/TESTING.md#python-coverage-reporting
+[shared Engineering guidance]: docs/engineering.md
+[release archive]: docs/releases/README.md
