@@ -23,7 +23,7 @@ FORMAT_TARGETS ?= format-python
 FORMAT_CHECK_TARGETS ?= format-python-check
 LINT_TARGETS ?= lint-python
 FIX_TARGETS ?= fix-python
-PRE_COMMIT_CHECK_TARGETS ?= lint self-check release-records
+PRE_COMMIT_CHECK_TARGETS ?= lock-check lint self-check release-records
 CHECK_RELEASE_TARGETS ?= check docs-markdown release-changelog release-metadata test-installation
 
 ### Python and Locked Setup ###
