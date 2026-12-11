@@ -18,6 +18,9 @@ Maintainer Notes
 
 - [Check Selection](#check-selection)
 - [Test Layers](#test-layers)
+  - [Default Regression Suite](#default-regression-suite)
+  - [Source Installation](#source-installation)
+  - [Consumer Policy Acceptance](#consumer-policy-acceptance)
 - [Python Coverage Reporting](#python-coverage-reporting)
 - [Artifact Evidence](#artifact-evidence)
 - [Evidence Limits](#evidence-limits)
@@ -32,7 +35,7 @@ Maintainer Notes
 | Documentation | `make docs-markdown release-records` and verify claims against sources |
 | Models or raw/output contract | `make test demo` and affected consumer migration suites |
 | Copied configuration | `make check-upstream-manifests` |
-| Workflow | `make github-actions-pins self-check` and `actionlint` when available |
+| Workflow | `make github-actions-pins automation-contracts actionlint`; install `actionlint` explicitly |
 | Export or consumer installation | `make test-installation`; supply `ARTIFACT_DIR` for existing artifacts |
 | Inventory tooling | `make sbom-setup sbom` and inspect runtime/tool separation |
 | Audit orchestration | `make test TEST_ARGS="-k audit"`; advisory queries remain separate |
@@ -49,6 +52,8 @@ consumer directory, preserve reporting failures and verify that no environment o
 
 ## Test Layers
 
+### Default Regression Suite
+
 Canonical native `[tool.pytest]` settings require pytest 9.1 or newer; the development requirement
 is `>=9.1.1,<10`.  `testpaths = ["qa"]` selects the default suite, and `norecursedirs = ["e2e"]`
 keeps source-installation tests opt-in.  Explicit test paths still select that suite through Make.
@@ -64,20 +69,30 @@ setup input validation and PR routing scripts without installing tools or contac
 coverage includes multiline dependency-cache inputs, nested project paths, literal globs, CRLF/blank
 lines and rejection of empty cache selections before tool setup.  `qa/test_delivery.py` executes the
 actual CD tag-selection shell in disposable Git repositories, covering valid tags, lightweight tags,
-invalid versions and commits outside default-branch history.  It never publishes or mutates checkout
-tags.  Audit fixtures reject environment reuse and missing requirements, dispatch a substitute
-auditor without installing tools, and retain reports and failures without querying advisory
-services.
+invalid versions, development-only commits and commits outside configured release-branch history.
+It never publishes or mutates checkout tags.  Audit fixtures reject environment reuse and missing
+requirements, dispatch a substitute auditor without installing tools, and retain reports and
+failures without querying advisory services.
+
+### Source Installation
 
 `qa/e2e/` is opt-in and excluded from default discovery.  `make test-installation` selects its
 source-installation test explicitly; `make test-full` runs both default and installation suites.
 `qa/conftest.py` supplies `--artifact-dir` and builds a temporary committed export only when no
 artifact directory was supplied.  `make check-release` includes this installation boundary.
 
-`qa/test_policy_contracts.py` exercises the public Popo CLI with isolated consumer configuration. It
-accepts a fictional project identity and preserved strict data, rejects broken header identity,
+### Consumer Policy Acceptance
+
+`qa/test_policy_contracts.py` exercises the public Popo CLI with isolated consumer configuration.
+It accepts a fictional project identity and preserved strict data, rejects broken header identity,
 purpose and maintenance sections, and validates local action inputs/targets without running their
 shell commands.  Successful validation leaves the fixture bytes unchanged.
+
+The release adapter and generic history checker share one implementation of version normalization,
+dated records and archive consistency.  Regression tests cover both adapter behavior and standalone
+or module entry points.  The PR history checker also runs with site packages disabled, preserving
+its standard-library-only setup boundary.  Native boundary-policy fixtures also reject third-party
+and adapter imports without executing them; YAML policy fixtures exercise both supported suffixes.
 
 ## Python Coverage Reporting
 

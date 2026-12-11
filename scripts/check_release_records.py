@@ -60,9 +60,7 @@ def check_records(
     """
     root = root.resolve()
     if candidate is not None:
-        candidate = candidate.removeprefix('v')
-        if re.fullmatch(VERSION_PATTERN, candidate) is None:
-            raise ValueError('Candidate must use [v]MAJOR.MINOR.PATCH')
+        candidate = normalize_version(candidate)
     changelog = (root / 'CHANGELOG.md').read_text(encoding='utf-8')
     entries = re.findall(
         rf'^## \[(v?{VERSION_PATTERN})\] - ([0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}})\s*$',
@@ -93,6 +91,31 @@ def check_records(
     if candidate is not None and candidate not in versions:
         raise ValueError(f'CHANGELOG.md has no dated section for {candidate}')
     return versions
+
+
+def normalize_version(version: str) -> str:
+    """
+    Normalize an optional version prefix and reject non-release versions.
+
+    Parameters
+    ----------
+    version : str
+        Three-component semantic version, optionally prefixed with ``v``.
+
+    Returns
+    -------
+    str
+        Validated version without its optional prefix.
+
+    Raises
+    ------
+    ValueError
+        If the version does not use the release format.
+    """
+    normalized = version.removeprefix('v')
+    if re.fullmatch(VERSION_PATTERN, normalized) is None:
+        raise ValueError('Release version must use [v]MAJOR.MINOR.PATCH')
+    return normalized
 
 
 def main() -> None:

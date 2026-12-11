@@ -14,6 +14,8 @@
 """Exercise historical release records using disposable source trees."""
 
 import importlib.util
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -64,6 +66,25 @@ def test_records_accept_unrelated_project_and_historical_versions(
     Validate all dated entries without comparing them to a current version.
     """
     assert RECORDS.check_records(history, 'v1.2.0') == {'1.2.0', '1.1.0'}
+
+
+def test_records_cli_needs_only_the_standard_library(history: Path) -> None:
+    """Keep the setup-only PR gate independent of Popo and project installs."""
+    result = subprocess.run(
+        [
+            sys.executable,
+            '-S',
+            str(SCRIPT),
+            '--root',
+            str(history),
+            '--candidate',
+            'v1.2.0',
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 @pytest.mark.parametrize(

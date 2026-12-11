@@ -33,7 +33,15 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
-No unreleased changes.
+- Use native Popo Python boundaries for the standalone release-history helper and cover both YAML
+  workflow/action suffixes consistently in automation, safety, headers and provenance policy.
+- Align maintained Markdown navigation, ownership, community guidance and release structure with
+  Popo; reuse shared Engineering procedures and reference conventions while preserving
+  source-package contracts and historical evidence.  Replace duplicated Make guidance with links to
+  owning guides.
+- Consolidate release-history validation behind a shared project-neutral checker, retaining the dbt
+  version adapter and standard-library-only PR gate.
+- Expose Popo workflow linting through `make actionlint` without implicit tool installation.
 
 ## [0.1.4] - 2026-12-11
 

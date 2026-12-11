@@ -14,12 +14,13 @@ Maintainer Notes
 - Keep behavior and documentation aligned with canonical project sources.
 -->
 
-# Configuration
+# Configuration Reference
 
 - [Runtime and Environment](#runtime-and-environment)
 - [Contributor Command Overrides](#contributor-command-overrides)
 - [Source Export Configuration](#source-export-configuration)
 - [Repository Policy](#repository-policy)
+- [Output and Explanation](#output-and-explanation)
 - [Warehouse and Partition](#warehouse-and-partition)
 - [Raw and Output Contract](#raw-and-output-contract)
 - [Consumer Pins and Releases](#consumer-pins-and-releases)
@@ -64,6 +65,7 @@ for a local environment or another source-package consumer.
 | `DEPENDENCY_VERIFY_COMMAND`, `DEPENDENCY_REPORT_COMMAND`, `DEPENDENCY_CHECK_TARGETS` | Read-only compatibility verification and test composition |
 | `DEMO_COMMAND` | Project-specific fixture verification |
 | `LOCK_CHECK_COMMAND` | Read-only dependency-lock validation |
+| `ACTIONLINT_COMMAND` | Native Popo wrapper for explicitly installed workflow linting |
 | `CHECK_TARGETS`, `CHECK_RELEASE_TARGETS` | Contributor and release check composition |
 | `SOURCE_REVISION`, `SOURCE_DIST_DIR` | Explicit immutable export commit and output directory |
 | `SOURCE_ROOT`, `SOURCE_REPOSITORY` | Source checkout and repository identity recorded in the pin |
@@ -124,9 +126,22 @@ retain their existing byte/consumer contracts.  Frontmatter instructions remain 
 upstream checksums.
 
 `tool.popo.automation` discovers workflow files, composite action metadata and auxiliary YAML.  Its
-native checker verifies parsed references, local action targets and caller inputs.  The same profile
-also checks immutable remote pins and copied-file provenance.  These checks inspect configuration
-and never run workflow shell code, install tools, stage files or refresh hashes.
+native checker verifies parsed references, local action targets and caller inputs.  Workflow and
+action discovery, workflow safety and provenance coverage recognize both `.yml` and `.yaml`.  Shared
+`*.y*ml` discovery globs cover either suffix without requiring files of both suffixes to exist.
+These are globs, not regular expressions: `*` can match more than the optional `a`.  Header rules
+use explicit `.yml`/`.yaml` pairs for precise classification and preserve each file's configured
+directory identity.
+
+The same profile checks immutable remote pins and copied-file provenance.  These checks inspect
+configuration without running workflow shell code, installing tools, staging files or refreshing
+hashes.
+
+`tool.popo.python-boundaries` uses Popo's native AST inspection to keep the release-history helper
+within an explicit standard-library import allowlist.  Third-party or dbt adapter dependencies fail
+without executing imports.  Review the allowlist when adding dependencies, including another
+standard library module.  Keep the separate site-packages-disabled CLI test: static import
+inspection does not resolve dynamic imports or establish runtime isolation.
 
 `tool.popo.dependencies` checks that `requirements/lowest.txt` pins the direct runtime lower bounds
 from canonical metadata.  The fixture mirrors the declared spelling, such as `duckdb==2.0.1`.  It is
@@ -136,6 +151,24 @@ Run `make dependency-policy file-headers automation-contracts` for focused valid
 establishes declared structure and interface consistency; verify actual local execution and hosted
 behavior separately.  The [shared Engineering guide] links planning and operational procedures;
 local configuration and commands remain authoritative here.
+
+## Output and Explanation
+
+After explicit `make install`, inspect the selected native policy from the checkout:
+
+```console
+uv run --no-sync python -m popo explain --profile guardrails
+uv run --no-sync python -m popo check-all --profile guardrails --format json
+```
+
+`explain` reports check selection without running the checks. Native JSON output reports check
+identifiers, diagnostics and pass/fail results. These commands inspect existing source and policy;
+they do not install tools, repair files or establish hosted enforcement. The [testing guide] owns
+command selection and evidence limits.
+
+The Make interface also runs local release-history and dbt metadata checks. The configured native
+profile does not implicitly replace them. Keep native validation separate from these source-package
+contracts and from report generation or advisory queries.
 
 ## Warehouse and Partition
 
@@ -173,5 +206,6 @@ spelling; dbt identifiers and archive/pin names retain their explicit values.  S
 [name normalization specification].  See [release policy] for delivery safeguards.
 
 [release policy]: ../CONTRIBUTING.md#release-policy
+[testing guide]: TESTING.md
 [shared Engineering guide]: engineering.md
 [name normalization specification]: https://packaging.python.org/en/latest/specifications/name-normalization/
