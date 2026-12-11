@@ -55,8 +55,7 @@ existing composition.
 Caller-selected commands keep these rules reusable without assuming package names, export filenames
 or test layouts.  The root selects `LOCK_CHECK_COMMAND`, `DIST_BUILD_COMMAND`,
 `RELEASE_CHANGELOG_COMMAND`, `RELEASE_RECORDS_COMMAND`, `CHECK_RELEASE_TARGETS` and the project
-test/demo commands.  See the
-[configuration reference](../docs/CONFIGURATION.md#contributor-command-overrides).
+test/demo commands.  See the [configuration reference].
 
 `make dist SOURCE_REVISION=FULL_COMMIT SOURCE_DIST_DIR=DIR` exports into an explicit directory.
 `make build` delegates to `dist`.  Neither target deletes unrelated artifacts, installs tools or
@@ -78,3 +77,5 @@ remain mandatory.
 Format and review copied files before recording adopted hashes.  Preserve their upstream source
 hashes and run `make check-upstream-manifests` afterward.  A whitespace edit changes a byte
 checksum; no check refreshes hashes automatically.
+
+[configuration reference]: ../docs/CONFIGURATION.md#contributor-command-overrides
