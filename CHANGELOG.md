@@ -33,6 +33,8 @@ compatibility, validation and recovery details.
 
 ## Unreleased
 
+- Align agent ownership and completion guidance, testing layers and native policy explanation with
+  Popo; link shared interface and release templates while retaining source-package-specific gates.
 - Align maintained Markdown navigation, contribution and security guidance, release-archive
   structure and reference conventions with Popo while preserving dbt-specific contracts and
   historical evidence.

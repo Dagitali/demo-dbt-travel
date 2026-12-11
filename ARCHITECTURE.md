@@ -52,11 +52,17 @@ flowchart LR
 | Harness | `scripts/demo.py` | Populate a dedicated raw warehouse and execute dbt offline |
 | Models and Contracts | `models/`, `tests/` | Staging, risk screening, aggregation and SQL/data contracts |
 | Exporter | `scripts/export_package.py` | Export selected committed paths with a checksum pin |
-| Release Gates | `scripts/check_release.py`, `scripts/check_release_records.py` | Validate current identity and versioned release history |
+| Release Metadata | `scripts/check_release.py` | Compare project, dbt and locked root versions using the shared history check |
+| Release History | `scripts/check_release_records.py` | Validate dated records and archive links without a project installation |
 | Regression Tests | `qa/` | Isolated model, export, automation and policy fixtures |
 | Installation Tests | `qa/e2e/`, `qa/conftest.py` | Consume selected artifacts outside the checkout |
 | Contributor Interface | `Makefile`, `.make/` | Project-selected commands and reusable orchestration |
 | Hosted Automation | `.github/` | Shared setup, CI, tagged delivery and optional evidence jobs |
+
+The shared release-history checker owns record discovery and consistency; the dbt adapter owns
+metadata alignment. Native Popo CLI checks own general repository policy. Root Make variables select
+these commands without coupling shared rules to dbt identifiers, interpreter paths or one consumer.
+The [configuration reference] documents supported overrides.
 
 ## Execution Flow
 

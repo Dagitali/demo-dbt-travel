@@ -45,8 +45,8 @@ distribution is outside this source package's delivery contract.
 The documented raw columns, model names, dbt variables, source-export options and pin fields are
 compatibility considerations.  Review accepted inputs, defaults, output contents and failure
 behavior together when changing them.  A stricter validator can affect consumers even when command
-names remain unchanged.  Python helpers execute from the checkout; they do not establish an
-installed library API.
+names remain unchanged. Use the [interface checklist] for compatibility and migration review.
+Python helpers execute from the checkout; they do not establish an installed library API.
 
 ### Source Package and Consumer Ownership
 
@@ -89,9 +89,9 @@ deleted before incremental insertion so replay incorporates corrections and remo
 deletions.  Null measurements remain explicit; weather screening indicates exposure rather than
 actual flight disruption.
 
-Model names, raw columns and SQL contracts are shared with three orchestration demos.  Validate
-migration suites in those repositories when changing the contract.  Standalone tests do not
-establish each consumer's compatibility independently.
+Model names, raw columns and SQL contracts are shared with downstream consumers. Validate their
+migration suites when changing the contract. Standalone tests do not establish each consumer's
+compatibility independently.
 
 ## Testing and Change Safety
 
@@ -121,14 +121,14 @@ by the consumer contract rather than importing another project's package or supp
 | Provenance | Preserve immutable source hashes and reviewed adaptations | Copied files appear in upstream manifests; authored Make modules remain locally maintained |
 
 The [configuration reference] owns inputs and overrides; the [workflow map] owns triggers,
-permissions and evidence limits.  An adjacent Popo checkout is a comparison source, not a runtime
-dependency.  No fixed release cadence or maintenance window is promised.
+permissions and evidence limits. Reference-project source informs reviewed conventions without
+becoming a runtime dependency on an adjacent checkout.  No fixed release cadence or maintenance window is promised.
 
 ## Decision Recording and Evolution
 
-Record accepted interface decisions in the owning maintained guide and changelog.  Keep reusable
-procedures linked through [engineering guidance]; keep version-specific evidence in the release
-archive.  Document intentional compatibility changes and migration requirements with their release.
+Record accepted interface decisions in the owning maintained guide and changelog. Keep reusable
+procedures linked through [engineering guidance] and the [interface checklist]; keep version-specific
+evidence in the release archive.  Document intentional compatibility changes and migration requirements with their release.
 
 ### Change Review
 
@@ -148,4 +148,5 @@ another release or operational checklist.
 [configuration reference]: docs/CONFIGURATION.md
 [testing guide]: docs/TESTING.md
 [engineering guidance]: docs/engineering.md
+[interface checklist]: https://github.com/Dagitali/engineering/blob/main/interfaces/evolution-checklist.md
 [Upstream provenance]: upstream.json

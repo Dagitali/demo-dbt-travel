@@ -116,7 +116,8 @@ Follow the [contributing guide] and [Code of Conduct].  Use the [support guide] 
 
 ## Documentation
 
-Use the [documentation index] for task-based navigation, owning guides and canonical sources.  The
+Use the [documentation index] for task-based navigation, owning guides and canonical sources.
+The [agent instructions] map ownership and validation duties for automated contributions. The
 [changelog] summarizes versioned changes; the [release archive] retains release-specific scope and
 validation.  [Roadmap] records active readiness work.
 
@@ -147,6 +148,7 @@ Run `make sbom-setup` to prepare separate locked runtime and inventory-tool envi
 sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
 separate from offline source checks.  See the [workflow guide].
 
+[agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
 [Workflow map]: CI-CD-WORKFLOWS.md
