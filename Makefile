@@ -1,5 +1,5 @@
 # Makefile
-# demo-travel-dbt
+# demo-dbt-travel
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
@@ -48,7 +48,7 @@ SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
 RELEASE_CHANGELOG_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-release-changelog
 RELEASE_RECORDS_COMMAND ?= $(PYTHON) scripts/check_release_records.py
 SOURCE_ROOT ?= .
-SOURCE_REPOSITORY ?= https://github.com/Dagitali/demo-travel-dbt
+SOURCE_REPOSITORY ?= https://github.com/Dagitali/demo-dbt-travel
 SOURCE_PREFIX ?= travel_analytics
 SOURCE_ARCHIVE_NAME ?= travel-analytics.tar.gz
 SOURCE_PIN_NAME ?= dbt-package.json

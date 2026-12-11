@@ -4,7 +4,7 @@ applyTo: "**/*.mmd,**/*.mermaid,**/*.md"
 
 <!--
 mermaid.instructions.md
-demo-travel-dbt/.github/instructions
+demo-dbt-travel/.github/instructions
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

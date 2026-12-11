@@ -1,6 +1,6 @@
 <!--
 TESTING.md
-demo-travel-dbt/docs
+demo-dbt-travel/docs
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 

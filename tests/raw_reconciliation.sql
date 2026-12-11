@@ -1,5 +1,5 @@
 -- raw_reconciliation.sql
--- demo-travel-dbt/tests
+-- demo-dbt-travel/tests
 --
 -- Copyright © 2026 Dagitali LLC. All rights reserved.
 --

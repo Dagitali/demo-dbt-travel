@@ -1,5 +1,5 @@
 # export_package.py
-# demo-travel-dbt/scripts
+# demo-dbt-travel/scripts
 #
 # Copyright © 2026 Dagitali LLC. All rights reserved.
 #
@@ -39,7 +39,7 @@ def export(
     output: Path,
     *,
     root: Path = ROOT,
-    repository: str = 'https://github.com/Dagitali/demo-travel-dbt',
+    repository: str = 'https://github.com/Dagitali/demo-dbt-travel',
     prefix: str = 'travel_analytics',
     archive_name: str = 'travel-analytics.tar.gz',
     pin_name: str = 'dbt-package.json',
@@ -139,7 +139,7 @@ def main() -> None:
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument(
-        '--repository', default='https://github.com/Dagitali/demo-travel-dbt'
+        '--repository', default='https://github.com/Dagitali/demo-dbt-travel'
     )
     parser.add_argument('--prefix', default='travel_analytics')
     parser.add_argument('--archive-name', default='travel-analytics.tar.gz')
