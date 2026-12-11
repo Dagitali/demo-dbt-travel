@@ -42,6 +42,7 @@ and release policy; [Support] owns help and maintenance expectations.
 | Set up contributor tools | [development workflow] |
 | Configure inputs or override commands | [Configuration reference] |
 | Understand ownership and data flow | [Architecture] and [Design] |
+| Assess affected sources and validation | [change-impact map] |
 | Select focused tests and interpret results | [Testing] |
 | Export a committed source bundle | [consumer export procedure] |
 | Validate the selected bundle in a consumer | [installation guide] |
@@ -101,6 +102,7 @@ authoritative.
 
 [agent instructions]: ../AGENTS.md
 [Architecture]: ../ARCHITECTURE.md
+[change-impact map]: ../ARCHITECTURE.md#change-impact-and-sources-of-truth
 [Changelog]: ../CHANGELOG.md
 [Workflow map]: ../CI-CD-WORKFLOWS.md
 [installation guide]: ../CI-CD-WORKFLOWS.md#disposable-installation
