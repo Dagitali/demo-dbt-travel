@@ -108,9 +108,9 @@
       "path": ".github/workflows/cd.yml",
       "upstreamPath": ".github/workflows/cd.yml",
       "upstreamSha256": "0733db74826d0ef78d8a1702a6e98065ecf2f8c3dc128605bc6c97705e3c517c",
-      "sha256": "92bb2a07de8710c1b03b95142eb5d7b56e1d928641ff059ae3ea5f1278d8478b",
+      "sha256": "a1f8b8be723f756fc3352e8dc8167dabe61eadeda932589f3ec7a413353dcc84",
       "customization": {
-        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source.",
+        "reason": "Preserve tagged-source and opt-in publication gates while testing the exact exported bundle and inventorying the isolated locked runtime. Align header responsibilities, maintenance boundaries and reference guidance with the pinned Popo source; retain existing executable configuration. Update adopted project identity and repository links for the demo-dbt-travel rename; preserve the immutable upstream source. Validate tag ancestry against the configurable release branch (main by default), independently of the default development branch, and report failed tag gates explicitly.",
         "owner": "Dagitali maintainers",
         "reviewedOn": "2026-12-11",
         "reviewBy": "2027-03-11"

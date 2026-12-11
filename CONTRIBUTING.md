@@ -169,11 +169,11 @@ generator/runtime separation.  CD tests its exported bundle and validates a runt
 preparing delivery checksums.
 
 Integrate through reviewed PRs.  Separately authorized annotated tags must match the canonical
-version and be reachable from the default branch.  CD validates and exports that commit, retains
-source artifacts and checksums, and never publishes on a tag push.  Optional GitHub publication
-requires separately authorized manual opt-in, the repository variable and a protected release
-environment.  See the [workflow map][optional publication] for exact gates; no hosted settings or
-publication are established by these files.
+version and be reachable from the configured release branch (`main` by default).  CD validates and
+exports that commit, retains source artifacts and checksums, and never publishes on a tag push.
+Optional GitHub publication requires separately authorized manual opt-in, the repository variable
+and a protected release environment.  See the [workflow map][optional publication] for exact gates;
+no hosted settings or publication are established by these files.
 
 After integration, update consumer archives and pins together.  Restore a prior reviewed bundle,
 matching pin and compatible environment for rollback.  Preserve existing tags and warehouse data.

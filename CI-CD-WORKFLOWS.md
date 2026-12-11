@@ -123,10 +123,12 @@ Python standard library and needs no installed project dependencies.
 
 ## Tagged Source Delivery
 
-CD accepts an existing annotated `vMAJOR.MINOR.PATCH` tag whose commit is reachable from the
-repository's default branch.  It checks out that commit, runs `make check demo docs-markdown
-release-changelog release-metadata RELEASE_VERSION=TAG`, then exports that same commit through `make
-dist SOURCE_REVISION=COMMIT`. `SOURCE_DIST_DIR` selects the output location.  Release checks align
+CD accepts an existing annotated `vMAJOR.MINOR.PATCH` tag whose commit is reachable from the release
+branch (`main` by default, configurable through the `RELEASE_BRANCH` repository variable).  This is
+independent of the repository's default development branch.  It checks out that commit, runs `make
+check demo docs-markdown release-changelog release-metadata
+RELEASE_VERSION=TAG`, then exports that same commit through `make dist
+SOURCE_REVISION=COMMIT`. `SOURCE_DIST_DIR` selects the output location.  Release checks align
 project, dbt and locked versions and require a dated changelog entry, versioned release record and
 archive link.  CD then runs `make test-installation ARTIFACT_DIR=DIR` against that exact export
 before uploading it; a missing or invalid supplied bundle is never rebuilt.
