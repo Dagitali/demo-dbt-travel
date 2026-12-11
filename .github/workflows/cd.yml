@@ -8,7 +8,7 @@
 # Validated tagged-source delivery and optional GitHub publication.
 #
 # Responsibilities
-# - Validate an existing annotated version tag on the default branch history.
+# - Validate an existing annotated version tag on the configured release branch history.
 # - Export once, test that source bundle and attach checksums and a runtime SBOM.
 # - Optionally create a GitHub Release from those validated artifacts.
 #
@@ -47,7 +47,7 @@ on:
 permissions: {}
 env:
   RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
-  DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+  RELEASE_BRANCH: ${{ vars.RELEASE_BRANCH || 'main' }}
   SOURCE_DIST_DIR: dist
   RELEASE_ARTIFACT_NAME: release-artifacts
   ARTIFACT_RETENTION_DAYS: '14'
@@ -80,9 +80,15 @@ jobs:
             echo 'Release tag must use vMAJOR.MINOR.PATCH' >&2
             exit 1
           fi
-          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          if [[ "$(git cat-file -t "refs/tags/$RELEASE_TAG")" != tag ]]; then
+            echo "Release tag $RELEASE_TAG must be annotated" >&2
+            exit 1
+          fi
           tagged_commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
-          git merge-base --is-ancestor "$tagged_commit" "refs/remotes/origin/$DEFAULT_BRANCH"
+          if ! git merge-base --is-ancestor "$tagged_commit" "refs/remotes/origin/$RELEASE_BRANCH"; then
+            echo "Release tag $RELEASE_TAG must be reachable from release branch $RELEASE_BRANCH" >&2
+            exit 1
+          fi
           echo "tag_object=$(git rev-parse "refs/tags/$RELEASE_TAG")" >> "$GITHUB_OUTPUT"
           git checkout --detach "$tagged_commit"
       - name: Set up project
