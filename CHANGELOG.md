@@ -20,16 +20,48 @@ Versioned changes are summarized here; the [release archive][release notes archi
 compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
+- [\[0.1.3\] - 2026-12-11](#013---2026-12-11)
+  - [Fixed](#fixed)
+  - [Changed](#changed)
+- [\[0.1.2\] - 2026-12-11](#012---2026-12-11)
+- [\[0.1.1\] - 2026-12-11](#011---2026-12-11)
 - [\[0.0.0\] - 2026-12-11](#000---2026-12-11)
   - [Added](#added)
-  - [Changed](#changed)
+  - [Changed](#changed-1)
 
 ## Unreleased
 
+No unreleased changes.
+
+## [0.1.3] - 2026-12-11
+
+### Fixed
+
+- Synchronize `uv.lock` with the accepted `cyclonedx-bom==9.0.2` SBOM group, restoring locked setup
+  in local development and GitHub Actions without relaxing `--locked`.
+- Raise the canonical dbt-duckdb minimum to `>=1.11.1,<2`, matching the intended
+  `dbt-duckdb==1.11.1` minimum fixture, with reviewed copied-file provenance.
+- Align canonical project, dbt package and locked root versions at `0.1.3`; earlier `v0.1.1` and
+  `v0.1.2` tags retained preparation metadata at `0.0.0`.
+
+### Changed
+
+- Include offline lock consistency in the repository Pre-Commit gate.
+- Record the existing `v0.1.1` and `v0.1.2` tag scopes and their known metadata/lock limitations.
 - Align documentation navigation, support guidance and roadmap readiness with Popo's structure;
   clarify shared/local ownership and link canonical procedures instead of duplicating checklists.
 - Expand document-local Markdown reference links, reuse Popo reference labels where targets match,
   and sort footer definitions by exact destination and then label.
+
+## [0.1.2] - 2026-12-11
+
+- Updated the SBOM tool declaration to `cyclonedx-bom==9.0.2`.  The tagged lockfile still recorded
+  7.2.2, so locked setup failed; v0.1.3 repairs the inconsistency.
+
+## [0.1.1] - 2026-12-11
+
+- Updated the minimum constraint fixture to dbt-duckdb 1.11.1 while canonical metadata retained
+  `>=1.9,<2`.  Version 0.1.3 aligns the canonical minimum with 1.11.1 and records its provenance.
 
 ## [0.0.0] - 2026-12-11
 

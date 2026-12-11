@@ -19,6 +19,9 @@ Maintainer Notes
 Release records describe scope, compatibility, validation and recovery.  See the [changelog] for
 concise history and the [release policy] for preparation steps.
 
+- [v0.1.3](v0.1.3.md) — 2026-12-11: Locked setup, minimum-constraint/provenance and release-version repairs.
+- [v0.1.2](v0.1.2.md) — 2026-12-11: Historical SBOM declaration update; records its stale-lock limitation.
+- [v0.1.1](v0.1.1.md) — 2026-12-11: Historical fixture-only update; records the supported-minimum mismatch.
 - [v0.0.0](v0.0.0.md) — 2026-12-11: Initial `demo-dbt-travel` release with shared dbt models,
   deterministic source delivery, isolated consumer tests and configurable contributor/CI tooling.
 
@@ -27,10 +30,10 @@ concise history and the [release policy] for preparation steps.
 
 ## Evidence Boundaries
 
-The initial release is documented in released form at the maintainer's request.  The date identifies
-this prepared release record; it is not a verified tag or publication date.  Validation entries
-identify the source and environment tested.  Local results do not establish hosted job success,
-publication or downstream adoption.
+Prepared releases are documented in released form at the maintainer's request.  Historical tag
+records identify their source commits; prepared release dates do not establish publication.
+Validation entries identify the source and environment tested.  Local results do not establish
+hosted job success, publication or downstream adoption.
 
 ## Maintaining the Archive
 
