@@ -28,6 +28,7 @@ concise history and the [release policy] for preparation steps.
 
 ## 0.1 Series
 
+- [v0.1.5](v0.1.5.md) — 2026-12-11: Shared release validation, native guardrail coverage and Markdown alignment.
 - [v0.1.4](v0.1.4.md) — 2026-12-11: Release-branch tag validation and explicit CD gate diagnostics.
 - [v0.1.3](v0.1.3.md) — 2026-12-11: Locked setup, minimum-constraint/provenance and release-version repairs.
 - [v0.1.2](v0.1.2.md) — 2026-12-11: Historical SBOM declaration update; records its stale-lock limitation.
