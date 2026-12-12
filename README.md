@@ -56,8 +56,9 @@ stacks, including how transformation, orchestration and analysis tools work toge
 
 ## Release Status
 
-Version **0.1.4** (2026-12-11) repairs CD release-tag validation when the default branch is used for
-development. The [release notes] and [release archive] record version-specific scope and validation.
+Version **0.1.5** (2026-12-11) consolidates release validation, expands native guardrail coverage
+and aligns maintained Markdown with Popo. The [release notes] and [release archive] record scope
+and validation.
 
 This project is pre-1.0. Review the [changelog] before updating a consumer pin and the [support guide]
 for maintenance expectations. The [release policy] distinguishes prepared source, validated artifacts,
@@ -204,4 +205,4 @@ separate from offline source checks.  See the [workflow guide].
 [coverage guide]: docs/TESTING.md#python-coverage-reporting
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
-[release notes]: docs/releases/v0.1.4.md
+[release notes]: docs/releases/v0.1.5.md
