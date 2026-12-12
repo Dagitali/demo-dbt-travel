@@ -28,19 +28,25 @@ priorities here.
 
 ## Current Foundations
 
-Shared dbt weather models, synthetic correction/deletion replay, deterministic source exports and
-locked Python tooling form the v0.0.0 baseline.  Shared guardrails, disposable consumer
-installation, dependency-boundary checks, Python coverage and isolated audit/inventory interfaces
-support it.  [Architecture] describes ownership and execution; [Design] records reusable conventions
-and intentional consumer boundaries.
+- Shared dbt transformations with synthetic incremental replay, correction and deletion fixtures.
+- Deterministic committed-source exports with reviewed revision and checksum pins.
+- Locked contributor tools, native repository guardrails and reusable Make interfaces.
+- Default regression checks and separate disposable consumer installation tests.
+- Isolated dependency-boundary, coverage, advisory-audit and runtime-inventory interfaces.
+- Maintained Markdown guides, shared procedures and version-specific release records.
+
+These describe the current source.  Consult the [release archive] before assuming that a particular
+tag contains every capability in the development line.  [Architecture] owns component boundaries;
+[Design] records the compatibility and configuration choices.
 
 ## Near-Term Review
 
-- Collect hosted Linux/macOS results before claiming those platform checks passed.
+- Review hosted platform and dependency-boundary results before extending compatibility claims.
 - Validate each revised bundle in its owning consumer before updating archives and pins.
 - Maintain copied configuration provenance and review dependency/tool updates.
 - Keep commands, configuration, diagnostics and documentation synchronized using
-  [shared Engineering guidance].  Prioritize small, sanitized reproductions of demonstrated gaps.
+  [shared Engineering guidance]. Use the [interface checklist] to assess compatibility changes and
+  prioritize small, sanitized reproductions of demonstrated consumer gaps.
 
 ## Before Broader Publication
 
@@ -48,9 +54,10 @@ Export and test the final reviewed source commit; the archive and pin must ident
 Review annotated-tag delivery and configure the required publication protections before enabling
 optional GitHub publication.  The [release policy] and [workflow map] own those gates.
 
-New publication destinations, broader platform claims and stable maintenance commitments need
-explicit scope decisions and evidence.  Existing workflow declarations do not authorize publication
-or establish hosted protection.  No package-index publication is configured.
+Additional publication destinations require explicit scope, ownership and artifact-installation
+evidence. Before claiming stable support, define the compatibility boundary, deprecation policy and
+representative consumer validation. The [support guide] owns current maintenance expectations.
+Workflow declarations do not establish hosted protections; no package-index publication is configured.
 
 ## Future Opportunities
 
@@ -64,5 +71,7 @@ formats are separate proposals rather than implied release commitments.
 [release policy]: CONTRIBUTING.md#release-policy
 [Design]: DESIGN.md
 [README]: README.md
+[support guide]: SUPPORT.md
 [shared Engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
+[interface checklist]: https://github.com/Dagitali/engineering/blob/main/interfaces/evolution-checklist.md

@@ -20,6 +20,7 @@ Maintainer Notes
 - [Start Here](#start-here)
 - [Validate Documentation](#validate-documentation)
 - [Guides](#guides)
+- [Topic Indexes](#topic-indexes)
 - [Related Repository Documents](#related-repository-documents)
 - [Canonical Sources](#canonical-sources)
 
@@ -38,15 +39,19 @@ and release policy; [Support] owns help and maintenance expectations.
 
 | Need | Document |
 | --- | --- |
-| Run the standalone demo | [Project overview] |
-| Set up contributor tools | [development workflow] |
+| Choose a starting point | [Getting started] |
+| Run the standalone demo | [Quickstart] |
+| Set up contributor tools | [Developer onboarding] and [development setup] |
 | Configure inputs or override commands | [Configuration reference] |
 | Understand ownership and data flow | [Architecture] and [Design] |
 | Assess affected sources and validation | [change-impact map] |
 | Select focused tests and interpret results | [Testing] |
 | Export a committed source bundle | [consumer export procedure] |
 | Validate the selected bundle in a consumer | [installation guide] |
-| Plan implementation or diagnose CI failures | [engineering guidance] |
+| Coordinate implementation and review | [Change management] and [engineering guidance] |
+| Substantiate a technical claim | [Evidence inventory template] |
+| Work with an automated agent | [agent instructions], [agent workflow] and [task templates] |
+| Diagnose CI failures | [engineering guidance] |
 | Prepare a release | [release policy] and [release archive] |
 | Inspect changes and future scope | [Changelog] and [Roadmap] |
 | Get help or report a sensitive issue | [Support] and [security policy] |
@@ -76,6 +81,12 @@ Documentation and configured workflows do not establish a tag, publication or co
 - [Workflow map]: triggers, setup, permissions, compatibility checks and guarded source delivery.
 - [engineering guidance]: shared procedures and locally owned policy boundaries.
 - [release archive]: versioned compatibility, validation and recovery records.
+
+## Topic Indexes
+
+- The [release archive] groups version-specific compatibility, validation and recovery records.
+- [engineering guidance] indexes shared planning, agent collaboration, release and incident-response
+  procedures and identifies the local guides that own this repository's policy.
 
 ## Related Repository Documents
 
@@ -108,11 +119,13 @@ authoritative.
 [installation guide]: ../CI-CD-WORKFLOWS.md#disposable-installation
 [Code of Conduct]: ../CODE_OF_CONDUCT.md
 [Contributing]: ../CONTRIBUTING.md
-[development workflow]: ../CONTRIBUTING.md#development-workflow
+[development setup]: ../CONTRIBUTING.md#development-setup
 [release policy]: ../CONTRIBUTING.md#release-policy
 [documentation conventions]: ../CONTRIBUTING.md#source-and-documentation-style
 [Design]: ../DESIGN.md
 [Project overview]: ../README.md
+[Getting started]: ../README.md#getting-started
+[Quickstart]: ../README.md#quick-start
 [consumer export procedure]: ../README.md#reproducible-consumer-export
 [Roadmap]: ../ROADMAP.md
 [security policy]: ../SECURITY.md
@@ -120,4 +133,9 @@ authoritative.
 [Configuration reference]: CONFIGURATION.md
 [Testing]: TESTING.md
 [engineering guidance]: engineering.md
+[agent workflow]: https://github.com/Dagitali/engineering/blob/main/development/agent-assisted-workflow.md
+[Developer onboarding]: https://github.com/Dagitali/engineering/blob/main/development/onboarding.md
+[Change management]: https://github.com/Dagitali/engineering/blob/main/playbooks/change-management.md
+[task templates]: https://github.com/Dagitali/engineering/blob/main/templates/development-task.md
+[Evidence inventory template]: https://github.com/Dagitali/engineering/blob/main/templates/evidence-inventory.md
 [release archive]: releases/README.md

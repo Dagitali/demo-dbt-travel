@@ -12,7 +12,7 @@
 # - Keep this version aligned with pyproject.toml.
 
 name: travel_analytics
-version: '0.1.4'
+version: '0.1.5'
 config-version: 2
 profile: travel
 model-paths: [models]

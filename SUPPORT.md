@@ -28,8 +28,9 @@ Maintainer Notes
 ### Supported Surface
 
 The documented source-checkout commands, exported dbt package and raw/model contracts form the
-supported surface.  Consumers own orchestration, credentials, warehouse profiles and operations.
-Consult the [configuration reference] for inputs and the [architecture] for ownership boundaries.
+supported surface.  Python helpers implement checkout tooling; they are not an installed library
+API.  Consumers own orchestration, credentials, warehouse profiles and operations.  Consult the
+[configuration reference] for supported inputs and the [architecture] for ownership boundaries.
 
 ### Supported Versions
 
@@ -46,8 +47,8 @@ compatibility and maintenance of an older release are separate decisions; see
 - Follow the [security policy] for sensitive reports.
 - Follow the [Code of Conduct] for participation concerns.
 
-Reports must omit credentials, personal travel records, private warehouse data and confidential
-incident evidence.  Request an appropriate private channel for sensitive material.
+Reports must omit credentials, private source, personal information, operational data and
+confidential incident evidence.  Request an appropriate private channel for sensitive material.
 
 ## What to Include
 
@@ -63,9 +64,9 @@ own installation or migration result rather than infer it from this repository's
 
 ## Maintenance Expectations
 
-This educational project is pre-1.0.  Review compatibility changes before updating a consumer pin.
-No response deadline, backport period or stable support window is promised.  Consumer deployment,
-credential management, warehouse operations and consumer CI remain consumer responsibilities.
+This project is pre-1.0.  Review compatibility changes before updating a consumer pin.  No response
+deadline, backport period or stable support window is promised.  Consumer deployment, credential
+management, warehouse operations and consumer CI remain consumer responsibilities.
 
 The [release policy] owns release classification, validation and recovery.  The [workflow map]
 describes configured automation; those declarations do not establish successful hosted execution,

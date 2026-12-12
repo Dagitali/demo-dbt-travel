@@ -23,8 +23,14 @@ import argparse
 import re
 import tomllib
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import yaml
+
+if TYPE_CHECKING or __package__:
+    from .check_release_records import check_records, normalize_version
+else:
+    from check_release_records import check_records, normalize_version
 
 # SECTION: CONSTANTS
 
@@ -59,11 +65,7 @@ def check_release(
     OSError, tomllib.TOMLDecodeError, yaml.YAMLError
         If required inputs cannot be read or parsed.
     """
-    if not re.fullmatch(
-        r'v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version
-    ):
-        raise ValueError('Release version must use [v]MAJOR.MINOR.PATCH')
-    expected = version.removeprefix('v')
+    expected = normalize_version(version)
     project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
     dbt = yaml.safe_load((root / 'dbt_project.yml').read_text())
     lock = tomllib.loads((root / 'uv.lock').read_text())
@@ -84,12 +86,7 @@ def check_release(
         or locked[0]['version'] != expected
     ):
         raise ValueError('Project, dbt and locked root versions must match the release')
-    record = root / 'docs' / 'releases' / f'v{expected}.md'
-    if not record.is_file():
-        raise ValueError(f'Missing release record: {record.relative_to(root)}')
-    index = (root / 'docs' / 'releases' / 'README.md').read_text()
-    if f'(v{expected}.md)' not in index:
-        raise ValueError('Release archive must link the versioned release record')
+    check_records(root, expected)
 
 
 def main() -> None:

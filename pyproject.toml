@@ -21,7 +21,7 @@
 
 [project]
 name = "demo-dbt-travel"
-version = "0.1.4"
+version = "0.1.5"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
@@ -93,6 +93,7 @@ addopts = ["-ra", "--import-mode=importlib", "--strict-config", "--strict-marker
 checks = [
   "check-docs",
   "check-python-source",
+  "check-python-boundaries",
   "check-required-files",
   "check-file-headers",
   "check-automation-contracts",
@@ -130,7 +131,7 @@ required = [
   "upstream.json",
 ]
 [tool.popo.safety]
-workflow-globs = [".github/workflows/*.yml"]
+workflow-globs = [".github/workflows/*.y*ml"]
 [tool.popo.upstream]
 manifests = [".make/upstream.json", "upstream.json"]
 include = [
@@ -143,8 +144,8 @@ include = [
   ".github/release.yml",
   ".gitignore",
   ".pre-commit-config.yaml",
-  ".github/actions/*/action.yml",
-  ".github/workflows/*.yml",
+  ".github/actions/*/action.y*ml",
+  ".github/workflows/*.y*ml",
   ".github/copilot-instructions.md",
   ".github/instructions/*.md",
   "requirements/*.txt",
@@ -163,10 +164,16 @@ return-docs = true
 raises-docs = true
 documentation-width = 79
 
+# Keep the reusable PR history check independent of dbt and third-party imports.
+[[tool.popo.python-boundaries.layers]]
+name = "release-history"
+include = ["scripts/check_release_records.py"]
+allowed-imports = ["argparse", "datetime", "pathlib", "re"]
+
 # Reuse Popo's native validators; discovery and preservation remain local policy.
 [tool.popo.automation]
-workflow-globs = [".github/workflows/*.yml"]
-action-globs = [".github/actions/*/action.yml"]
+workflow-globs = [".github/workflows/*.y*ml"]
+action-globs = [".github/actions/*/action.y*ml"]
 yaml-globs = [".github/dependabot.yml", ".github/release.yml", ".pre-commit-config.yaml"]
 
 [tool.popo.headers]
@@ -194,7 +201,7 @@ required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
 preamble-prefixes = ["# yaml-language-server:"]
 
 [[tool.popo.headers.rules]]
-patterns = ["models/*.yml"]
+patterns = ["models/*.yml", "models/*.yaml"]
 format = "hash"
 prefix = "{filename}\n{project}/models\n\n{notice}\n\n"
 required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
@@ -214,14 +221,17 @@ required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
 preamble-prefixes = ["# yaml-language-server:"]
 
 [[tool.popo.headers.rules]]
-patterns = [".github/actions/setup-python-project/action.yml"]
+patterns = [
+  ".github/actions/setup-python-project/action.yml",
+  ".github/actions/setup-python-project/action.yaml",
+]
 format = "hash"
 prefix = "{filename}\n{project}/.github/actions/setup-python-project\n\n{notice}\n\n"
 required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
 preamble-prefixes = ["# yaml-language-server:"]
 
 [[tool.popo.headers.rules]]
-patterns = [".github/workflows/*.yml"]
+patterns = [".github/workflows/*.yml", ".github/workflows/*.yaml"]
 format = "hash"
 prefix = "{filename}\n{project}/.github/workflows\n\n{notice}\n\n"
 required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
@@ -258,7 +268,7 @@ prefix = "{filename}\n{project}\n\n{notice}\n\n"
 required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]
 
 [[tool.popo.headers.rules]]
-patterns = ["Makefile", ".editorconfig", ".gitattributes", ".gitignore", ".pre-commit-config.yaml", "*.toml", "*.yml"]
+patterns = ["Makefile", ".editorconfig", ".gitattributes", ".gitignore", "*.toml", "*.yml", "*.yaml"]
 format = "hash"
 prefix = "{filename}\n{project}\n\n{notice}\n\n"
 required-text = ["\n\nResponsibilities\n- ", "\n\nMaintainer Notes\n- "]

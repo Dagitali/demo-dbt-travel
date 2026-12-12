@@ -216,10 +216,10 @@ coordinate diagnosis and separately authorized hosted changes.  Existing CI job 
 are retained when extending the local guardrails profile.
 
 Run `make install check demo` and, for a release,
-`make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH`.  `actionlint` validates workflow syntax
-when installed separately.  The [testing guide] describes artifact evidence.
-Preserve tags; restore a prior reviewed consumer bundle and matching pin for rollback.  See the
-[release policy].
+`make check-release RELEASE_VERSION=vMAJOR.MINOR.PATCH`.  `make actionlint` delegates workflow
+validation to Popo when `actionlint` is installed separately.  The [testing guide] describes
+artifact evidence.  Preserve tags; restore a prior reviewed consumer bundle and matching pin for
+rollback.  See the [release policy].
 
 [Python setup action]: .github/actions/setup-python-project/action.yml
 [Dependabot]: .github/dependabot.yml

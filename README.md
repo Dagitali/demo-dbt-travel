@@ -16,19 +16,61 @@ Maintainer Notes
 
 # Demo dbt Travel
 
-Standalone DuckDB/dbt airport weather exposure analytics and reusable package.  Version **0.1.4**
-(2026-12-11) repairs CD release-tag validation when the default branch is used for development.  See
-the [release notes] and [release archive] for scope and validation.
+Standalone DuckDB/dbt airport weather exposure analytics and a reusable source package.
 
 All fixtures are synthetic; metrics describe weather exposure, not actual flight delays or corporate
-travel costs.  Python 3.13, DuckDB `>=2.0.1,<3` and uv are required.
+travel costs.  The source package is a building block for demos of data engineering and data science
+stacks, including how transformation, orchestration and analysis tools work together.
 
+- [Getting Started](#getting-started)
+- [At a Glance](#at-a-glance)
+- [Release Status](#release-status)
+- [Requirements](#requirements)
 - [Quick Start](#quick-start)
 - [Consumer Contract](#consumer-contract)
 - [Package Installation](#package-installation)
-- [Review and License](#review-and-license)
+- [Development](#development)
+- [Configuration](#configuration)
+- [Design Boundaries](#design-boundaries)
+- [License](#license)
+- [Contributing](#contributing)
+- [Documentation](#documentation)
 - [Reproducible Consumer Export](#reproducible-consumer-export)
 - [Runtime Inventory](#runtime-inventory)
+
+## Getting Started
+
+- Check [Requirements](#requirements) and run the [Quick Start](#quick-start) for the synthetic demo.
+- Review the [Consumer Contract](#consumer-contract) before supplying another data source.
+- Use [Package Installation](#package-installation) and [Reproducible Consumer Export](#reproducible-consumer-export)
+  to integrate the source package with an orchestration or analysis stack.
+- Follow [Development](#development) and the [contributing guide] to change the project itself.
+- Use the [documentation index] for configuration, testing and maintenance guidance.
+
+## At a Glance
+
+- Transform consumer-provided observations into staging, weather-exposure facts and airport-day aggregates.
+- Exercise incremental replay, upstream corrections and deletions with synthetic offline fixtures.
+- Export reviewed commits as deterministic source bundles with matching revision and checksum pins.
+- Reuse Make and Popo interfaces across local checks, hooks and CI, with separate consumer installation tests.
+
+## Release Status
+
+Version **0.1.5** (2026-12-11) consolidates release validation, expands native guardrail coverage
+and aligns maintained Markdown with Popo. The [release notes] and [release archive] record scope
+and validation.
+
+This project is pre-1.0. Review the [changelog] before updating a consumer pin and the [support guide]
+for maintenance expectations. The [release policy] distinguishes prepared source, validated artifacts,
+annotated tagging and optional GitHub publication; release documentation alone does not establish
+hosted success or publication.
+
+## Requirements
+
+Use Python 3.13, uv and Make for checkout commands.  Runtime dependency ranges, including DuckDB and
+dbt-duckdb, are declared in `pyproject.toml`; see the [configuration reference] for supported
+versions and explicit environment selection.  No cloud account or live weather service is required
+for the synthetic demo.
 
 ## Quick Start
 
@@ -38,7 +80,7 @@ The repository and checkout project use `demo-dbt-travel`; the reusable dbt pack
 Run `make install`, `make check`, then `make demo`.  Run `make test-installation` to verify an
 exported package in a disposable consumer.  The fixture harness creates 24 raw observations for two
 UTC dates; dbt produces 24 facts and six airport-day rows, with two elevated observations per
-airport/day.  No live API is contacted.  Set TRAVEL_WAREHOUSE to an absolute path for a different
+airport/day.  No live API is contacted.  Set `TRAVEL_WAREHOUSE` to an absolute path for a different
 local database.
 
 After installation, `make report-environment` reports the selected Python version and installed
@@ -56,43 +98,59 @@ Replacing a partition removes facts that disappeared upstream.  Null measurement
 
 ## Package Installation
 
-The three orchestration demos consume a Git-commit-pinned, SHA-256-verified source archive through a
-local dbt package installed during explicit setup.  This keeps private CI independent of
+Downstream orchestration projects consume a Git-commit-pinned, SHA-256-verified source archive
+through a local dbt package installed during explicit setup.  This keeps private CI independent of
 cross-repository credentials or adjacent clones.  Release bundles retain an immutable commit pin and
 content checksum.  Regenerate from a reviewed release commit and update consumers together; never
 edit installed package SQL.  Models and tests are owned here.  Profiles and orchestrator-specific
 source/asset mappings belong to consumers.  Git package installation can replace the archive when
 cross-repository authentication is separately configured.
 
-## Review and License
+## Development
 
-Use the [documentation index] for task-based navigation, document ownership and validation guidance.
-The [support guide] describes supported interfaces and reproducible reporting.
+Install the locked tooling with `make install` and run `make check` before review.  Optional hooks
+and CI delegate to the same Make and Popo policy interfaces.  `make actionlint` validates workflows
+when `actionlint` is installed explicitly.  The [contributing guide] owns setup, source style,
+documentation synchronization and release policy; the [testing guide] owns test selection and
+artifact evidence.
 
-Canonical project links, license/notice metadata and native pytest settings live in
-`pyproject.toml`.  The [testing guide] describes the configured source-checkout suite and separate
-artifact-installation checks.
+## Configuration
 
-Shared repository conventions follow Popo; the
-[design comparison] records the runtime, packaging and
-consumer differences that remain intentional.
+Native guardrails cover both YAML workflow/action suffixes and the reusable release-history helper's
+import boundary.  The [configuration reference] owns the policy details.
 
-Runtime minimums are checked against `pyproject.toml` with `make dependency-policy`.  The
-[dependency compatibility guide] describes isolated
-minimum/newest validation alongside the locked contributor environment.
+`pyproject.toml` owns project identity, dependency ranges and native tool policy; `uv.lock` selects
+the contributor environment.  The [configuration reference] documents runtime inputs, command
+overrides and source-export options.  Runtime minimums are checked with `make dependency-policy`;
+the [dependency compatibility guide] explains isolated minimum/newest validation.
 
-Optional hooks share Popo's general repository hygiene checks.  Contributor automation accepts
-multiple dependency-cache inputs for reuse in nested source checkouts; see the
-[setup interface] and
-[staging guidance].
+Contributor automation accepts multiple dependency-cache inputs for nested source checkouts.  See
+the [setup interface] and [staging guidance] for explicit setup and consistent commit snapshots.
 
-Reusable development and recovery procedures are linked from the
-[shared Engineering guide][engineering guidance].  Header and automation contracts run through the
-same configured Popo profile in local hooks and CI.
+## Design Boundaries
 
-Feature PRs target develop.  No merges, tags or publication are implicit.  See the
-[documentation index], [architecture], [workflow map] and [support][support guide].  See
-[contributing][contributing guide], [security][security policy], [changelog] and [MIT license].
+[Architecture] describes component ownership and data flow.  The [design comparison] records the
+runtime, packaging and consumer choices that differ from Popo.  Reusable development and recovery
+procedures live in the [shared Engineering guide][engineering guidance]; local guides own this
+project's executable commands and data contracts.
+
+## License
+
+This project is licensed under the [MIT License].  Third-party attribution and notice information is
+recorded in [NOTICE].
+
+## Contributing
+
+Bug reports, focused proposals, tests, documentation and implementation contributions are welcome.
+Follow the [contributing guide] and [Code of Conduct].  Use the [support guide] for help and the
+[security policy] for sensitive reports.
+
+## Documentation
+
+Use the [documentation index] for task-based navigation, owning guides and canonical sources.
+The [agent instructions] map ownership and validation duties for automated contributions. The
+[changelog] summarizes versioned changes; the [release archive] retains release-specific scope and
+validation.  [Roadmap] records active readiness work.
 
 ## Reproducible Consumer Export
 
@@ -121,6 +179,7 @@ Run `make sbom-setup` to prepare separate locked runtime and inventory-tool envi
 sbom` to generate a validated CycloneDX report under `reports/`.  These explicit commands are
 separate from offline source checks.  See the [workflow guide].
 
+[agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
 [Workflow map]: CI-CD-WORKFLOWS.md
@@ -128,12 +187,17 @@ separate from offline source checks.  See the [workflow guide].
 [dependency compatibility guide]: CI-CD-WORKFLOWS.md#dependency-compatibility
 [workflow guide]: CI-CD-WORKFLOWS.md#runtime-inventory
 [setup interface]: CI-CD-WORKFLOWS.md#shared-setup-and-quality-gates
+[Code of Conduct]: CODE_OF_CONDUCT.md
 [contributing guide]: CONTRIBUTING.md
 [staging guidance]: CONTRIBUTING.md#make-and-upstream-configuration
+[release policy]: CONTRIBUTING.md#release-policy
 [design comparison]: DESIGN.md#intentional-differences-from-popo
 [MIT License]: LICENSE
+[NOTICE]: NOTICE
+[Roadmap]: ROADMAP.md
 [security policy]: SECURITY.md
 [support guide]: SUPPORT.md
+[configuration reference]: docs/CONFIGURATION.md
 [release identity checks]: docs/CONFIGURATION.md#consumer-pins-and-releases
 [source-export configuration]: docs/CONFIGURATION.md#source-export-configuration
 [documentation index]: docs/README.md
@@ -141,4 +205,4 @@ separate from offline source checks.  See the [workflow guide].
 [coverage guide]: docs/TESTING.md#python-coverage-reporting
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
-[release notes]: docs/releases/v0.1.4.md
+[release notes]: docs/releases/v0.1.5.md

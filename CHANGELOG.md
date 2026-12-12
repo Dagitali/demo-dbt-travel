@@ -20,20 +20,36 @@ Versioned changes are summarized here; the [release archive][release notes archi
 compatibility, validation and recovery details.
 
 - [Unreleased](#unreleased)
+- [\[0.1.5\] - 2026-12-11](#015---2026-12-11)
+  - [Changed](#changed)
 - [\[0.1.4\] - 2026-12-11](#014---2026-12-11)
   - [Fixed](#fixed)
 - [\[0.1.3\] - 2026-12-11](#013---2026-12-11)
   - [Fixed](#fixed-1)
-  - [Changed](#changed)
+  - [Changed](#changed-1)
 - [\[0.1.2\] - 2026-12-11](#012---2026-12-11)
 - [\[0.1.1\] - 2026-12-11](#011---2026-12-11)
 - [\[0.0.0\] - 2026-12-11](#000---2026-12-11)
   - [Added](#added)
-  - [Changed](#changed-1)
+  - [Changed](#changed-2)
 
 ## Unreleased
 
 No unreleased changes.
+
+## [0.1.5] - 2026-12-11
+
+### Changed
+
+- Use native Popo Python boundaries for the standalone release-history helper and cover both YAML
+  workflow/action suffixes consistently in automation, safety, headers and provenance policy.
+- Align maintained Markdown navigation, ownership, community guidance and release structure with
+  Popo; reuse shared Engineering procedures and reference conventions while preserving
+  source-package contracts and historical evidence.  Replace duplicated Make guidance with links to
+  owning guides.
+- Consolidate release-history validation behind a shared project-neutral checker, retaining the dbt
+  version adapter and standard-library-only PR gate.
+- Expose Popo workflow linting through `make actionlint` without implicit tool installation.
 
 ## [0.1.4] - 2026-12-11
 
